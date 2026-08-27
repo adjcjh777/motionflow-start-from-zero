@@ -1,0 +1,2047 @@
+[
+  {
+    "itemID": 651,
+    "key": "782K3QGU",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 03:22:20",
+    "fields": {
+      "title": "World-Grounded Human Motion Recovery via Gravity-View Coordinates",
+      "abstractNote": "We present a novel method for recovering world-grounded human motion from monocular video. The main challenge lies in the ambiguity of defining the world coordinate system, which varies between sequences. Previous approaches attempt to alleviate this issue by predicting relative motion in an autoregressive manner, but are prone to accumulating errors. Instead, we propose estimating human poses in a novel Gravity-View (GV) coordinate system, which is defined by the world gravity and the camera view direction. The proposed GV system is naturally gravity-aligned and uniquely defined for each video frame, largely reducing the ambiguity of learning image-pose mapping. The estimated poses can be transformed back to the world coordinate system using camera rotations, forming a global motion sequence. Additionally, the per-frame estimation avoids error accumulation in the autoregressive methods. Experiments on in-the-wild benchmarks demonstrate that our method recovers more realistic motion in both the camera space and world-grounded settings, outperforming state-of-the-art methods in both accuracy and speed. The code is available at https://zju3dv.github.io/gvhmr/.",
+      "date": "2024-12-03 2024-12-03",
+      "DOI": "10.1145/3680528.3687565",
+      "url": "http://arxiv.org/abs/2409.06662",
+      "accessDate": "2026-08-26 03:22:20",
+      "libraryCatalog": "arXiv.org",
+      "extra": "arXiv:2409.06662 [cs.CV]",
+      "pages": "1-11",
+      "proceedingsTitle": "SIGGRAPH Asia 2024 Conference Papers"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Zehong",
+        "lastName": "Shen",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Huaijin",
+        "lastName": "Pi",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Yan",
+        "lastName": "Xia",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Zhi",
+        "lastName": "Cen",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Sida",
+        "lastName": "Peng",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Zechen",
+        "lastName": "Hu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "Hujun",
+        "lastName": "Bao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 7,
+        "creatorType": "author",
+        "firstName": "Ruizhen",
+        "lastName": "Hu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 8,
+        "creatorType": "author",
+        "firstName": "Xiaowei",
+        "lastName": "Zhou",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 654,
+        "key": "J7TJ8VTX",
+        "path": "storage:Shen 等 - 2024 - World-Grounded Human Motion Recovery via Gravity-View Coordinates.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\J7TJ8VTX\\Shen 等 - 2024 - World-Grounded Human Motion Recovery via Gravity-View Coordinates.pdf",
+        "exists": true,
+        "bytes": 11074725,
+        "pages": 11,
+        "sha256": "3aaf2bb42fc13ba23b944db10519c77bf5b60e4d9b95655346a76c5e465026c5"
+      }
+    ]
+  },
+  {
+    "itemID": 655,
+    "key": "ZDW5Q8VG",
+    "typeName": "preprint",
+    "dateAdded": "2026-08-26 03:24:57",
+    "fields": {
+      "title": "RoboWheel: A Data Engine from Real-World Human Demonstrations for Cross-Embodiment Robotic Learning",
+      "abstractNote": "We introduce Robowheel, a data engine that converts human hand object interaction (HOI) videos into training-ready supervision for cross morphology robotic learning. From monocular RGB or RGB-D inputs, we perform high precision HOI reconstruction and enforce physical plausibility via a reinforcement learning (RL) optimizer that refines hand object relative poses under contact and penetration constraints. The reconstructed, contact rich trajectories are then retargeted to cross-embodiments, robot arms with simple end effectors, dexterous hands, and humanoids, yielding executable actions and rollouts. To scale coverage, we build a simulation-augmented framework on Isaac Sim with diverse domain randomization (embodiments, trajectories, object retrieval, background textures, hand motion mirroring), which enriches the distributions of trajectories and observations while preserving spatial relationships and physical plausibility. The entire data pipeline forms an end to end pipeline from video,reconstruction,retargeting,augmentation data acquisition. We validate the data on mainstream vision language action (VLA) and imitation learning architectures, demonstrating that trajectories produced by our pipeline are as stable as those from teleoperation and yield comparable continual performance gains. To our knowledge, this provides the first quantitative evidence that HOI modalities can serve as effective supervision for robotic learning. Compared with teleoperation, Robowheel is lightweight, a single monocular RGB(D) camera is sufficient to extract a universal, embodiment agnostic motion representation that could be flexibly retargeted across embodiments. We further assemble a large scale multimodal dataset combining multi-camera captures, monocular videos, and public HOI corpora for training and evaluating embodied models.",
+      "date": "2025-12-02 2025-12-02",
+      "DOI": "10.48550/arXiv.2512.02729",
+      "url": "http://arxiv.org/abs/2512.02729",
+      "accessDate": "2026-08-26 03:24:57",
+      "shortTitle": "RoboWheel",
+      "libraryCatalog": "arXiv.org",
+      "extra": "arXiv:2512.02729 [cs.RO]",
+      "repository": "arXiv",
+      "archiveID": "arXiv:2512.02729"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Yuhong",
+        "lastName": "Zhang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Zihan",
+        "lastName": "Gao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Shengpeng",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Ling-Hao",
+        "lastName": "Chen",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Kaisheng",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Runqing",
+        "lastName": "Cheng",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "Xiao",
+        "lastName": "Lin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 7,
+        "creatorType": "author",
+        "firstName": "Junjia",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 8,
+        "creatorType": "author",
+        "firstName": "Zhuoheng",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 9,
+        "creatorType": "author",
+        "firstName": "Jingyi",
+        "lastName": "Feng",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 10,
+        "creatorType": "author",
+        "firstName": "Ziyan",
+        "lastName": "He",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 11,
+        "creatorType": "author",
+        "firstName": "Jintian",
+        "lastName": "Lin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 12,
+        "creatorType": "author",
+        "firstName": "Zheyan",
+        "lastName": "Huang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 13,
+        "creatorType": "author",
+        "firstName": "Zhifang",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 14,
+        "creatorType": "author",
+        "firstName": "Haoqian",
+        "lastName": "Wang",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 658,
+        "key": "UXDPGPEF",
+        "path": "storage:Zhang 等 - 2025 - RoboWheel A Data Engine from Real-World Human Demonstrations for Cross-Embodiment Robotic Learning.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\UXDPGPEF\\Zhang 等 - 2025 - RoboWheel A Data Engine from Real-World Human Demonstrations for Cross-Embodiment Robotic Learning.pdf",
+        "exists": true,
+        "bytes": 23267536,
+        "pages": 27,
+        "sha256": "388f205d6b55340e453712ed60926ebd10e86f2ab8d86f1a2ab0fcbbabe02829"
+      }
+    ]
+  },
+  {
+    "itemID": 659,
+    "key": "2FBRHP4T",
+    "typeName": "preprint",
+    "dateAdded": "2026-08-26 03:25:11",
+    "fields": {
+      "title": "HumanMM: Global Human Motion Recovery from Multi-shot Videos",
+      "abstractNote": "In this paper, we present a novel framework designed to reconstruct long-sequence 3D human motion in the world coordinates from in-the-wild videos with multiple shot transitions. Such long-sequence in-the-wild motions are highly valuable to applications such as motion generation and motion understanding, but are of great challenge to be recovered due to abrupt shot transitions, partial occlusions, and dynamic backgrounds presented in such videos. Existing methods primarily focus on single-shot videos, where continuity is maintained within a single camera view, or simplify multi-shot alignment in camera space only. In this work, we tackle the challenges by integrating an enhanced camera pose estimation with Human Motion Recovery (HMR) by incorporating a shot transition detector and a robust alignment module for accurate pose and orientation continuity across shots. By leveraging a custom motion integrator, we effectively mitigate the problem of foot sliding and ensure temporal consistency in human pose. Extensive evaluations on our created multi-shot dataset from public 3D human datasets demonstrate the robustness of our method in reconstructing realistic human motion in world coordinates.",
+      "date": "2025-03-10 2025-03-10",
+      "DOI": "10.48550/arXiv.2503.07597",
+      "url": "http://arxiv.org/abs/2503.07597",
+      "accessDate": "2026-08-26 03:25:11",
+      "shortTitle": "HumanMM",
+      "libraryCatalog": "arXiv.org",
+      "extra": "arXiv:2503.07597 [cs.CV]",
+      "repository": "arXiv",
+      "archiveID": "arXiv:2503.07597"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Yuhong",
+        "lastName": "Zhang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Guanlin",
+        "lastName": "Wu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Ling-Hao",
+        "lastName": "Chen",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Zhuokai",
+        "lastName": "Zhao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Jing",
+        "lastName": "Lin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Xiaoke",
+        "lastName": "Jiang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "Jiamin",
+        "lastName": "Wu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 7,
+        "creatorType": "author",
+        "firstName": "Zhuoheng",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 8,
+        "creatorType": "author",
+        "firstName": "Hao Frank",
+        "lastName": "Yang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 9,
+        "creatorType": "author",
+        "firstName": "Haoqian",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 10,
+        "creatorType": "author",
+        "firstName": "Lei",
+        "lastName": "Zhang",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 662,
+        "key": "L2DVT8FB",
+        "path": "storage:Zhang 等 - 2025 - HumanMM Global Human Motion Recovery from Multi-shot Videos.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\L2DVT8FB\\Zhang 等 - 2025 - HumanMM Global Human Motion Recovery from Multi-shot Videos.pdf",
+        "exists": true,
+        "bytes": 12973797,
+        "pages": 23,
+        "sha256": "054cdda776e110549738de9669a39fb344768009340849ad3bc82f64e63cf229"
+      }
+    ]
+  },
+  {
+    "itemID": 663,
+    "key": "FG8RGH9N",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 03:26:09",
+    "fields": {
+      "title": "MAMMA: Markerless Accurate Multi-person Motion Acquisition",
+      "date": "2026-00-00 2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Velasquez_MAMMA_Markerless_Accurate_Multi-person_Motion_Acquisition_CVPR_2026_paper.html",
+      "accessDate": "2026-08-26 03:26:09",
+      "shortTitle": "MAMMA",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "pages": "7175-7186",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Hanz Cuevas",
+        "lastName": "Velasquez",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Anastasios",
+        "lastName": "Yiannakidis",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Soyong",
+        "lastName": "Shin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Giorgio",
+        "lastName": "Becherini",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Markus",
+        "lastName": "Höschle",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Joachim",
+        "lastName": "Tesch",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "Taylor",
+        "lastName": "Obersat",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 7,
+        "creatorType": "author",
+        "firstName": "Tsvetelina",
+        "lastName": "Alexiadis",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 8,
+        "creatorType": "author",
+        "firstName": "Eni",
+        "lastName": "Halilaj",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 9,
+        "creatorType": "author",
+        "firstName": "Michael J.",
+        "lastName": "Black",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 664,
+        "key": "UZRYXV4D",
+        "path": "storage:Velasquez 等 - 2026 - MAMMA Markerless Accurate Multi-person Motion Acquisition.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\UZRYXV4D\\Velasquez 等 - 2026 - MAMMA Markerless Accurate Multi-person Motion Acquisition.pdf",
+        "exists": true,
+        "bytes": 10145282,
+        "pages": 12,
+        "sha256": "ed01bb97dae95c1460e4ce7bc9cf1efb1c3ba3e05484faf336d6d87ae801db70"
+      }
+    ]
+  },
+  {
+    "itemID": 667,
+    "key": "2VKCNSW9",
+    "typeName": "preprint",
+    "dateAdded": "2026-08-26 03:34:54",
+    "fields": {
+      "title": "PARE: Part Attention Regressor for 3D Human Body Estimation",
+      "abstractNote": "Despite significant progress, we show that state of the art 3D human pose and shape estimation methods remain sensitive to partial occlusion and can produce dramatically wrong predictions although much of the body is observable. To address this, we introduce a soft attention mechanism, called the Part Attention REgressor (PARE), that learns to predict body-part-guided attention masks. We observe that state-of-the-art methods rely on global feature representations, making them sensitive to even small occlusions. In contrast, PARE's part-guided attention mechanism overcomes these issues by exploiting information about the visibility of individual body parts while leveraging information from neighboring body-parts to predict occluded parts. We show qualitatively that PARE learns sensible attention masks, and quantitative evaluation confirms that PARE achieves more accurate and robust reconstruction results than existing approaches on both occlusion-specific and standard benchmarks. The code and data are available for research purposes at {\\small \\url{https://pare.is.tue.mpg.de/}}",
+      "date": "2021-10-11 2021-10-11",
+      "DOI": "10.48550/arXiv.2104.08527",
+      "url": "http://arxiv.org/abs/2104.08527",
+      "accessDate": "2026-08-26 03:34:54",
+      "shortTitle": "PARE",
+      "libraryCatalog": "arXiv.org",
+      "extra": "arXiv:2104.08527 [cs.CV]",
+      "repository": "arXiv",
+      "archiveID": "arXiv:2104.08527"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Muhammed",
+        "lastName": "Kocabas",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Chun-Hao P.",
+        "lastName": "Huang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Otmar",
+        "lastName": "Hilliges",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Michael J.",
+        "lastName": "Black",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 669,
+        "key": "ASB37BI3",
+        "path": "storage:Kocabas 等 - 2021 - PARE Part Attention Regressor for 3D Human Body Estimation.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\ASB37BI3\\Kocabas 等 - 2021 - PARE Part Attention Regressor for 3D Human Body Estimation.pdf",
+        "exists": true,
+        "bytes": 15477857,
+        "pages": 21,
+        "sha256": "8830c3791939937ca8cef34e54a648234faf127b018160b27e8321a4269a7661"
+      }
+    ]
+  },
+  {
+    "itemID": 670,
+    "key": "8XXPQJ9U",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 03:37:36",
+    "fields": {
+      "title": "Deep Patch Visual Odometry",
+      "abstractNote": "We propose Deep Patch Visual Odometry (DPVO), a new deep learning system for monocular Visual Odometry (VO). DPVO uses a novel recurrent network architecture designed for tracking image patches across time. Recent approaches to VO have significantly improved the state-of-the-art accuracy by using deep networks to predict dense flow between video frames. However, using dense flow incurs a large computational cost, making these previous methods impractical for many use cases. Despite this, it has been assumed that dense flow is important as it provides additional redundancy against incorrect matches. DPVO disproves this assumption, showing that it is possible to get the best accuracy and efficiency by exploiting the advantages of sparse patch-based matching over dense flow. DPVO introduces a novel recurrent update operator for patch based correspondence coupled with differentiable bundle adjustment. On Standard benchmarks, DPVO outperforms all prior work, including the learning-based state-of-the-art VO-system (DROID) using a third of the memory while running 3x faster on average. Code is available at https://github.com/princeton-vl/DPVO",
+      "date": "2023-00-00 2023",
+      "DOI": "10.52202/075280-1696",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/7ac484b0f1a1719ad5be9aa8c8455fbb-Abstract-Conference.html",
+      "accessDate": "2026-08-26 03:37:36",
+      "libraryCatalog": "Neural Information Processing Systems",
+      "volume": "36",
+      "publisher": "Curran Associates, Inc.",
+      "pages": "39033–39051",
+      "proceedingsTitle": "Advances in Neural Information Processing Systems"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Zachary",
+        "lastName": "Teed",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Lahav",
+        "lastName": "Lipson",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Jia",
+        "lastName": "Deng",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 671,
+        "key": "LZX5AYEC",
+        "path": "storage:Teed 等 - 2023 - Deep Patch Visual Odometry.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\LZX5AYEC\\Teed 等 - 2023 - Deep Patch Visual Odometry.pdf",
+        "exists": true,
+        "bytes": 2598437,
+        "pages": 19,
+        "sha256": "4788e4715ce443550604f68faf61ec854d0e4feeb5041fbbe89f9c477e27f8ba"
+      }
+    ]
+  },
+  {
+    "itemID": 678,
+    "key": "Q3CIYKVS",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "WHAM: Reconstructing World-grounded Humans with Accurate 3D Motion",
+      "abstractNote": "The estimation of 3D human motion from video has progressed rapidly but current methods still have several key limitations. First, most methods estimate the human in camera coordinates. Second, prior work on estimating humans in global coordinates often assumes a flat ground plane and produces foot sliding. Third, the most accurate methods rely on computationally expensive optimization pipelines, limiting their use to offline applications. Finally, existing video-based methods are surprisingly less accurate than single-frame methods. We address these limitations with WHAM (World-grounded Humans with Accurate Motion), which accurately and efficiently reconstructs 3D human motion in a global coordinate system from video. WHAM learns to lift 2D keypoint sequences to 3D using motion capture data and fuses this with video features, integrating motion context and visual information. WHAM exploits camera angular velocity estimated from a SLAM method together with human motion to estimate the body's global trajectory. We combine this with a contact-aware trajectory refinement method that lets WHAM capture human motion in diverse conditions, such as climbing stairs. WHAM outperforms all existing 3D human motion recovery methods across multiple in-the-wild benchmarks. Code will be available for research purposes at http://wham.is.tue.mpg.de/",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1109/CVPR52733.2024.00202",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Shin_WHAM_Reconstructing_World-grounded_Humans_with_Accurate_3D_Motion_CVPR_2024_paper.html",
+      "shortTitle": "WHAM",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2312.07531 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "2070-2080",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Soyong",
+        "lastName": "Shin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Juyong",
+        "lastName": "Kim",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Eni",
+        "lastName": "Halilaj",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Michael J.",
+        "lastName": "Black",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 698,
+        "key": "5ZRN4TFE",
+        "path": "storage:Shin 等 - 2024 - WHAM Reconstructing World-grounded Humans with Accurate 3D Motion.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\5ZRN4TFE\\Shin 等 - 2024 - WHAM Reconstructing World-grounded Humans with Accurate 3D Motion.pdf",
+        "exists": true,
+        "bytes": 8645982,
+        "pages": 11,
+        "sha256": "776d4a4b87c2fba99e3349efddead79f788c7870cc926ca9618a295ce1c227f7"
+      }
+    ]
+  },
+  {
+    "itemID": 679,
+    "key": "RDBMCWEU",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Decoupling Human and Camera Motion From Videos in the Wild",
+      "abstractNote": "We propose a method to reconstruct global human trajectories from videos in the wild. Our optimization method decouples the camera and human motion, which allows us to place people in the same world coordinate frame. Most existing methods do not model the camera motion; methods that rely on the background pixels to infer 3D human motion usually require a full scene reconstruction, which is often not possible for in-the-wild videos. However, even when existing SLAM systems cannot recover accurate scene reconstructions, the background pixel motion still provides enough signal to constrain the camera motion. We show that relative camera estimates along with data-driven human motion priors can resolve the scene scale ambiguity and recover global human trajectories. Our method robustly recovers the global 3D trajectories of people in challenging in-the-wild videos, such as PoseTrack. We quantify our improvement over existing methods on 3D human dataset Egobody. We further demonstrate that our recovered camera scale allows us to reason about motion of multiple people in a shared coordinate frame, which improves performance of downstream tracking in PoseTrack. Code and video results can be found at https://vye16.github.io/slahmr.",
+      "date": "2023-00-00 2023",
+      "DOI": "10.1109/CVPR52729.2023.02033",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Ye_Decoupling_Human_and_Camera_Motion_From_Videos_in_the_Wild_CVPR_2023_paper.html",
+      "shortTitle": "SLAHMR",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2302.12827 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "21222-21232",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Vickie",
+        "lastName": "Ye",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Georgios",
+        "lastName": "Pavlakos",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Jitendra",
+        "lastName": "Malik",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Angjoo",
+        "lastName": "Kanazawa",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 699,
+        "key": "5FRGRLLM",
+        "path": "storage:Ye 等 - 2023 - Decoupling Human and Camera Motion From Videos in the Wild.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\5FRGRLLM\\Ye 等 - 2023 - Decoupling Human and Camera Motion From Videos in the Wild.pdf",
+        "exists": true,
+        "bytes": 5557212,
+        "pages": 11,
+        "sha256": "79d62b71c0eb7962557c886a978933b5d9c6f3011c11a69e5287528cdbb9dc35"
+      }
+    ]
+  },
+  {
+    "itemID": 680,
+    "key": "TEQDVTC5",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "TRAM: Global Trajectory and Motion of 3D Humans from in-the-Wild Videos",
+      "abstractNote": "We propose TRAM, a two-stage method to reconstruct a human's global trajectory and motion from in-the-wild videos. TRAM robustifies SLAM to recover the camera motion in the presence of dynamic humans and uses the scene background to derive the motion scale. Using the recovered camera as a metric-scale reference frame, we introduce a video transformer model (VIMO) to regress the kinematic body motion of a human. By composing the two motions, we achieve accurate recovery of 3D humans in the world space, reducing global motion errors by a large margin from prior work. https://yufu-wang.github.io/tram4d/",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1007/978-3-031-73247-8_27",
+      "url": "https://yufu-wang.github.io/tram4d/",
+      "shortTitle": "TRAM",
+      "language": "en",
+      "libraryCatalog": "ECVA",
+      "extra": "arXiv:2403.17346 [cs.CV]",
+      "publisher": "Springer Nature Switzerland",
+      "pages": "467-487",
+      "proceedingsTitle": "Computer Vision - ECCV 2024",
+      "conferenceName": "European Conference on Computer Vision"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Yufu",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Ziyun",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Lingjie",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Kostas",
+        "lastName": "Daniilidis",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 700,
+        "key": "LKDFUUED",
+        "path": "storage:Wang 等 - 2024 - TRAM Global Trajectory and Motion of 3D Humans from in-the-Wild Videos.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\LKDFUUED\\Wang 等 - 2024 - TRAM Global Trajectory and Motion of 3D Humans from in-the-Wild Videos.pdf",
+        "exists": true,
+        "bytes": 5399589,
+        "pages": 21,
+        "sha256": "057c123aefc7cd5b6c50da85e10d12c50f179417cd49a355e6502c209264f097"
+      }
+    ]
+  },
+  {
+    "itemID": 681,
+    "key": "UB6E66DM",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "PACE: Human and Camera Motion Estimation from in-the-wild Videos",
+      "abstractNote": "We present a method to estimate human motion in a global scene from moving cameras. This is a highly challenging task due to the coupling of human and camera motions in the video. To address this problem, we propose a joint optimization framework that disentangles human and camera motions using both foreground human motion priors and background scene features. Unlike existing methods that use SLAM as initialization, we propose to tightly integrate SLAM and human motion priors in an optimization that is inspired by bundle adjustment. Specifically, we optimize human and camera motions to match both the observed human pose and scene features. This design combines the strengths of SLAM and motion priors, which leads to significant improvements in human and camera motion estimation. We additionally introduce a motion prior that is suitable for batch optimization, making our approach significantly more efficient than existing approaches. Finally, we propose a novel synthetic dataset that enables evaluating camera motion in addition to human motion from dynamic videos. Experiments on the synthetic and real-world RICH datasets demonstrate that our approach substantially outperforms prior art in recovering both human and camera motions.",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1109/3DV62453.2024.00103",
+      "url": "https://nvlabs.github.io/PACE/",
+      "shortTitle": "PACE",
+      "language": "en",
+      "libraryCatalog": "IEEE",
+      "extra": "arXiv:2310.13768 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "397-408",
+      "conferenceName": "2024 International Conference on 3D Vision (3DV)"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Muhammed",
+        "lastName": "Kocabas",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Ye",
+        "lastName": "Yuan",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Pavlo",
+        "lastName": "Molchanov",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Yunrong",
+        "lastName": "Guo",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Michael J.",
+        "lastName": "Black",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Otmar",
+        "lastName": "Hilliges",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "Jan",
+        "lastName": "Kautz",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 7,
+        "creatorType": "author",
+        "firstName": "Umar",
+        "lastName": "Iqbal",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 701,
+        "key": "7ZHYCB6F",
+        "path": "storage:Kocabas 等 - 2024 - PACE Human and Camera Motion Estimation from in-the-wild Videos.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\7ZHYCB6F\\Kocabas 等 - 2024 - PACE Human and Camera Motion Estimation from in-the-wild Videos.pdf",
+        "exists": true,
+        "bytes": 15274014,
+        "pages": 13,
+        "sha256": "67bd1fb31148bf33fbafebc3c103b19e0cf3267004285746aba3f1050e7eb0a9"
+      }
+    ]
+  },
+  {
+    "itemID": 682,
+    "key": "EIFWKD23",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "WHAC: World-Grounded Humans and Cameras",
+      "abstractNote": "Estimating human and camera trajectories with accurate scale in the world coordinate system from a monocular video is a highly desirable yet challenging and ill-posed problem. In this study, we aim to recover expressive parametric human models (i.e., SMPL-X) and corresponding camera poses jointly, by leveraging the synergy between three critical players: the world, the human, and the camera. Our approach is founded on two key observations. Firstly, camera-frame SMPL-X estimation methods readily recover absolute human depth. Secondly, human motions inherently provide absolute spatial cues. By integrating these insights, we introduce a novel framework, referred to as WHAC, to facilitate world-grounded expressive human pose and shape estimation (EHPS) alongside camera pose estimation, without relying on traditional optimization techniques. Additionally, we present a new synthetic dataset, WHAC-A-Mole, which includes accurately annotated humans and cameras, and features diverse interactive human motions as well as realistic camera trajectories. Extensive experiments on both standard and newly established benchmarks highlight the superiority and efficacy of our framework. We will make the code and dataset publicly available.",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1007/978-3-031-72754-2_2",
+      "url": "https://wqyin.github.io/projects/WHAC/",
+      "shortTitle": "WHAC",
+      "language": "en",
+      "libraryCatalog": "ECVA",
+      "extra": "arXiv:2403.12959 [cs.CV]",
+      "publisher": "Springer Nature Switzerland",
+      "pages": "20-37",
+      "proceedingsTitle": "Computer Vision - ECCV 2024",
+      "conferenceName": "European Conference on Computer Vision"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Wanqi",
+        "lastName": "Yin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Zhongang",
+        "lastName": "Cai",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Ruisi",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Fanzhou",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Chen",
+        "lastName": "Wei",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Haiyi",
+        "lastName": "Mei",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "Weiye",
+        "lastName": "Xiao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 7,
+        "creatorType": "author",
+        "firstName": "Zhitao",
+        "lastName": "Yang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 8,
+        "creatorType": "author",
+        "firstName": "Qingping",
+        "lastName": "Sun",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 9,
+        "creatorType": "author",
+        "firstName": "Atsushi",
+        "lastName": "Yamashita",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 10,
+        "creatorType": "author",
+        "firstName": "Ziwei",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 11,
+        "creatorType": "author",
+        "firstName": "Lei",
+        "lastName": "Yang",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 702,
+        "key": "9WDX7PHL",
+        "path": "storage:Yin 等 - 2024 - WHAC World-Grounded Humans and Cameras.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\9WDX7PHL\\Yin 等 - 2024 - WHAC World-Grounded Humans and Cameras.pdf",
+        "exists": true,
+        "bytes": 6270886,
+        "pages": 18,
+        "sha256": "4d33ff3481c1a053251227d5b67d6157d4beae6b677ec869c90c0df331b82dbc"
+      }
+    ]
+  },
+  {
+    "itemID": 683,
+    "key": "7ZPRE52B",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Human Mesh Recovery From Multiple Shots",
+      "abstractNote": "Videos from edited media like movies are a useful, yet under-explored source of information. The rich variety of appearance and interactions between humans depicted over a large temporal context in these films could be a valuable source of data. However, the richness of data comes at the expense of fundamental challenges such as abrupt shot changes and close up shots of actors with heavy truncation, which limits the applicability of existing human 3D understanding methods. In this paper, we address these limitations with an insight that while shot changes of the same scene incur a discontinuity between frames, the 3D structure of the scene still changes smoothly. This allows us to handle frames before and after the shot change as multi-view signal that provide strong cues to recover the 3D state of the actors. We propose a multi-shot optimization framework, which leads to improved 3D reconstruction and mining of long sequences with pseudo ground truth 3D human mesh. We show that the resulting data is beneficial in the training of various human mesh recovery models: for single image, we achieve improved robustness; for video we propose a pure transformer-based temporal encoder, which can naturally handle missing observations due to shot changes in the input frames. We demonstrate the importance of the insight and proposed models through extensive experiments. The tools we develop open the door to processing and analyzing in 3D content from a large library of edited media, which could be helpful for many downstream applications. Project page: https://geopavlakos.github.io/multishot",
+      "date": "2022-00-00 2022",
+      "DOI": "10.1109/CVPR52688.2022.00154",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Pavlakos_Human_Mesh_Recovery_From_Multiple_Shots_CVPR_2022_paper.html",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2012.09843 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "1485-1495",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Georgios",
+        "lastName": "Pavlakos",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Jitendra",
+        "lastName": "Malik",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Angjoo",
+        "lastName": "Kanazawa",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 703,
+        "key": "L6L3PWXC",
+        "path": "storage:Pavlakos 等 - 2022 - Human Mesh Recovery From Multiple Shots.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\L6L3PWXC\\Pavlakos 等 - 2022 - Human Mesh Recovery From Multiple Shots.pdf",
+        "exists": true,
+        "bytes": 7724299,
+        "pages": 11,
+        "sha256": "3a76fe05e5dab58165330aabfa1ddb75d8c6de32904533d4309f2182b1dac53f"
+      }
+    ]
+  },
+  {
+    "itemID": 684,
+    "key": "H5392U2S",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "LEAP-VO: Long-term Effective Any Point Tracking for Visual Odometry",
+      "abstractNote": "Visual odometry estimates the motion of a moving camera based on visual input. Existing methods, mostly focusing on two-view point tracking, often ignore the rich temporal context in the image sequence, thereby overlooking the global motion patterns and providing no assessment of the full trajectory reliability. These shortcomings hinder performance in scenarios with occlusion, dynamic objects, and low-texture areas. To address these challenges, we present the Long-term Effective Any Point Tracking (LEAP) module. LEAP innovatively combines visual, inter-track, and temporal cues with mindfully selected anchors for dynamic track estimation. Moreover, LEAP's temporal probabilistic formulation integrates distribution updates into a learnable iterative refinement module to reason about point-wise uncertainty. Based on these traits, we develop LEAP-VO, a robust visual odometry system adept at handling occlusions and dynamic scenes. Our mindful integration showcases a novel practice by employing long-term point tracking as the front-end. Extensive experiments demonstrate that the proposed pipeline significantly outperforms existing baselines across various visual odometry benchmarks.",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1109/CVPR52733.2024.01876",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Chen_LEAP-VO_Long-term_Effective_Any_Point_Tracking_for_Visual_Odometry_CVPR_2024_paper.html",
+      "shortTitle": "LEAP-VO",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2401.01887 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "19844-19853",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Weirong",
+        "lastName": "Chen",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Le",
+        "lastName": "Chen",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Rui",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Marc",
+        "lastName": "Pollefeys",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 704,
+        "key": "BF4B79FJ",
+        "path": "storage:Chen 等 - 2024 - LEAP-VO Long-term Effective Any Point Tracking for Visual Odometry.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\BF4B79FJ\\Chen 等 - 2024 - LEAP-VO Long-term Effective Any Point Tracking for Visual Odometry.pdf",
+        "exists": true,
+        "bytes": 10456991,
+        "pages": 10,
+        "sha256": "8d52766788105fbe49af0533c97e0192439922aeafa98ef5ca9b71566ece3b6c"
+      }
+    ]
+  },
+  {
+    "itemID": 685,
+    "key": "4XECTVXX",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views",
+      "abstractNote": "This paper addresses the problem of 3D pose estimation for multiple people in a few calibrated camera views. The main challenge of this problem is to find the cross-view correspondences among noisy and incomplete 2D pose predictions. Most previous methods address this challenge by directly reasoning in 3D using a pictorial structure model, which is inefficient due to the huge state space. We propose a fast and robust approach to solve this problem. Our key idea is to use a multi-way matching algorithm to cluster the detected 2D poses in all views. Each resulting cluster encodes 2D poses of the same person across different views and consistent correspondences across the keypoints, from which the 3D pose of each person can be effectively inferred. The proposed convex optimization based multi-way matching algorithm is efficient and robust against missing and false detections, without knowing the number of people in the scene. Moreover, we propose to combine geometric and appearance cues for cross-view matching. The proposed approach achieves significant performance gains from the state-of-the-art (96.3% vs. 90.6% and 96.9% vs. 88% on the Campus and Shelf datasets, respectively), while being efficient for real-time applications.",
+      "date": "2019-00-00 2019",
+      "DOI": "10.1109/CVPR.2019.00798",
+      "url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Dong_Fast_and_Robust_Multi-Person_3D_Pose_Estimation_From_Multiple_Views_CVPR_2019_paper.html",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:1901.04111 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "7792-7801",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Junting",
+        "lastName": "Dong",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Wen",
+        "lastName": "Jiang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Qixing",
+        "lastName": "Huang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Hujun",
+        "lastName": "Bao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Xiaowei",
+        "lastName": "Zhou",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 705,
+        "key": "T2VAFPLA",
+        "path": "storage:Dong 等 - 2019 - Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\T2VAFPLA\\Dong 等 - 2019 - Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views.pdf",
+        "exists": true,
+        "bytes": 1497309,
+        "pages": 10,
+        "sha256": "83c8b4b46da686d16392239377e62205852cbe6013d25f84ae43d602c69ed84a"
+      }
+    ]
+  },
+  {
+    "itemID": 686,
+    "key": "5FBXCCII",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras",
+      "abstractNote": "This paper contributes a novel realtime multi-person motion capture algorithm using multiview video inputs. Due to the heavy occlusions in each view, joint optimization on the multiview images and multiple temporal frames is indispensable, which brings up the essential challenge of realtime efficiency. To this end, for the first time, we unify per-view parsing, cross-view matching, and temporal tracking into a single optimization framework, i.e., a 4D association graph that each dimension (image space, viewpoint and time) can be treated equally and simultaneously. To solve the 4D association graph efficiently, we further contribute the idea of 4D limb bundle parsing based on heuristic searching, followed with limb bundle assembling by proposing a bundle Kruskal's algorithm. Our method enables a realtime online motion capture system running at 30fps using 5 cameras on a 5-person scene. Benefiting from the unified parsing, matching and tracking constraints, our method is robust to noisy detection, and achieves high-quality online pose reconstruction quality. The proposed method outperforms the state-of-the-art method quantitatively without using high-level appearance information. We also contribute a multiview video dataset synchronized with a marker-based motion capture system for scientific evaluation.",
+      "date": "2020-00-00 2020",
+      "DOI": "10.1109/CVPR42600.2020.00140",
+      "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Zhang_4D_Association_Graph_for_Realtime_Multi-Person_Motion_Capture_Using_Multiple_CVPR_2020_paper.html",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2002.12625 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "1324-1333",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Yuxiang",
+        "lastName": "Zhang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Liang",
+        "lastName": "An",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Tao",
+        "lastName": "Yu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Xiu",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Kun",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Yebin",
+        "lastName": "Liu",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 706,
+        "key": "J5C8L64G",
+        "path": "storage:Zhang 等 - 2020 - 4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\J5C8L64G\\Zhang 等 - 2020 - 4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras.pdf",
+        "exists": true,
+        "bytes": 5557137,
+        "pages": 10,
+        "sha256": "4683bc4170bbe4812624165a24e27e801a941a56d8c3aa5edf96b54da49b89d2"
+      }
+    ]
+  },
+  {
+    "itemID": 687,
+    "key": "BWIB3UIQ",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Learnable Triangulation of Human Pose",
+      "abstractNote": "We present two novel solutions for multi-view 3D human pose estimation based on new learnable triangulation methods that combine 3D information from multiple 2D views. The first (baseline) solution is a basic differentiable algebraic triangulation with an addition of confidence weights estimated from the input images. The second solution is based on a novel method of volumetric aggregation from intermediate 2D backbone feature maps. The aggregated volume is then refined via 3D convolutions that produce final 3D joint heatmaps and allow modelling a human pose prior. Crucially, both approaches are end-to-end differentiable, which allows us to directly optimize the target metric. We demonstrate transferability of the solutions across datasets and considerably improve the multi-view state of the art on the Human3.6M dataset. Video demonstration, annotations and additional materials will be posted on our project page (https://saic-violet.github.io/learnable-triangulation).",
+      "date": "2019-00-00 2019",
+      "DOI": "10.1109/ICCV.2019.00781",
+      "url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Iskakov_Learnable_Triangulation_of_Human_Pose_ICCV_2019_paper.html",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:1905.05754 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "7718-7727",
+      "conferenceName": "Proceedings of the IEEE/CVF International Conference on Computer Vision"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Karim",
+        "lastName": "Iskakov",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Egor",
+        "lastName": "Burkov",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Victor",
+        "lastName": "Lempitsky",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Yury",
+        "lastName": "Malkov",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 707,
+        "key": "N5CQ4QD4",
+        "path": "storage:Iskakov 等 - 2019 - Learnable Triangulation of Human Pose.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\N5CQ4QD4\\Iskakov 等 - 2019 - Learnable Triangulation of Human Pose.pdf",
+        "exists": true,
+        "bytes": 1736748,
+        "pages": 10,
+        "sha256": "39287f80c69c363a8879506fd36fe5b9550b78830b6ab1c76b586fb1f80c6ef3"
+      }
+    ]
+  },
+  {
+    "itemID": 688,
+    "key": "WC9WSCGY",
+    "typeName": "journalArticle",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Look Ma, no markers: holistic performance capture without the hassle",
+      "abstractNote": "We tackle the problem of highly-accurate, holistic performance capture for the face, body and hands simultaneously. Motion-capture technologies used in film and game production typically focus only on face, body or hand capture independently, involve complex and expensive hardware and a high degree of manual intervention from skilled operators. While machine-learning-based approaches exist to overcome these problems, they usually only support a single camera, often operate on a single part of the body, do not produce precise world-space results, and rarely generalize outside specific contexts. In this work, we introduce the first technique for marker-free, high-quality reconstruction of the complete human body, including eyes and tongue, without requiring any calibration, manual intervention or custom hardware. Our approach produces stable world-space results from arbitrary camera rigs as well as supporting varied capture environments and clothing. We achieve this through a hybrid approach that leverages machine learning models trained exclusively on synthetic data and powerful parametric models of human shape and motion. We evaluate our method on a number of body, face and hand reconstruction benchmarks and demonstrate state-of-the-art results that generalize on diverse datasets.",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1145/3687772",
+      "url": "https://microsoft.github.io/SynthMoCap/",
+      "shortTitle": "Look Ma, no markers",
+      "language": "en",
+      "libraryCatalog": "ACM Digital Library",
+      "extra": "arXiv:2410.11520 [cs.CV]",
+      "volume": "43",
+      "pages": "1-12",
+      "publicationTitle": "ACM Transactions on Graphics",
+      "issue": "6"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Charlie",
+        "lastName": "Hewitt",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Fatemeh",
+        "lastName": "Saleh",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Sadegh",
+        "lastName": "Aliakbarian",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Lohit",
+        "lastName": "Petikam",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Shideh",
+        "lastName": "Rezaeifar",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Louis",
+        "lastName": "Florentin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "Zafiirah",
+        "lastName": "Hosenie",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 7,
+        "creatorType": "author",
+        "firstName": "Thomas J",
+        "lastName": "Cashman",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 8,
+        "creatorType": "author",
+        "firstName": "Julien",
+        "lastName": "Valentin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 9,
+        "creatorType": "author",
+        "firstName": "Darren",
+        "lastName": "Cosker",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 10,
+        "creatorType": "author",
+        "firstName": "Tadas",
+        "lastName": "Baltrusaitis",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 708,
+        "key": "65M4349P",
+        "path": "storage:Hewitt 等 - 2024 - Look Ma, no markers holistic performance capture without the hassle.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\65M4349P\\Hewitt 等 - 2024 - Look Ma, no markers holistic performance capture without the hassle.pdf",
+        "exists": true,
+        "bytes": 22102742,
+        "pages": 20,
+        "sha256": "9a8a0b6b10d0b3355e5c2b8f7e1421464d9c2a8829bf8b89c96375ee14d4f694"
+      }
+    ]
+  },
+  {
+    "itemID": 689,
+    "key": "WGM9H7NS",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Multiple View Geometry Transformers for 3D Human Pose Estimation",
+      "abstractNote": "In this work, we aim to improve the 3D reasoning ability of Transformers in multi-view 3D human pose estimation. Recent works have focused on end-to-end learning-based transformer designs, which struggle to resolve geometric information accurately, particularly during occlusion. Instead, we propose a novel hybrid model, MVGFormer, which has a series of geometric and appearance modules organized in an iterative manner. The geometry modules are learning-free and handle all viewpoint-dependent 3D tasks geometrically which notably improves the model's generalization ability. The appearance modules are learnable and are dedicated to estimating 2D poses from image signals end-to-end which enables them to achieve accurate estimates even when occlusion occurs, leading to a model that is both accurate and generalizable to new cameras and geometries. We evaluate our approach for both in-domain and out-of-domain settings, where our model consistently outperforms state-of-the-art methods, and especially does so by a significant margin in the out-of-domain setting. We will release the code and models: https://github.com/XunshanMan/MVGFormer.",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1109/CVPR52733.2024.00074",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Liao_Multiple_View_Geometry_Transformers_for_3D_Human_Pose_Estimation_CVPR_2024_paper.html",
+      "shortTitle": "MVGFormer",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2311.10983 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "708-717",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Ziwei",
+        "lastName": "Liao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Jialiang",
+        "lastName": "Zhu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Chunyu",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Han",
+        "lastName": "Hu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Steven L.",
+        "lastName": "Waslander",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 709,
+        "key": "3VE2BIQD",
+        "path": "storage:Liao 等 - 2024 - Multiple View Geometry Transformers for 3D Human Pose Estimation.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\3VE2BIQD\\Liao 等 - 2024 - Multiple View Geometry Transformers for 3D Human Pose Estimation.pdf",
+        "exists": true,
+        "bytes": 2231487,
+        "pages": 10,
+        "sha256": "c23dad6abf8f33918de8eb861fc29e13c31c54bc01800e7c0112cd90335ebd67"
+      }
+    ]
+  },
+  {
+    "itemID": 690,
+    "key": "U4J6UW73",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "AvatarPose: Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Videos",
+      "abstractNote": "Despite progress in human motion capture, existing multi-view methods often face challenges in estimating the 3D pose and shape of multiple closely interacting people. This difficulty arises from reliance on accurate 2D joint estimations, which are hard to obtain due to occlusions and body contact when people are in close interaction. To address this, we propose a novel method leveraging the personalized implicit neural avatar of each individual as a prior, which significantly improves the robustness and precision of this challenging pose estimation task. Concretely, the avatars are efficiently reconstructed via layered volume rendering from sparse multi-view videos. The reconstructed avatar prior allows for the direct optimization of 3D poses based on color and silhouette rendering loss, bypassing the issues associated with noisy 2D detections. To handle interpenetration, we propose a collision loss on the overlapping shape regions of avatars to add penetration constraints. Moreover, both 3D poses and avatars are optimized in an alternating manner. Our experimental results demonstrate state-of-the-art performance on several public datasets.",
+      "date": "2024-00-00 2024",
+      "DOI": "10.1007/978-3-031-73668-1_13",
+      "url": "https://eccv.ecva.net/virtual/2024/poster/2017",
+      "shortTitle": "AvatarPose",
+      "language": "en",
+      "libraryCatalog": "ECVA",
+      "extra": "arXiv:2408.02110 [cs.CV]",
+      "publisher": "Springer Nature Switzerland",
+      "pages": "215-233",
+      "proceedingsTitle": "Computer Vision - ECCV 2024",
+      "conferenceName": "European Conference on Computer Vision"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Feichi",
+        "lastName": "Lu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Zijian",
+        "lastName": "Dong",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Jie",
+        "lastName": "Song",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Otmar",
+        "lastName": "Hilliges",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 710,
+        "key": "AWZDEPLI",
+        "path": "storage:Lu 等 - 2024 - AvatarPose Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Video.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\AWZDEPLI\\Lu 等 - 2024 - AvatarPose Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Video.pdf",
+        "exists": true,
+        "bytes": 9983576,
+        "pages": 20,
+        "sha256": "5309febdf0ac67004e20ee452b8a655cd9c80e7c78eeed81c68751463aeb8b29"
+      }
+    ]
+  },
+  {
+    "itemID": 691,
+    "key": "3YNNWPAC",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Epipolar Transformers",
+      "abstractNote": "A common approach to localize 3D human joints in a synchronized and calibrated multi-view setup consists of two-steps: (1) apply a 2D detector separately on each view to localize joints in 2D, and (2) perform robust triangulation on 2D detections from each view to acquire the 3D joint locations. However, in step 1, the 2D detector is limited to solving challenging cases which could potentially be better resolved in 3D, such as occlusions and oblique viewing angles, purely in 2D without leveraging any 3D information. Therefore, we propose the differentiable \"epipolar transformer\", which enables the 2D detector to leverage 3D-aware features to improve 2D pose estimation. The intuition is: given a 2D location p in the current view, we would like to first find its corresponding point p' in a neighboring view, and then combine the features at p' with the features at p, thus leading to a 3D-aware feature at p. Inspired by stereo matching, the epipolar transformer leverages epipolar constraints and feature matching to approximate the features at p'. Experiments on InterHand and Human3.6M show that our approach has consistent improvements over the baselines. Specifically, in the condition where no external data is used, our Human3.6M model trained with ResNet-50 backbone and image size 256 x 256 outperforms state-of-the-art by 4.23 mm and achieves MPJPE 26.9 mm.",
+      "date": "2020-00-00 2020",
+      "DOI": "10.1109/CVPR42600.2020.00780",
+      "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/He_Epipolar_Transformers_CVPR_2020_paper.html",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2005.04551 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "7779-7788",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Yihui",
+        "lastName": "He",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Rui",
+        "lastName": "Yan",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Katerina",
+        "lastName": "Fragkiadaki",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Shoou-I",
+        "lastName": "Yu",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 711,
+        "key": "LRD6XTUE",
+        "path": "storage:He 等 - 2020 - Epipolar Transformers.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\LRD6XTUE\\He 等 - 2020 - Epipolar Transformers.pdf",
+        "exists": true,
+        "bytes": 824497,
+        "pages": 10,
+        "sha256": "0ee229a0bd3277ab164487766dd281bd609f5e0523918002cf59aa6146e8f460"
+      }
+    ]
+  },
+  {
+    "itemID": 692,
+    "key": "CAYH66GF",
+    "typeName": "preprint",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+      "abstractNote": "The human-like form of humanoid robots positions them uniquely to achieve the agility and versatility in motor skills that humans possess. Learning from human demonstrations offers a scalable approach to acquiring these capabilities. However, prior works either produce unnatural motions or rely on motion-specific tuning to achieve satisfactory naturalness. Furthermore, these methods are often motion- or goal-specific, lacking the versatility to compose diverse skills, especially when solving unseen tasks. We present BeyondMimic, a framework that scales to diverse motions and carries the versatility to compose them seamlessly in tackling unseen downstream tasks. At heart, a compact motion-tracking formulation enables mastering a wide range of radically agile behaviors, including aerial cartwheels, spin-kicks, flip-kicks, and sprinting, with a single setup and shared hyperparameters, all while achieving state-of-the-art human-like performance. Moving beyond the mere imitation of existing motions, we propose a unified latent diffusion model that empowers versatile goal specification, seamless task switching, and dynamic composition of these agile behaviors. Leveraging classifier guidance, a diffusion-specific technique for test-time optimization toward novel objectives, our model extends its capability to solve downstream tasks never encountered during training, including motion inpainting, joystick teleoperation, and obstacle avoidance, and transfers these skills zero-shot to real hardware. This work opens new frontiers for humanoid robots by pushing the limits of scalable human-like motor skill acquisition from human motion and advancing seamless motion synthesis that achieves generalization and versatility beyond training setups.",
+      "date": "2025-08-11 2025-08-11",
+      "DOI": "10.48550/arXiv.2508.08241",
+      "url": "https://arxiv.org/abs/2508.08241",
+      "shortTitle": "BeyondMimic",
+      "language": "en",
+      "libraryCatalog": "arXiv.org",
+      "extra": "arXiv:2508.08241 [cs.RO]",
+      "repository": "arXiv",
+      "archiveID": "arXiv:2508.08241"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Qiayuan",
+        "lastName": "Liao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Takara E.",
+        "lastName": "Truong",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Xiaoyu",
+        "lastName": "Huang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Yuman",
+        "lastName": "Gao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Guy",
+        "lastName": "Tevet",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Koushil",
+        "lastName": "Sreenath",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 6,
+        "creatorType": "author",
+        "firstName": "C. Karen",
+        "lastName": "Liu",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 712,
+        "key": "HFZEDV4N",
+        "path": "storage:Liao 等 - 2025 - BeyondMimic From Motion Tracking to Versatile Humanoid Control via Guided Diffusion.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\HFZEDV4N\\Liao 等 - 2025 - BeyondMimic From Motion Tracking to Versatile Humanoid Control via Guided Diffusion.pdf",
+        "exists": true,
+        "bytes": 12502471,
+        "pages": 59,
+        "sha256": "6219a2b66ccdab4233a1043439bceaaea3252dadbb037b470671584fc1487db1"
+      }
+    ]
+  },
+  {
+    "itemID": 693,
+    "key": "YSRCS2YU",
+    "typeName": "preprint",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos",
+      "abstractNote": "Simulation offers a promising approach for cheaply scaling training data for generalist policies. To scalably generate data from diverse and realistic tasks, existing algorithms either rely on large language models (LLMs) that may hallucinate tasks not interesting for robotics; or digital twins, which require careful real-to-sim alignment and are hard to scale. To address these challenges, we introduce Video2Policy, a novel framework that leverages internet RGB videos to reconstruct tasks based on everyday human behavior. Our approach comprises two phases: (1) task generation in simulation from videos; and (2) reinforcement learning utilizing in-context LLM-generated reward functions iteratively. We demonstrate the efficacy of Video2Policy by reconstructing over 100 videos from the Something-Something-v2 (SSv2) dataset, which depicts diverse and complex human behaviors on 9 different tasks. Our method can successfully train RL policies on such tasks, including complex and challenging tasks such as throwing. Finally, we show that the generated simulation data can be scaled up for training a general policy, and it can be transferred back to the real robot in a Real2Sim2Real way.",
+      "date": "2025-02-14 2025-02-14",
+      "DOI": "10.48550/arXiv.2502.09886",
+      "url": "https://arxiv.org/abs/2502.09886",
+      "shortTitle": "Video2Policy",
+      "language": "en",
+      "libraryCatalog": "arXiv.org",
+      "extra": "arXiv:2502.09886 [cs.RO]",
+      "repository": "arXiv",
+      "archiveID": "arXiv:2502.09886"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Weirui",
+        "lastName": "Ye",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Fangchen",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Zheng",
+        "lastName": "Ding",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Yang",
+        "lastName": "Gao",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Oleh",
+        "lastName": "Rybkin",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Pieter",
+        "lastName": "Abbeel",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 713,
+        "key": "UQ2GLF3Z",
+        "path": "storage:Ye 等 - 2025 - Video2Policy Scaling up Manipulation Tasks in Simulation through Internet Videos.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\UQ2GLF3Z\\Ye 等 - 2025 - Video2Policy Scaling up Manipulation Tasks in Simulation through Internet Videos.pdf",
+        "exists": true,
+        "bytes": 952904,
+        "pages": 16,
+        "sha256": "780490cdf94fb207440f0552ef753929142dd61a3fbda60921e708dfcad1e257"
+      }
+    ]
+  },
+  {
+    "itemID": 694,
+    "key": "4CHLW9L4",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras",
+      "abstractNote": "We introduce DROID-SLAM, a new deep learning based SLAM system. DROID-SLAM consists of recurrent iterative updates of camera pose and pixelwise depth through a Dense Bundle Adjustment layer. DROID-SLAM is accurate, achieving large improvements over prior work, and robust, suffering from substantially fewer catastrophic failures. Despite training on monocular video, it can leverage stereo or RGB-D video to achieve improved performance at test time. The URL to our open source code is https://github.com/princeton-vl/DROID-SLAM.",
+      "date": "2021-12-06 2021-12-06",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/89fcd07f20b6785b92134bd6c1d0fa42-Abstract.html",
+      "shortTitle": "DROID-SLAM",
+      "language": "en",
+      "libraryCatalog": "Neural Information Processing Systems",
+      "extra": "arXiv:2108.10869 [cs.CV]",
+      "volume": "34",
+      "publisher": "Curran Associates, Inc.",
+      "pages": "16558-16569",
+      "proceedingsTitle": "Advances in Neural Information Processing Systems"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Zachary",
+        "lastName": "Teed",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Jia",
+        "lastName": "Deng",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 714,
+        "key": "T3AP9RNT",
+        "path": "storage:Teed和Deng - 2021 - DROID-SLAM Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\T3AP9RNT\\Teed和Deng - 2021 - DROID-SLAM Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras.pdf",
+        "exists": true,
+        "bytes": 5062959,
+        "pages": 12,
+        "sha256": "1b16ca146edbdfd95606334eaf6a74b1807dc0d29044a259d916f2b9a768111d"
+      }
+    ]
+  },
+  {
+    "itemID": 695,
+    "key": "GRN6NVAM",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "You Only Teach Once: Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations",
+      "abstractNote": "Bimanual robotic manipulation is a long-standing challenge of embodied intelligence due to its characteristics of dual-arm spatial-temporal coordination and high-dimensional action spaces. Previous studies rely on pre-defined action taxonomies or direct teleoperation to alleviate or circumvent these issues, often making them lack simplicity, versatility and scalability. Differently, we believe that the most effective and efficient way for teaching bimanual manipulation is learning from human demonstrated videos, where rich features such as spatial-temporal positions, dynamic postures, interaction states and dexterous transitions are available almost for free. In this work, we propose the YOTO (You Only Teach Once), which can extract and then inject patterns of bimanual actions from as few as a single binocular observation of hand movements, and teach dual robot arms various complex tasks. Furthermore, based on keyframes-based motion trajectories, we devise a subtle solution for rapidly generating training demonstrations with diverse variations of manipulated objects and their locations. These data can then be used to learn a customized bimanual diffusion policy (BiDP) across diverse scenes. In experiments, YOTO achieves impressive performance in mimicking 5 intricate long-horizon bimanual tasks, possesses strong generalization under different visual and spatial conditions, and outperforms existing visuomotor imitation learning methods in accuracy and efficiency. Our project link is https://hnuzhy.github.io/projects/YOTO.",
+      "date": "2025-06-21 2025-06-21",
+      "DOI": "10.15607/RSS.2025.XXI.149",
+      "url": "https://www.roboticsproceedings.org/rss21/p149.html",
+      "shortTitle": "YOTO",
+      "language": "en",
+      "libraryCatalog": "Robotics: Science and Systems",
+      "extra": "arXiv:2501.14208 [cs.RO]",
+      "volume": "21",
+      "publisher": "Robotics: Science and Systems Foundation",
+      "proceedingsTitle": "Robotics: Science and Systems XXI",
+      "conferenceName": "Robotics: Science and Systems XXI"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Huayi",
+        "lastName": "Zhou",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Ruixiang",
+        "lastName": "Wang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Yunxin",
+        "lastName": "Tai",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Yueci",
+        "lastName": "Deng",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Guiliang",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 5,
+        "creatorType": "author",
+        "firstName": "Kui",
+        "lastName": "Jia",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 715,
+        "key": "I9BN8I5S",
+        "path": "storage:Zhou 等 - 2025 - You Only Teach Once Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\I9BN8I5S\\Zhou 等 - 2025 - You Only Teach Once Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations.pdf",
+        "exists": true,
+        "bytes": 15312933,
+        "pages": 22,
+        "sha256": "a1065eb98fe1c4d5a14491823dd26b01ae76d16b9da8d4d3e8797fed8243893d"
+      }
+    ]
+  },
+  {
+    "itemID": 696,
+    "key": "RTY5PR6T",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "HaWoR: World-Space Hand Motion Reconstruction from Egocentric Videos",
+      "abstractNote": "Despite the advent in 3D hand pose estimation, current methods predominantly focus on single-image 3D hand reconstruction in the camera frame, overlooking the world-space motion of the hands. Such limitation prohibits their direct use in egocentric video settings, where hands and camera are continuously in motion. In this work, we propose HaWoR, a high-fidelity method for hand motion reconstruction in world coordinates from egocentric videos. We propose to decouple the task by reconstructing the hand motion in the camera space and estimating the camera trajectory in the world coordinate system. To achieve precise camera trajectory estimation, we propose an adaptive egocentric SLAM framework that addresses the shortcomings of traditional SLAM methods, providing robust performance under challenging camera dynamics. To ensure robust hand motion trajectories, even when the hands move out of view frustum, we devise a novel motion infiller network that effectively completes the missing frames of the sequence. Through extensive quantitative and qualitative evaluations, we demonstrate that HaWoR achieves state-of-the-art performance on both hand motion reconstruction and world-frame camera trajectory estimation under different egocentric benchmark datasets. Code and models are available on https://hawor-project.github.io/ .",
+      "date": "2025-00-00 2025",
+      "DOI": "10.1109/CVPR52734.2025.00175",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_HaWoR_World-Space_Hand_Motion_Reconstruction_from_Egocentric_Videos_CVPR_2025_paper.html",
+      "shortTitle": "HaWoR",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2501.02973 [cs.CV]",
+      "publisher": "IEEE",
+      "pages": "1805-1815",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Jinglei",
+        "lastName": "Zhang",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Jiankang",
+        "lastName": "Deng",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Chao",
+        "lastName": "Ma",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Rolandos Alexandros",
+        "lastName": "Potamias",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 716,
+        "key": "TC45TNIZ",
+        "path": "storage:Zhang 等 - 2025 - HaWoR World-Space Hand Motion Reconstruction from Egocentric Videos.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\TC45TNIZ\\Zhang 等 - 2025 - HaWoR World-Space Hand Motion Reconstruction from Egocentric Videos.pdf",
+        "exists": true,
+        "bytes": 1645476,
+        "pages": 11,
+        "sha256": "d90c143bfc4e73d5fa6ca41fe601348a72fd01f9b25e91b2b47b853f46e39553"
+      }
+    ]
+  },
+  {
+    "itemID": 697,
+    "key": "7C5PJZZ6",
+    "typeName": "conferencePaper",
+    "dateAdded": "2026-08-26 06:34:06",
+    "fields": {
+      "title": "ManipTrans: Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning",
+      "abstractNote": "Human hands play a central role in interacting, motivating increasing research in dexterous robotic manipulation. Data-driven embodied AI algorithms demand precise, large-scale, human-like manipulation sequences, which are challenging to obtain with conventional reinforcement learning or real-world teleoperation. To address this, we introduce ManipTrans, a novel two-stage method for efficiently transferring human bimanual skills to dexterous robotic hands in simulation. ManipTrans first pre-trains a generalist trajectory imitator to mimic hand motion, then fine-tunes a specific residual module under interaction constraints, enabling efficient learning and accurate execution of complex bimanual tasks. Experiments show that ManipTrans surpasses state-of-the-art methods in success rate, fidelity, and efficiency. Leveraging ManipTrans, we transfer multiple hand-object datasets to robotic hands, creating DexManipNet, a large-scale dataset featuring previously unexplored tasks like pen capping and bottle unscrewing. DexManipNet comprises 3.3K episodes of robotic manipulation and is easily extensible, facilitating further policy training for dexterous hands and enabling real-world deployments.",
+      "date": "2025-00-00 2025",
+      "DOI": "10.1109/CVPR52734.2025.00656",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Li_ManipTrans_Efficient_Dexterous_Bimanual_Manipulation_Transfer_via_Residual_Learning_CVPR_2025_paper.html",
+      "shortTitle": "ManipTrans",
+      "language": "en",
+      "libraryCatalog": "openaccess.thecvf.com",
+      "extra": "arXiv:2503.21860 [cs.RO]",
+      "publisher": "IEEE",
+      "pages": "6991-7003",
+      "conferenceName": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    },
+    "creators": [
+      {
+        "orderIndex": 0,
+        "creatorType": "author",
+        "firstName": "Kailin",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 1,
+        "creatorType": "author",
+        "firstName": "Puhao",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 2,
+        "creatorType": "author",
+        "firstName": "Tengyu",
+        "lastName": "Liu",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 3,
+        "creatorType": "author",
+        "firstName": "Yuyang",
+        "lastName": "Li",
+        "fieldMode": 0
+      },
+      {
+        "orderIndex": 4,
+        "creatorType": "author",
+        "firstName": "Siyuan",
+        "lastName": "Huang",
+        "fieldMode": 0
+      }
+    ],
+    "pdfs": [
+      {
+        "itemID": 717,
+        "key": "3BS6SSTR",
+        "path": "storage:Li 等 - 2025 - ManipTrans Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning.pdf",
+        "contentType": "application/pdf",
+        "linkMode": 1,
+        "resolvedPath": "F:\\ZOTERO\\storage\\3BS6SSTR\\Li 等 - 2025 - ManipTrans Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning.pdf",
+        "exists": true,
+        "bytes": 3629834,
+        "pages": 13,
+        "sha256": "8f98edb8a7cfd59ebf0a2e5894c65fb81c16567026c74d9500a9a67136ad499b"
+      }
+    ]
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "slug": "wham",
+    "arxiv": "2312.07531",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Shin_WHAM_Reconstructing_World-grounded_Humans_with_Accurate_3D_Motion_CVPR_2024_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content/CVPR2024/papers/Shin_WHAM_Reconstructing_World-grounded_Humans_with_Accurate_3D_Motion_CVPR_2024_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\wham__arxiv-2312.07531.pdf",
+    "bytes": 8645982,
+    "pages": 11,
+    "sha256": "776d4a4b87c2fba99e3349efddead79f788c7870cc926ca9618a295ce1c227f7",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "slahmr",
+    "arxiv": "2302.12827",
+    "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ye_Decoupling_Human_and_Camera_Motion_From_Videos_in_the_Wild_CVPR_2023_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ye_Decoupling_Human_and_Camera_Motion_From_Videos_in_the_Wild_CVPR_2023_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\slahmr__arxiv-2302.12827.pdf",
+    "bytes": 5557212,
+    "pages": 11,
+    "sha256": "79d62b71c0eb7962557c886a978933b5d9c6f3011c11a69e5287528cdbb9dc35",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "tram",
+    "arxiv": "2403.17346",
+    "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/01796.pdf",
+    "finalURL": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/01796.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\tram__arxiv-2403.17346.pdf",
+    "bytes": 5399589,
+    "pages": 21,
+    "sha256": "057c123aefc7cd5b6c50da85e10d12c50f179417cd49a355e6502c209264f097",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "pace",
+    "arxiv": "2310.13768",
+    "url": "https://arxiv.org/pdf/2310.13768",
+    "finalURL": "https://arxiv.org/pdf/2310.13768",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\pace__arxiv-2310.13768.pdf",
+    "bytes": 15274014,
+    "pages": 13,
+    "sha256": "67bd1fb31148bf33fbafebc3c103b19e0cf3267004285746aba3f1050e7eb0a9",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "whac",
+    "arxiv": "2403.12959",
+    "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04945.pdf",
+    "finalURL": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04945.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\whac__arxiv-2403.12959.pdf",
+    "bytes": 6270886,
+    "pages": 18,
+    "sha256": "4d33ff3481c1a053251227d5b67d6157d4beae6b677ec869c90c0df331b82dbc",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "multishot_hmr",
+    "arxiv": "2012.09843",
+    "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Pavlakos_Human_Mesh_Recovery_From_Multiple_Shots_CVPR_2022_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content/CVPR2022/papers/Pavlakos_Human_Mesh_Recovery_From_Multiple_Shots_CVPR_2022_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\multishot_hmr__arxiv-2012.09843.pdf",
+    "bytes": 7724299,
+    "pages": 11,
+    "sha256": "3a76fe05e5dab58165330aabfa1ddb75d8c6de32904533d4309f2182b1dac53f",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "leap_vo",
+    "arxiv": "2401.01887",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Chen_LEAP-VO_Long-term_Effective_Any_Point_Tracking_for_Visual_Odometry_CVPR_2024_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content/CVPR2024/papers/Chen_LEAP-VO_Long-term_Effective_Any_Point_Tracking_for_Visual_Odometry_CVPR_2024_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\leap_vo__arxiv-2401.01887.pdf",
+    "bytes": 10456991,
+    "pages": 10,
+    "sha256": "8d52766788105fbe49af0533c97e0192439922aeafa98ef5ca9b71566ece3b6c",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "mvpose",
+    "arxiv": "1901.04111",
+    "url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Dong_Fast_and_Robust_Multi-Person_3D_Pose_Estimation_From_Multiple_Views_CVPR_2019_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Dong_Fast_and_Robust_Multi-Person_3D_Pose_Estimation_From_Multiple_Views_CVPR_2019_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\mvpose__arxiv-1901.04111.pdf",
+    "bytes": 1497309,
+    "pages": 10,
+    "sha256": "83c8b4b46da686d16392239377e62205852cbe6013d25f84ae43d602c69ed84a",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "assoc4d",
+    "arxiv": "2002.12625",
+    "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Zhang_4D_Association_Graph_for_Realtime_Multi-Person_Motion_Capture_Using_Multiple_CVPR_2020_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Zhang_4D_Association_Graph_for_Realtime_Multi-Person_Motion_Capture_Using_Multiple_CVPR_2020_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\assoc4d__arxiv-2002.12625.pdf",
+    "bytes": 5557137,
+    "pages": 10,
+    "sha256": "4683bc4170bbe4812624165a24e27e801a941a56d8c3aa5edf96b54da49b89d2",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "learnable_triangulation",
+    "arxiv": "1905.05754",
+    "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Iskakov_Learnable_Triangulation_of_Human_Pose_ICCV_2019_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Iskakov_Learnable_Triangulation_of_Human_Pose_ICCV_2019_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\learnable_triangulation__arxiv-1905.05754.pdf",
+    "bytes": 1736748,
+    "pages": 10,
+    "sha256": "39287f80c69c363a8879506fd36fe5b9550b78830b6ab1c76b586fb1f80c6ef3",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "look_ma",
+    "arxiv": "2410.11520",
+    "url": "https://arxiv.org/pdf/2410.11520",
+    "finalURL": "https://arxiv.org/pdf/2410.11520",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\look_ma__arxiv-2410.11520.pdf",
+    "bytes": 22102742,
+    "pages": 20,
+    "sha256": "9a8a0b6b10d0b3355e5c2b8f7e1421464d9c2a8829bf8b89c96375ee14d4f694",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "mvgformer",
+    "arxiv": "2311.10983",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Liao_Multiple_View_Geometry_Transformers_for_3D_Human_Pose_Estimation_CVPR_2024_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content/CVPR2024/papers/Liao_Multiple_View_Geometry_Transformers_for_3D_Human_Pose_Estimation_CVPR_2024_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\mvgformer__arxiv-2311.10983.pdf",
+    "bytes": 2231487,
+    "pages": 10,
+    "sha256": "c23dad6abf8f33918de8eb861fc29e13c31c54bc01800e7c0112cd90335ebd67",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "avatarpose",
+    "arxiv": "2408.02110",
+    "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06979.pdf",
+    "finalURL": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06979.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\avatarpose__arxiv-2408.02110.pdf",
+    "bytes": 9983576,
+    "pages": 20,
+    "sha256": "5309febdf0ac67004e20ee452b8a655cd9c80e7c78eeed81c68751463aeb8b29",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "epipolar_transformers",
+    "arxiv": "2005.04551",
+    "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/He_Epipolar_Transformers_CVPR_2020_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content_CVPR_2020/papers/He_Epipolar_Transformers_CVPR_2020_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\epipolar_transformers__arxiv-2005.04551.pdf",
+    "bytes": 824497,
+    "pages": 10,
+    "sha256": "0ee229a0bd3277ab164487766dd281bd609f5e0523918002cf59aa6146e8f460",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "beyondmimic",
+    "arxiv": "2508.08241",
+    "url": "https://arxiv.org/pdf/2508.08241",
+    "finalURL": "https://arxiv.org/pdf/2508.08241",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\beyondmimic__arxiv-2508.08241.pdf",
+    "bytes": 12502471,
+    "pages": 59,
+    "sha256": "6219a2b66ccdab4233a1043439bceaaea3252dadbb037b470671584fc1487db1",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "video2policy",
+    "arxiv": "2502.09886",
+    "url": "https://arxiv.org/pdf/2502.09886",
+    "finalURL": "https://arxiv.org/pdf/2502.09886",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\video2policy__arxiv-2502.09886.pdf",
+    "bytes": 952904,
+    "pages": 16,
+    "sha256": "780490cdf94fb207440f0552ef753929142dd61a3fbda60921e708dfcad1e257",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "droid_slam",
+    "arxiv": "2108.10869",
+    "url": "https://proceedings.neurips.cc/paper/2021/file/89fcd07f20b6785b92134bd6c1d0fa42-Paper.pdf",
+    "finalURL": "https://proceedings.neurips.cc/paper/2021/file/89fcd07f20b6785b92134bd6c1d0fa42-Paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\droid_slam__arxiv-2108.10869.pdf",
+    "bytes": 5062959,
+    "pages": 12,
+    "sha256": "1b16ca146edbdfd95606334eaf6a74b1807dc0d29044a259d916f2b9a768111d",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "yoto",
+    "arxiv": "2501.14208",
+    "url": "https://www.roboticsproceedings.org/rss21/p149.pdf",
+    "finalURL": "https://www.roboticsproceedings.org/rss21/p149.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\yoto__arxiv-2501.14208.pdf",
+    "bytes": 15312933,
+    "pages": 22,
+    "sha256": "a1065eb98fe1c4d5a14491823dd26b01ae76d16b9da8d4d3e8797fed8243893d",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "hawor",
+    "arxiv": "2501.02973",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zhang_HaWoR_World-Space_Hand_Motion_Reconstruction_from_Egocentric_Videos_CVPR_2025_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zhang_HaWoR_World-Space_Hand_Motion_Reconstruction_from_Egocentric_Videos_CVPR_2025_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\hawor__arxiv-2501.02973.pdf",
+    "bytes": 1645476,
+    "pages": 11,
+    "sha256": "d90c143bfc4e73d5fa6ca41fe601348a72fd01f9b25e91b2b47b853f46e39553",
+    "contentType": "application/pdf"
+  },
+  {
+    "slug": "maniptrans",
+    "arxiv": "2503.21860",
+    "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_ManipTrans_Efficient_Dexterous_Bimanual_Manipulation_Transfer_via_Residual_Learning_CVPR_2025_paper.pdf",
+    "finalURL": "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_ManipTrans_Efficient_Dexterous_Bimanual_Manipulation_Transfer_via_Residual_Learning_CVPR_2025_paper.pdf",
+    "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\maniptrans__arxiv-2503.21860.pdf",
+    "bytes": 3629834,
+    "pages": 13,
+    "sha256": "8f98edb8a7cfd59ebf0a2e5894c65fb81c16567026c74d9500a9a67136ad499b",
+    "contentType": "application/pdf"
+  }
+]

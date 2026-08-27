@@ -1,0 +1,1079 @@
+
+===== PAGE 1 / 11 =====
+Decoupling Human and Camera Motion from Videos in the Wild
+Vickie Ye Georgios Pavlakos Jitendra Malik Angjoo Kanazawa
+University of California, Berkeley
+Input Video
+…………
+Human Motion in the World Frame
+Figure 1. 4D Reconstruction of People from Videos in-the-Wild. We present SLAHMR: Simultaneous Localization And Human Mesh
+Recovery, a method that given a video of moving people (top), recovers the global trajectories of all people and cameras in the world
+coordinate space (bottom). We combine geometric insights, which determine relative camera motion, with learned human motion priors,
+which constrain a person’s plausible displacement between frames, to position the people and cameras in the shared world frame through
+time. Our method can recover the global trajectories of all detected people from in-the-wild videos with uncontrolled camera and human
+motion. Please see the project page to see the full video results.
+Abstract
+We propose a method to reconstruct global human tra-
+jectories from videos in the wild. Our optimization method
+decouples the camera and human motion, which allows us
+to place people in the same world coordinate frame. Most
+existing methods do not model the camera motion; meth-
+ods that rely on the background pixels to infer 3D human
+motion usually require a full scene reconstruction, which
+is often not possible for in-the-wild videos. However, even
+when existing SLAM systems cannot recover accurate scene
+reconstructions, the background pixel motion still provides
+enough signal to constrain the camera motion. We show
+that relative camera estimates along with data-driven hu-
+man motion priors can resolve the scene scale ambiguity
+and recover global human trajectories. Our method robustly
+recovers the global 3D trajectories of people in challeng-
+ing in-the-wild videos, such as PoseTrack. We quantify our
+improvement over existing methods on 3D human dataset
+Egobody. We further demonstrate that our recovered camera
+scale allows us to reason about motion of multiple people in
+a shared coordinate frame, which improves performance of
+downstream tracking in PoseTrack.
+1. Introduction
+Consider the video sequence in Figure 1. As human ob-
+servers, we can clearly perceive that the camera is following
+the athlete as he runs across the field. However, when this
+dynamic 3D scene is projected onto 2D images, because the
+camera tracks the athlete, the athlete appears to be at the
+center of the camera frame throughout the sequence — i.e.
+the projection only captures the net motion of the underlying
+human and camera trajectory. Thus, if we rely only on the
+person’s 2D motion, as many human video reconstruction
+methods do, we cannot recover their original trajectory in
+the world (Figure 1 bottom left). To recover the person’s 3D
+motion in the world (Figure 1 bottom right), we must also
+reason about how much the camera is moving.
+We present an approach that models the camera motion
+to recover the 3D human motion in the world from videos
+in the wild. Our system can handle multiple people and re-
+constructs their motion in the same world coordinate frame,
+enabling us to capture their spatial relationships. Recovering
+the underlying human motion and their spatial relationships
+is a key step towards understanding humans from in-the-wild
+videos. Tasks, such as autonomous planning in environments
+with humans [50], or recognition of human interactions with
+This CVPR paper is the Open Access version, provided by the Computer Vision Foundation.
+Except for this watermark, it is identical to the accepted version;
+the final published version of the proceedings is available on IEEE Xplore.
+21222
+
+===== PAGE 2 / 11 =====
+the environment [68] and other people [21, 37], rely on in-
+formation about global human trajectories. Current methods
+that recover global trajectories either require additional sen-
+sors, e.g. multiple cameras or depth sensors [11, 51], or
+dense 3D reconstruction of the environment [12, 31], both
+of which are only realistic in active or controlled capture
+settings. Our method acquires these global trajectories from
+videos in the wild, with no constraints on the capture setup,
+camera motion, or prior knowledge of the environment. Be-
+ing able to do this from dynamic cameras is particularly
+relevant with the emergence of large-scale egocentric video
+datasets [5, 9, 69].
+To do this, given an input RGB video, we first estimate
+the relative camera motion between frames from the static
+scene’s pixel motion with a SLAM system [56]. At the
+same time, we estimate the identities and body poses of all
+detected people with a 3D human tracking system [45]. We
+use these estimates to initialize the trajectories of the humans
+and cameras in the shared world frame. We then optimize
+these global trajectories over multiple stages to be consistent
+with both the 2D observations in the video and learned priors
+about how human move in the world [46]. We illustrate
+our pipeline in Figure 2. Unlike existing works [11, 31], we
+optimize over human and camera trajectories in the world
+frame without requiring an accurate 3D reconstruction of
+the static scene. Because of this, our method operates on
+videos captured in the wild, a challenging domain for prior
+methods that require good 3D geometry, since these videos
+rarely contain camera viewpoints with sufficient baselines
+for reliable scene reconstruction.
+We combine two main insights to enable this optimization.
+First, even when the scene parallax is insufficient for accu-
+rate scene reconstruction, it still allows reasonable estimates
+of camera motion up to an arbitrary scale factor. In fact, in
+Figure 2, the recovered scene structure for the input video
+is a degenerate flat plane, but the relative camera motion
+still explains the scene parallax between frames. Second,
+human bodies can move realistically in the world in a small
+range of ways. Learned priors capture this space of realistic
+human motion well. We use these insights to parameterize
+the camera trajectory to be both consistent with the scene
+parallax and the 2D reprojection of realistic human trajecto-
+ries in the world. Specifically, we optimize over the scale of
+camera displacement, using the relative camera estimates, to
+be consistent with the human displacement. Moreover, when
+multiple people are present in a video, as is often the case
+in in-the-wild videos, the motions of all the people further
+constrains the camera scale, allowing our method to operate
+on complex videos of people.
+We evaluate our approach on EgoBody [69], a new dataset
+of videos captured with a dynamic (ego-centric) camera
+with ground truth 3D global human motion trajectory. Our
+approach achieves significant improvement upon the state-
+of-the-art method that also tries to recover the human mo-
+tion without considering the signal provided by the back-
+ground pixels [63]. We further evaluate our approach on
+PoseTrack [1], a challenging in-the-wild video dataset origi-
+nally designed for tracking. To demonstrate the robustness
+of our approach, we provide the results on all PoseTrack
+validation sequences on our project page. On top of qualita-
+tive evaluation, since there are no 3D ground-truth labels in
+PoseTrack, we test our approach through an evaluation on
+the downstream application of tracking. We show that the re-
+covered scaled camera motion trajectory can be directly used
+in the PHALP system [45] to improve tracking. The scaled
+camera enables more persistent 3D human registration in the
+3D world, which reduces the re-identification mistakes. We
+provide video results and code at the project page.
+2. Related Work
+Human Mesh Recovery from a Single Image. In the
+literature for 3D human mesh reconstruction, most meth-
+ods operate by recovering the parameters of a parametric
+human body model, notably SMPL [32] or its follow-up mod-
+els [38, 40, 49, 60]. The main paradigms are optimization-
+based, e.g., SMPLify [3] and follow-ups [27, 40, 57], or
+regression-based, like HMR [19] and follow-ups [10, 25, 66].
+For regression approaches in particular, many efforts have
+focused on increasing the model robustness in a variety of
+settings [18, 23, 26, 41, 48]. Most of these approaches pre-
+dict the human mesh in the camera coordinate frame with
+identity camera. There are recent works, e.g., SPEC [24]
+and CLIFF [30], that also consider incorporating camera
+information in the regression pipeline, but only for single
+frame inference. PHALP [45] is a state-of-the-art method on
+tracking using the predicted 3D information of people ran on
+each frame. We use the detected identities and predicted 3D
+mesh as the initialization and show how it can be improved
+by incorporating the camera obtained by our approach.
+Human Mesh Recovery from Video. Many works extend
+human mesh recovery approaches on video to recover a
+smooth plausible human motion. However, these works
+fail to account for camera motion and do not recover global
+human trajectories. Regression approaches like HMMR [20],
+VIBE [22], and follow-ups [4, 33, 41] operate on a bounding
+box level and only consider the local motion of the person
+within that bounding box. These approaches are prone to
+jitter since they are sensitive to the bounding box size. More
+recently, approaches such as GLAMR [63], D&D [28] and
+Yu et al. [62], have tried to circumvent the issue of camera
+motion by recovering plausible global trajectories from the
+per-frame local human poses. However, relying only on
+local pose is not sufficient for a faithful global trajectory,
+especially for out-of-distribution poses, and is brittle when
+local pose cannot be fully observed. As such, [63] struggles
+21223
+
+===== PAGE 3 / 11 =====
+Input Frames
+ Global Human and Camera Motion
+Relative Camera Motion
+Person Tracks
+InitializationMinimize
+<latexit sha1_base64="a1GS10BeIe+plpp9vFSFJWsWn1g=">AAAB6XicbVBNS8NAEJ3Ur1q/qh69LBahp5KIqMeiF49V7Ae0oWy2k3bpZhN2N0IJ/QdePCji1X/kzX/jts1BWx8MPN6bYWZekAiujet+O4W19Y3NreJ2aWd3b/+gfHjU0nGqGDZZLGLVCahGwSU2DTcCO4lCGgUC28H4dua3n1BpHstHM0nQj+hQ8pAzaqz0kFT75Ypbc+cgq8TLSQVyNPrlr94gZmmE0jBBte56bmL8jCrDmcBpqZdqTCgb0yF2LZU0Qu1n80un5MwqAxLGypY0ZK7+nshopPUkCmxnRM1IL3sz8T+vm5rw2s+4TFKDki0WhakgJiazt8mAK2RGTCyhTHF7K2EjqigzNpySDcFbfnmVtM5r3mXNu7+o1G/yOIpwAqdQBQ+uoA530IAmMAjhGV7hzRk7L86787FoLTj5zDH8gfP5Az4UjSw=</latexit>
+p(
+<latexit sha1_base64="ZwkLgTpIUm1VV/CKf2QkdpCrwM0=">AAAB6HicbVBNS8NAEJ34WetX1aOXxSJ4KomIeix68diC/YA2lM120q7dbMLuRiixv8CLB0W8+pO8+W/ctjlo64OBx3szzMwLEsG1cd1vZ2V1bX1js7BV3N7Z3dsvHRw2dZwqhg0Wi1i1A6pRcIkNw43AdqKQRoHAVjC6nfqtR1Sax/LejBP0IzqQPOSMGivVn3qlsltxZyDLxMtJGXLUeqWvbj9maYTSMEG17nhuYvyMKsOZwEmxm2pMKBvRAXYslTRC7WezQyfk1Cp9EsbKljRkpv6eyGik9TgKbGdEzVAvelPxP6+TmvDaz7hMUoOSzReFqSAmJtOvSZ8rZEaMLaFMcXsrYUOqKDM2m6INwVt8eZk0zyveZcWrX5SrN3kcBTiGEzgDD66gCndQgwYwQHiGV3hzHpwX5935mLeuOPnMEfyB8/kD7kGNBg==</latexit>
+|
+<latexit sha1_base64="fw29039Agx2bb/wqvGn4+WXYbYY=">AAAB6HicbVBNS8NAEJ34WetX1aOXxSLopSQi6rHoxWML9gPaUDbbSbt2swm7G6GE/gIvHhTx6k/y5r9x2+agrQ8GHu/NMDMvSATXxnW/nZXVtfWNzcJWcXtnd2+/dHDY1HGqGDZYLGLVDqhGwSU2DDcC24lCGgUCW8Hobuq3nlBpHssHM07Qj+hA8pAzaqxUP++Vym7FnYEsEy8nZchR65W+uv2YpRFKwwTVuuO5ifEzqgxnAifFbqoxoWxEB9ixVNIItZ/NDp2QU6v0SRgrW9KQmfp7IqOR1uMosJ0RNUO96E3F/7xOasIbP+MySQ1KNl8UpoKYmEy/Jn2ukBkxtoQyxe2thA2poszYbIo2BG/x5WXSvKh4VxWvflmu3uZxFOAYTuAMPLiGKtxDDRrAAOEZXuHNeXRenHfnY9664uQzR/AHzucPcHWMsw==</latexit>
+)
+Motion Prior Likelihood
+2D KeypointReprojection
+<latexit sha1_base64="l9yZhi4EFkgrrt1ORlYy+R3Qlhw=">AAAB6HicbVBNS8NAEJ34WetX1aOXxSIIQklE1GPRi8cW7Ae0oWy2k3btZhN2N0IJ/QVePCji1Z/kzX/jts1BWx8MPN6bYWZekAiujet+Oyura+sbm4Wt4vbO7t5+6eCwqeNUMWywWMSqHVCNgktsGG4EthOFNAoEtoLR3dRvPaHSPJYPZpygH9GB5CFn1Fipft4rld2KOwNZJl5OypCj1it9dfsxSyOUhgmqdcdzE+NnVBnOBE6K3VRjQtmIDrBjqaQRaj+bHTohp1bpkzBWtqQhM/X3REYjrcdRYDsjaoZ60ZuK/3md1IQ3fsZlkhqUbL4oTAUxMZl+TfpcITNibAllittbCRtSRZmx2RRtCN7iy8ukeVHxripe/bJcvc3jKMAxnMAZeHANVbiHGjSAAcIzvMKb8+i8OO/Ox7x1xclnjuAPnM8fc32MtQ==</latexit>
++
+Figure 2. SLAHMR Pipeline. Given an input video in-the-Wild with moving camera (left), we first predict the relative camera motion
+with SfM [56] (middle top). We also recover the unique identities of people across the video and their local 3D poses [45]. These are
+input into the proposed joint optimization system, which solves for the 4D trajectories of the moving people in the world coordinate frame,
+as well as the scale and the ground of the world.
+on in-the-wild videos, which often have partial occlusions
+and diverse human actions. Our work explicitly accounts for
+the camera motion to place the humans in the static scene.
+Optimization approaches are similarly limited by the
+lack of camera awareness. [2, 41] use body pose smooth-
+ness priors to recover net human motion over short se-
+quences, ignoring cameras entirely. Recent methods achieve
+more realistic human motion by modeling human dy-
+namics, through learned priors [46] or physics based pri-
+ors [7, 43, 47, 52, 53, 59, 64]. These priors are naturally de-
+fined in the human coordinate frame, and have thus far been
+limited to settings where the camera is metrically known, or
+static. Our approach opens a path in which these methods
+can be applied to moving cameras.
+Other works rely on prior 3D scene information or addi-
+tional sensors to contextualize human motion. [11, 31, 42]
+can recover faithful global trajectories when the cameras
+and dense 3D environment have already been reconstructed.
+Such reconstructions require observations of the scene from
+many viewpoints with wide baselines. [11, 31] both rely on
+reconstructions from actively controlled capture data; [42]
+rely on television data in which the same set was observed
+from many different viewpoints. [51] recovers global human
+trajectories with multiple synchronized cameras, again only
+realistic for controlled capture settings, or a single static cam-
+era. In contrast, our work recovers human trajectories for
+in-the-wild videos, in which camera motion is uncontrolled,
+and the scene reconstruction is limited or non-existent. [15]
+operate on monocular sequences, but the extent of results is
+limited to a single unoccluded person slowly walking in an
+indoor studio. We demonstrate our approach on PoseTrack,
+a complex in-the-wild dataset, which includes videos with a
+large number of people in various environments.
+Human Mesh Recovery for Multiple People. There have
+been many works that consider the reconstruction of mul-
+tiple people from single images. Zanfir et al. [65] propose
+an optimization approach, while follow-up work [6, 65, 67]
+has considered regression solutions. Jiang et al. [17] in-
+corporate constraints that encourage the consistency of the
+multiple people in 3D using a Mask R-CNN [14] type of net-
+work, while Sun et al. [54, 55] has investigated center-based
+regression [71]. Mustafa et al. [36] consider implicit repre-
+sentations for the multiple person recovery. However, all of
+the above works operate on a single frame basis. Mehta et
+al. [35] operate on video but they only reconstruct the 3D
+skeleton and demonstrate results on simpler sequences with
+a static camera. In contrast we recover the 3D trajectories of
+multiple people from a moving camera.
+3. Method
+We take as input a video with T frames of a scene with
+N people. Our goal is to recover the motion of all detected
+people in the world coordinate system. We use the SMPL-H
+model [32, 49] and represent each person i at timestep t via
+global orientation Φi
+t ∈ R3, body pose (22 joint angles),
+Θi
+t ∈ R22×3, shape βi ∈ R16, shared over all timesteps t,
+and root translation Γi
+t ∈ R3:
+Pi
+t = {Φi
+t, Θi
+t, βi, Γi
+t}. (1)
+The SMPL model uses these parameters to generate the mesh
+vertices Vi
+t ∈ R3×6890 and joints Ji
+t ∈ R3×22 of a human
+body through the differentiable function M:
+[Vi
+t, Ji
+t] = M(Φi
+t, Θi
+t, βi) + Γi
+t. (2)
+We begin by estimating each person’s per-frame pose
+ˆPi
+t and computing their unique identity track associations
+21224
+
+===== PAGE 4 / 11 =====
+over all frames using state-of-the-art 3D tracking system,
+PHALP [45]. PHALP estimates poses independently per-
+frame, and each estimate resides in the camera coordinate
+frame. In a video, however, a person’s motion in the cam-
+era coordinates is a composition of the human and camera
+motion in the world frame, i.e., the net motion:
+camera motion ◦ human motion = net motion. (3)
+To recover the original world trajectory of each person, we
+must determine the camera motion contribution to their net
+perceived motion. We denote the pose in the camera frame
+as cPi
+t = {cΦi
+t, Θi
+t, βi, cΓi
+t}, and the pose estimate in the
+world frame as wPi
+t = {wΦi
+t, Θi
+t, βi, wΓi
+t}; the local pose
+ˆΘi
+t and shape ˆβi parameters are the same in both.
+Our first insight is to use the information in the static
+scene’s pixel motion to compute the relative camera motion
+between video frames. We use state-of-the-art data-driven
+SLAM system, DROID-SLAM [56] to estimate the world-
+to-camera transform at each time t, { ˆRt, ˆTt}. The camera
+motion can only be estimated up to an unknown scale of
+the world, but human bodies and motion can only take on a
+plausible range of values in the world. In order to ultimately
+place the people in the world, we must therefore determine
+α, the relative scale between the displacement of the camera
+and that of people.
+Our second insight is to use priors about human motion
+in the world to jointly determine the camera scale α and
+people’s global trajectories. In the following sections, we
+describe the steps we take to initialize and prepare for joint
+optimization with a data-driven human motion prior. In Sec-
+tion 3.1, we describe how we initialize the multiple people
+tracks and cameras in the world coordinate frame. In Sec-
+tion 3.2, we describe a smoothing step on the trajectories
+in the world, to warm-start our joint optimization problem.
+Finally in Section 3.3, we describe the full optimization of
+trajectories and camera scale using the human motion prior.
+3.1. Initializing people in the world.
+We take as input to our joint optimization problem the
+pose parameters predicted by PHALP in the camera coor-
+dinate frame, ˆPi
+t, and the world-to-camera transforms es-
+timated with SLAM, { ˆRt, ˆTt}. We initialize optimization
+variables wPi
+t, for all people i = 0, . . . , N−1 and timesteps
+t = 0, . . . , T − 1. The shape βi and pose Θi
+t parameters are
+defined in the human canonical frame, so we use PHALP es-
+timates directly. We initialize the global orientation and root
+translation in the world coordinate frame using the estimated
+camera transforms and camera-frame pose parameters.
+wΦi
+t = R−1
+t
+c ˆΦi
+t, wΓi
+t = R−1
+t
+cˆΓi
+t − αR−1
+t Tt,
+βi = ˆβi, Θi
+t = ˆΘi
+t, (4)
+where we initialize the camera scale α = 1. The joints in the
+world frame are then expressed as:
+wJi
+t = M(wΦi
+t, Θi
+t, βi) + wΓi
+t. (5)
+We use the image observations, that is, the detected 2D
+keypoints xi
+t and confidences ψi
+t [61], to define the joint
+reprojection loss:
+Edata =
+NX
+i=1
+TX
+t=1
+ψi
+tρ
+
+ΠK(Rt · wJi
+t + αTt) − xi
+t
+
+, (6)
+where ΠK
+ x1 x2 x3
+⊤
+= K
+ x1
+x3
+x2
+x3
+1⊤
+is per-
+spective camera projection with camera intrinsics matrix
+K ∈ R2×3, and ρ is the robust Geman-McClure function [8].
+In the first stage of optimization, we align the parameters
+of the people in the world with the observed 2D keypoints.
+Because the reprojection loss (6) is very under-constrained,
+in this stage, we optimize only the global orientation and
+root translation {wΦi
+t, wΓi
+t} of the human pose parameters:
+min
+{{wΦi
+t,wΓi
+t}T
+t=1}N
+i=1
+λdataEdata. (7)
+We optimize Equation 7 for 30 iterations with λdata = 0.001.
+3.2. Smoothing trajectories in the world
+We next begin optimizing for the camera scale α and
+the human shape βi and body pose Θi
+t parameters. As we
+begin to update α, we must disambiguate the contribution of
+camera motion {Rt, αTt} from the contribution of human
+translation Γi
+t to the reprojection error of the joints in Equa-
+tion 6. To do this, we introduce additional priors about how
+humans move in the world to constrain the displacement of
+the people to be plausible. We ultimately use an data-driven
+transition-based human motion prior in our final stage of
+optimization; to prepare for this, we perform an optimization
+stage to smooth the transitions between poses in the world
+trajectories. We use a simple prior of joint smoothness, or
+minimal kinematic motion:
+Esmooth =
+NX
+i
+TX
+t
+∥Ji
+t − Ji
+t+1∥2. (8)
+We also use priors on shape [3] Eβ =PN
+i ∥βi∥2 and pose
+Epose =PN
+i=1
+PT
+t=1 ∥ζ i
+t ∥2, where ζ i
+t ∈ R32 is a representa-
+tion of the body pose parameters Θi
+t in the latent space of
+the VPoser model [40]. We add these losses to Equation 7,
+and optimize over the entire wPi
+t and camera scale α:
+min
+α,{{wPi
+t}T
+t=1}N
+i=1
+λdataEdata+λβEβ+λposeEpose+λsmoothEsmooth.
+(9)
+We optimize for 60 iterations and use λsmooth = 5 , λβ =
+0.05, λpose = 0.04.
+21225
+
+===== PAGE 5 / 11 =====
+3.3. Incorporating learned human motion priors
+We finally introduce a learned motion prior that better
+captures the distribution of plausible human motions. We
+use the transition-based motion prior, HuMoR [46], in which
+the likelihood of a trajectory {s0, . . . ,sT } can be factorized
+into the likelihoods of transitions between consecutive states,
+pθ(st|st−1), where st is an augmented state representation
+used by [46], containing the SMPL pose parameters Pt, as
+well as additional velocity and joint location predictions.
+The likelihood of a transition pθ(st|st−1) is modeled by a
+conditional variational autoencoder (cV AE) as
+pθ(st|st−1) =
+Z
+zt
+pθ(zt|st−1)pθ(st|zt, st−1),
+where zt ∈ R48 is a latent variable representing the transition
+between st−1 and st. The conditional prior pθ(zt|st−1) is
+parameterized as a Gaussian distribution with learned mean
+µθ(st−1) and covariance σθ(st−1). We then use this learned
+prior in an energy term on the latents zi
+t:
+ECV AE= −
+NX
+i
+TX
+t
+log N (zi
+t; µθ(si
+t−1), σθ(si
+t−1)). (10)
+We perform optimization over the initial states si
+0, the
+camera scale α, and latent variables zi
+t, for timesteps t =
+1, . . . , T − 1 and people i = 0, . . . , N − 1. We initialize the
+transition latents zi
+t from consecutive states si
+t−1 and si
+t with
+the pre-trained HuMoR encoder µϕ, and use the HuMoR
+decoder ∆θ to recursively roll out state si
+t from the previous
+state si
+t−1 and current latent zi
+t:
+zi
+t = µϕ(si
+t, si
+t−1), si
+t = si
+t−1 + ∆θ(zi
+t, si
+t−1). (11)
+We recover the entire trajectories (si
+0, . . . ,si
+T ) for all people
+i by autoregressively rolling out the initial states si
+0 with the
+latents zi
+t initialized in Eq. 11. We also carry over additional
+losses Estab from [46] to regularize the predicted velocity and
+joint location components ofsi
+t to be physically plausible and
+consistent with the pose parameter components of si
+t; please
+see [46] for more details. We denote all prior optimization
+terms as Eprior = λCV AEECV AE+ λstabEstab.
+Following [46], we also optimize for the ground plane
+of the scene g ∈ R3, and use the decoder to predict the
+probability of ground contact c(j) ∈ [0, 1] for joints j. We
+enforce a zero velocity prior on joints that are likely to be in
+contact with the ground g to prevent unrealistic foot-skate:
+Eskate =
+NX
+i
+TX
+t
+JX
+j
+ci
+t(j)∥Ji
+t(j) − Ji
+t+1(j)∥, (12)
+while also encouraging their distance from the ground to be
+less than a threshold δ:
+Econ =
+NX
+i
+TX
+t
+JX
+j
+ci
+t(j) max(d(Ji
+t(j), g) − δ, 0). (13)
+Here, d(p, g) defines the distance between point p ∈ R3
+and the plane g ∈ R3, and we optimize g as a free variable
+shared across all people and timesteps. We denote these
+constraints as Eenv = λskateEskate + λconEcon.
+Our optimization problem for this stage is then
+min
+α,g,{si
+0}N
+i=1,
+{{zi
+t}T
+t=1}N
+i=1
+λdataEdata + λβEβ + λposeEpose
++ Eprior + Eenv. (14)
+We optimize Equation 14 with an incrementally increas-
+ing horizon, increasing T in chunks of 10: H = 10 τ,
+τ = 1 , . . . ,⌈ T
+10 ⌉. We optimize {z0, . . . ,zH } adaptively,
+rolling out the trajectory by 10 more frames each time
+the loss decreases less than a threshold γ, for a mini-
+mum of 5 iterations and maximum 20 iterations. We use
+λCV AE= 0.075, λskate = 100, and λcon = 10. We perform
+all optimization with PyTorch [39] using the L-BFGS algo-
+rithm with learning rate 1.
+3.4. Implementation details
+Missing observations: Our approach fills in missing infor-
+mation for every person caused by poor detection and/or
+occlusion. To initialize the person variables for these frames,
+i.e., Φi
+t, Θi
+t, Γi
+t, we interpolate Φi
+t, Θi
+t and on SO(3) and Γi
+t
+in R3. While no data term is available for these missing
+frames, motion priors along with the camera motion provide
+additional signals to these parameters.
+Handling multiple people in-the-wild: Although simple
+in concept, reasoning about multiple people at once in the
+already big optimization problem is a challenge, particularly
+since in videos in-the-wild, not all people appear at the same
+timestamp. People can enter the video at any frame, leave
+and come back again. Our implementation is designed to
+handle these cases well. We also use an improved version of
+PHALP with a stronger detector [29], which we refer to as
+PHALP+. Please see the appendix for more details. Code is
+available at the project page.
+4. Experimental Results
+We demonstrate quantitatively and qualitatively that our
+approach effectively reconstructs human trajectories in the
+world. We also demonstrate quantitatively that the camera
+scale we recover can be used to improve people tracking in
+videos. We encourage viewing additional video results on
+the project page.
+Datasets. Datasets typically used for evaluation in the
+3D human pose literature generally only provide videos cap-
+tured with a static camera (e.g., Human3.6M [16], MPI-INF-
+3DHP [34], MuPoTS-3D [35], PROX [13]). 3DPW [58] is a
+dataset captured with moving cameras, and includes indoor
+and outdoor sequences of people in natural environments.
+However, as is also discussed by previous work [63, 70], it
+only provides 3D pose ground truth in the local frame of the
+21226
+
+===== PAGE 6 / 11 =====
+Method W-MPJPE ↓ W A-MPJPE↓ Acc Error↓
+Full system 141.1 101.2 25.78
+w/o last stage 234.0 152.9 275.9
+PHALP+ w/ SfM 253.6 150.3 302.1
+PHALP+ [45] 387.8 204.9 307.6
+Table 1. Ablation of the proposed system on EgoBody [69].
+Removing any of the proposed components has a significant effect
+on the final performance of the system. We report W-MPJPE and
+W A-MPJPE in mm, and Acc Error in mm/s2. Note the significant
+difference motion prior and scale makes in the acceleration error.
+Method Egobody 3DPW † 3DPW∗
+Full system 79.13 62.60 55.86
+w/o last stage 88.18 64.50 59.19
+PHALP+ [45] 72.16 64.68 56.70
+Table 2. Comparison of PA-MPJPE for Egobody and 3DPW.
+All errors in mm. 3DPW† uses the detected PHALP tracks that best
+match the ground truth track, the result if the system is run out of
+the box. 3DPW ∗ uses the ground truth person tracks and is most
+comparable to existing evaluation protocols.
+person, and it is not possible to evaluate the global motion
+of the person. We use only 3DPW to perform ablations on
+the reconstructed local pose using our method.
+The most relevant dataset that is captured with dynamic
+cameras and provides ground truth 3D pose in the global
+frame is the recently introducedEgoBody dataset [69]. Ego-
+Body is captured with a head-mounted camera on an inter-
+actor, who sees and interacts with a second interactee. The
+camera moves as the interactor moves, and the ground truth
+3D poses of the interactee are recorded in the world frame.
+Because videos are recorded from a head-mounted camera,
+Egobody videos have heavy body truncations, with the inter-
+actee often only visible from chest or waist up.
+We also demonstrate our approach on the PoseTrack
+dataset [1]. PoseTrack is an extremely challenging in-the-
+wild dataset originally designed for tracking. It spans a wide
+variety of activities, involving many people with heavy oc-
+clusion and interaction. We use PoseTrack to qualitatively
+demonstrate the robustness of our method, and show many
+results in Figure 3 and in the Sup. Video. Because there is no
+3D ground truth on PoseTrack, we perform quantitative eval-
+uation through the downstream task of tracking. We show
+that reasoning about the tracks with the scaled camera trajec-
+tory recovered by our approach, can boost its state-of-the-art
+performance on PoseTrack.
+Evaluation metrics: We report a variety of metrics, with
+a focus on metrics that compute the error on the world coor-
+dinate frame. World PA Trajectory - MPJPE (WA-MPJPE)
+reports MPJPE [16] after aligning the entire trajectories of
+Method W-MPJPE ↓ W A-MPJPE↓ Acc Err↓ PA-MPJPE↓
+PHALP+[45] 387.8 204.9 307.6 72.16
+VIBE [22] 500.4 259.5 524.2 100.5
+VIBE-opt [22] 453.2 246.0 481.1 100.4
+GLAMR [63] 416.1 239.0 173.5 114.3
+SLAHMR 141.1 101.2 25.78 79.13
+Table 3. Comparison with the state of the art on EgoBody
+dataset [69]. We compare our approach with a variety of state-of-
+the-art methods for human mesh recovery. GLAMR is the only
+other approach that attempts to recover the global human motion
+trajectory, but does so from only local pose transitions, without
+considering scene pixel motion. Our approach obtains significant
+improvement in the world trajectory metrics, as well as in the
+acceleration error.
+the prediction and ground truth with Procrustes Alignment.
+World PA First - MPJPE (W-MPJPE) reports the MPJPE af-
+ter aligning the first frames of the prediction and the ground
+truth. PA-MPJPE reports the MPJPE error after aligning
+every frame of the prediction and the ground truth. We also
+report Acceleration Error computed as the difference be-
+tween the magnitude of the acceleration vector at each joint.
+Please see the Sup. Mat.for more details on the evaluation
+protocol. For tracking, we report identity switch metrics;
+other commonly used tracking metrics measure quality of
+association and detection, but we use the same detection and
+association protocol in all baselines, so we omit those.
+4.1. Egobody results
+To demonstrate the effect of the different components
+of our system, we first perform an ablation study reporting
+results in Table 1. We use the metrics presented earlier
+and we discuss different settings. We start with the result
+of the full system and remove some key components. We
+report performance metrics of (i) our method without the last
+stage of optimization, i.e., without the motion prior and scale
+(“w/o last stage”), (ii) our method before optimization in
+the world, i.e., only the PHALP+ results with the estimated
+cameras, and (iii) the basic results of PHALP+ in the camera
+frame, without estimated cameras at all. We report metrics
+on the reconstructed trajectories in the world (W-MPJPE,
+W A-MPJPE, Acc Error) in Table 1.
+For completeness, we also report the PA-MPJPE, which
+is common in the literature, for the same ablations on both
+the Egobody and 3DPW datasets. Because 3DPW anno-
+tates up to two people’s poses for the captured sequences,
+we evaluate two variants of our method. 3DPW † uses our
+full system’s pre-processing: PHALP+ to detect, track, and
+estimate people’s initial 3D local poses. 3DPW∗ uses each
+person’s ground-truth tracks, and runs PHALP+’s 3D pose
+estimation only. We note that 3DPW∗, i.e., using the ground
+truth tracks, is most similar to the current evaluation prac-
+tices on 3DPW. We report the results in Table 2. We see that
+21227
+
+===== PAGE 7 / 11 =====
+PHALP+SLAHMRGLAMRInput Video
+Figure 3. Qualitative results of the proposed approach. The first three rows are from PoseTrack [1] and the last row is from EgoBody [69].
+The columns compare results on three approaches: GLAMR [63], PHALP + [45] which is the input to our system, and SLAHMR. We
+visualize the top-down view of the recovered motion trajectory across the entire frames. Note that GLAMR struggles to recover a plausible
+global trajectory (first and second row) and also struggles on a sequence with close to static camera input (third row). Our optimization
+improves upon the inputs in reducing the jitter and recovering plausible motion trajectory with more plausible depth relationship between the
+people. Please the project page for the results in video format.
+in Egobody, in which the subject is often heavily truncated,
+the prediction method PHALP+ achieves better performance.
+In other words, further optimization with truncated obser-
+vations can reduce performance; this is a known issue for
+mesh recovery methods [18, 23, 41]. However, in 3DPW,
+in which the subjects are more fully visible, our method
+improves upon the initial predictions from PHALP+. Ulti-
+mately, PA-MPJPE only captures local pose accuracy, and
+cannot describe the global attributes of the full trajectories.
+We also compare our approach with a series of state-of-
+the-art methods for human mesh recovery in Table 3. The
+closest to our system is GLAMR [63], which also estimates
+3D body reconstructions in the world frame. As we see
+in Table 3, we comfortably outperform GLAMR. Because
+GLAMR computes the world trajectory based on local pose
+estimates alone, it is especially sensitive to the extreme trun-
+cation in Egobodoy videos. In contrast to GLAMR, we
+leverage the relative camera motion to achieve significantly
+better reconstruction results, globally and locally.
+We also compare against human mesh recovery base-
+lines that compute the motion in the camera frame only.
+We include state-of-the-art baselines for a) single frame
+mesh regression (PHALP [45]), b) temporal mesh regression
+(VIBE [22]), and c) temporal mesh optimization (VIBE-
+opt [22]). Our method outperforms all baselines in world-
+level metrics, and is second best in local pose metrics.
+21228
+
+===== PAGE 8 / 11 =====
+PHALPPHALP w/ camera
+Figure 4. Effect of the estimated camera for tracking. We integrate our predicted camera with the PHALP tracking system [45] and we
+show the effect on the PoseTrack dataset [1]. Explicit modeling of the camera makes PHALP tracking robust to abrupt camera motions.
+Notice how out-of-the-box PHALP (top row) leads to multiple identity switches, while when we integrate the camera (bottom row), we can
+achieve consistent tracking over the duration of the video (i.e., the different people maintain the color indicating their identity).
+4.2. Posetrack results
+For the PoseTrack dataset, we show qualitative results
+in Figure 3, comparing against GLAMR and PHALP+ (an
+input to our method). We also provide qualitative reconstruc-
+tions of all Posetrack validation videos in the supplemental
+video at the project page. We highly encourage seeing the
+qualitative results in video to appreciate the improvements in
+world trajectories. We see that our method recovers smoother
+trajectories that are more consistent with the dynamic scene
+in the input videos. We see that GLAMR struggles to plausi-
+bly position multiple people in the same world frame.
+We also demonstrate a downstream application of our
+method, by providing helpful camera information to the
+PHALP tracking method [45]. In brief, PHALP uses an
+estimate of the 3D person location in the camera frame for
+tracking. We posit that tracking is better done in the world
+coordinate frame, as it will be invariant to camera motion.
+We provide to PHALP the recovered camera motion from
+our approach, i.e., relative cameras from [56] with the scale
+factor α from our optimization to place the people in the
+world coordinate frame. We make minimal adaptation to
+the PHALP algorithm to demonstrate the effect of camera
+information, however there is a potential for even more im-
+provement. Please see the supplemental for more details.
+The rest of the tracking procedure operates as in PHALP. We
+report the results in Table 4. We report both PHALP and
+PHALP+, which uses a better detection system [29], along
+with two variants using additional camera information: (i)
+using the cameras of [56], without rescaling to the scale of
+human motion, and (ii) also using the recovered scaleα from
+our optimization. We see that using out-of-the-box cameras
+from [56] does not change performance. In contrast, using
+the recovered scale from our approach makes a significant
+improvement to the ID switch metric. This observation indi-
+cates our method recovers a more accurate scale, and shows
+the benefit it can have in the challenging tracking scenario.
+In Figure 4, we also demonstrate an example of the better
+behavior we achieve with our tracking.
+Method IDs ↓
+T3DP [44] 655
+PHALP [45] 541
+PHALP+ 450
+PHALP+ + [56] cams 446 (−0.8%)
+PHALP+ + [56] cams + α 420 (−6.7%)
+Table 4. Effect of tracking with camera information on Pose-
+Track [1]. We start with PHALP+, which is PHALP [45] using
+a more accurate detector [29]. Directly using cameras from [56]
+yield a small difference in ID switches. However, using the scale
+α we recover, yields a significant improvement, and highlights the
+benefit of integrating reliable camera information for tracking.
+5. Discussion
+We propose a method for recovering human motion
+trajectories in the world coordinate frame from challenging
+videos with moving cameras. Our approach leverages
+relative camera estimates from scene pixel motion to
+optimize trajectories jointly with learned human motion
+priors for all people in the scene. This allows us to
+outperform state-of-the-art methods on the Egobody dataset
+and generate plausible trajectories for scenes with multiple
+people and challenging camera motions, as demonstrated
+by our experiments on the PoseTrack dataset.
+While our system unlocks many new sources of human
+data, many problems remain to be addressed. In-the-wild
+videos often have ill-posed multiview geometry, such as
+predominantly rotational camera motion or co-linear mo-
+tion between humans and cameras. Our method can recover
+inconsistent trajectories in these cases. Please see the sup-
+plemental video for examples. An exciting avenue for future
+work would be to incorporate human motion priors to also
+constrain and update the camera and scene reconstruction.
+Acknowledgements: This research was supported by the
+DARPA Machine Common Sense program as well as
+BAIR/BDD sponsors, the Hellman Fellows Partnership,
+21229
+
+===== PAGE 9 / 11 =====
+References
+[1] Mykhaylo Andriluka, Umar Iqbal, Eldar Insafutdinov, Leonid
+Pishchulin, Anton Milan, Juergen Gall, and Bernt Schiele.
+PoseTrack: A benchmark for human pose estimation and
+tracking. In CVPR, 2018. 2, 6, 7, 8
+[2] Anurag Arnab, Carl Doersch, and Andrew Zisserman. Ex-
+ploiting temporal context for 3D human pose estimation in
+the wild. In CVPR, 2019. 3
+[3] Federica Bogo, Angjoo Kanazawa, Christoph Lassner, Peter
+Gehler, Javier Romero, and Michael J Black. Keep it SMPL:
+Automatic estimation of 3D human pose and shape from a
+single image. In ECCV, 2016. 2, 4
+[4] Hongsuk Choi, Gyeongsik Moon, Ju Yong Chang, and Ky-
+oung Mu Lee. Beyond static features for temporally consistent
+3D human pose and shape from a video. In CVPR, 2021. 2
+[5] Dima Damen, Hazel Doughty, Giovanni Maria Farinella, An-
+tonino Furnari, Jian Ma, Evangelos Kazakos, Davide Molti-
+santi, Jonathan Munro, Toby Perrett, Will Price, and Michael
+Wray. Rescaling egocentric vision: Collection, pipeline and
+challenges for epic-kitchens-100. International Journal of
+Computer Vision (IJCV), 130:33–55, 2022. 2
+[6] Mihai Fieraru, Mihai Zanfir, Teodor Szente, Eduard Bazavan,
+Vlad Olaru, and Cristian Sminchisescu. REMIPS: Physically
+consistent 3D reconstruction of multiple interacting people
+under weak supervision. NeurIPS, 2021. 3
+[7] Erik G¨artner, Mykhaylo Andriluka, Hongyi Xu, and Cristian
+Sminchisescu. Trajectory optimization for physics-based
+reconstruction of 3D human pose from monocular video. In
+CVPR, 2022. 3
+[8] Stuart Geman and Donald E McClure. Statistical methods for
+tomographic image reconstruction. Bulletin of the Interna-
+tional Statistical Institute, 4:5–21, 1987. 4
+[9] Kristen Grauman, Andrew Westbury, Eugene Byrne, Zachary
+Chavis, Antonino Furnari, Rohit Girdhar, Jackson Hamburger,
+Hao Jiang, Miao Liu, Xingyu Liu, et al. Ego4D: Around the
+world in 3,000 hours of egocentric video. In CVPR, 2022. 2
+[10] Riza Alp Guler and Iasonas Kokkinos. HoloPose: Holistic
+3D human reconstruction in-the-wild. In CVPR, 2019. 2
+[11] Vladimir Guzov, Aymen Mir, Torsten Sattler, and Gerard
+Pons-Moll. Human poseitioning system (HPS): 3D human
+pose estimation and self-localization in large scenes from
+body-mounted sensors. In CVPR, 2021. 2, 3
+[12] Mohamed Hassan, Vasileios Choutas, Dimitrios Tzionas, and
+Michael J. Black. Resolving 3D human pose ambiguities
+with 3D scene constraints. In International Conference on
+Computer Vision, pages 2282–2292, Oct. 2019. 2
+[13] Mohamed Hassan, Vasileios Choutas, Dimitrios Tzionas, and
+Michael J Black. Resolving 3D human pose ambiguities with
+3D scene constraints. In ICCV, 2019. 5
+[14] Kaiming He, Georgia Gkioxari, Piotr Doll ´ar, and Ross Gir-
+shick. Mask R-CNN. In ICCV, 2017. 3
+[15] Dorian Henning, Tristan Laidlow, and Stefan Leutenegger.
+BodySLAM: Joint camera localisation, mapping, and human
+motion tracking. In ECCV, 2022. 3
+[16] Catalin Ionescu, Dragos Papava, Vlad Olaru, and Cristian
+Sminchisescu. Human3.6M: Large scale datasets and predic-
+tive methods for 3D human sensing in natural environments.
+PAMI, 2013. 5, 6
+[17] Wen Jiang, Nikos Kolotouros, Georgios Pavlakos, Xiaowei
+Zhou, and Kostas Daniilidis. Coherent reconstruction of
+multiple humans from a single image. In CVPR, 2020. 3
+[18] Hanbyul Joo, Natalia Neverova, and Andrea Vedaldi. Exem-
+plar fine-tuning for 3D human model fitting towards in-the-
+wild 3D human pose estimation. In 3DV, 2021. 2, 7
+[19] Angjoo Kanazawa, Michael J Black, David W Jacobs, and
+Jitendra Malik. End-to-end recovery of human shape and
+pose. In CVPR, 2018. 2
+[20] Angjoo Kanazawa, Jason Y Zhang, Panna Felsen, and Jiten-
+dra Malik. Learning 3D human dynamics from video. In
+CVPR, 2019. 2
+[21] Mark L Knapp, Judith A Hall, and Terrence G Horgan. Non-
+verbal communication in human interaction. Cengage Learn-
+ing, 2013. 2
+[22] Muhammed Kocabas, Nikos Athanasiou, and Michael J Black.
+VIBE: Video inference for human body pose and shape esti-
+mation. In CVPR, 2020. 2, 6, 7
+[23] Muhammed Kocabas, Chun-Hao P Huang, Otmar Hilliges,
+and Michael J Black. PARE: Part attention regressor for 3D
+human body estimation. In ICCV, 2021. 2, 7
+[24] Muhammed Kocabas, Chun-Hao P Huang, Joachim Tesch,
+Lea M ¨uller, Otmar Hilliges, and Michael J Black. SPEC:
+Seeing people in the wild with an estimated camera. In ICCV,
+2021. 2
+[25] Nikos Kolotouros, Georgios Pavlakos, Michael J Black, and
+Kostas Daniilidis. Learning to reconstruct 3D human pose
+and shape via model-fitting in the loop. In ICCV, 2019. 2
+[26] Nikos Kolotouros, Georgios Pavlakos, Dinesh Jayaraman, and
+Kostas Daniilidis. Probabilistic modeling for human mesh
+recovery. In ICCV, 2021. 2
+[27] Christoph Lassner, Javier Romero, Martin Kiefel, Federica
+Bogo, Michael J Black, and Peter V Gehler. Unite the people:
+Closing the loop between 3D and 2D human representations.
+In CVPR, 2017. 2
+[28] Jiefeng Li, Siyuan Bian, Chao Xu, Gang Liu, Gang Yu, and
+Cewu Lu. D&D: Learning human dynamics from dynamic
+camera. In ECCV, 2022. 2
+[29] Yanghao Li, Hanzi Mao, Ross Girshick, and Kaiming He.
+Exploring plain vision transformer backbones for object de-
+tection. In ECCV, 2022. 5, 8
+[30] Zhihao Li, Jianzhuang Liu, Zhensong Zhang, Songcen Xu,
+and Youliang Yan. CLIFF: Carrying location information in
+full frames into human pose and shape estimation. In ECCV,
+2022. 2
+[31] Miao Liu, Dexin Yang, Yan Zhang, Zhaopeng Cui, James M
+Rehg, and Siyu Tang. 4D human body capture from ego-
+centric video via 3D scene grounding. In 3DV, 2021. 2,
+3
+[32] Matthew Loper, Naureen Mahmood, Javier Romero, Gerard
+Pons-Moll, and Michael J Black. SMPL: A skinned multi-
+person linear model. ACM Transactions on Graphics (TOG),
+34(6):1–16, 2015. 2, 3
+[33] Zhengyi Luo, S Alireza Golestaneh, and Kris M Kitani. 3D
+human motion estimation via motion compression and refine-
+ment. In ACCV, 2020. 2
+21230
+
+===== PAGE 10 / 11 =====
+[34] Dushyant Mehta, Helge Rhodin, Dan Casas, Pascal Fua, Olek-
+sandr Sotnychenko, Weipeng Xu, and Christian Theobalt.
+Monocular 3D human pose estimation in the wild using im-
+proved CNN supervision. In 3DV, 2017. 5
+[35] Dushyant Mehta, Oleksandr Sotnychenko, Franziska Mueller,
+Weipeng Xu, Mohamed Elgharib, Pascal Fua, Hans-Peter Sei-
+del, Helge Rhodin, Gerard Pons-Moll, and Christian Theobalt.
+XNect: Real-time multi-person 3D motion capture with a sin-
+gle RGB camera. Acm Transactions On Graphics (TOG) ,
+39(4):82–1, 2020. 3, 5
+[36] Armin Mustafa, Akin Caliskan, Lourdes Agapito, and Adrian
+Hilton. Multi-person implicit reconstruction from a single
+image. In CVPR, 2021. 3
+[37] Evonne Ng, Donglai Xiang, Hanbyul Joo, and Kristen Grau-
+man. You2me: Inferring body pose in egocentric video via
+first and second person interactions. In CVPRR, 2020. 2
+[38] Ahmed AA Osman, Timo Bolkart, and Michael J Black.
+STAR: Sparse trained articulated human body regressor. In
+ECCV, 2020. 2
+[39] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer,
+James Bradbury, Gregory Chanan, Trevor Killeen, Zeming
+Lin, Natalia Gimelshein, Luca Antiga, et al. Pytorch: An
+imperative style, high-performance deep learning library. Ad-
+vances in neural information processing systems, 32, 2019.
+5
+[40] Georgios Pavlakos, Vasileios Choutas, Nima Ghorbani,
+Timo Bolkart, Ahmed AA Osman, Dimitrios Tzionas, and
+Michael J Black. Expressive body capture: 3D hands, face,
+and body from a single image. In CVPR, 2019. 2, 4
+[41] Georgios Pavlakos, Jitendra Malik, and Angjoo Kanazawa.
+Human mesh recovery from multiple shots. In CVPR, 2022.
+2, 3, 7
+[42] Georgios Pavlakos, Ethan Weber, Matthew Tancik, and
+Angjoo Kanazawa. The one where they reconstructed 3D
+humans and environments in TV shows. In ECCV, 2022. 3
+[43] Xue Bin Peng, Angjoo Kanazawa, Jitendra Malik, Pieter
+Abbeel, and Sergey Levine. SFV: Reinforcement learning of
+physical skills from videos. ACM Transactions On Graphics
+(TOG), 37(6):1–14, 2018. 3
+[44] Jathushan Rajasegaran, Georgios Pavlakos, Angjoo
+Kanazawa, and Jitendra Malik. Tracking people with 3D
+representations. In NeurIPS, 2021. 8
+[45] Jathushan Rajasegaran, Georgios Pavlakos, Angjoo
+Kanazawa, and Jitendra Malik. Tracking people by predicting
+3D appearance, location and pose. In CVPR, 2022. 2, 3, 4, 6,
+7, 8
+[46] Davis Rempe, Tolga Birdal, Aaron Hertzmann, Jimei Yang,
+Srinath Sridhar, and Leonidas J Guibas. HuMoR: 3D human
+motion model for robust pose estimation. In ICCV, 2021. 2,
+3, 5
+[47] Davis Rempe, Leonidas J Guibas, Aaron Hertzmann, Bryan
+Russell, Ruben Villegas, and Jimei Yang. Contact and human
+dynamics from monocular video. In ECCV, 2020. 3
+[48] Chris Rockwell and David F. Fouhey. Full-body awareness
+from partial observations. In ECCV, 2020. 2
+[49] Javier Romero, Dimitrios Tzionas, and Michael J Black. Em-
+bodied hands: modeling and capturing hands and bodies
+together. ACM Transactions on Graphics (TOG), 36(6):1–17,
+2017. 2, 3
+[50] Andrey Rudenko, Luigi Palmieri, Michael Herman, Kris M
+Kitani, Dariu M Gavrila, and Kai O Arras. Human motion
+trajectory prediction: A survey. The International Journal of
+Robotics Research, 39(8):895–935, 2020. 1
+[51] Nitin Saini, Chun-hao P. Huang, Michael J. Black, and Aamir
+Ahmad. Smartmocap: Joint estimation of human and camera
+motion using uncalibrated rgb cameras, 2022. 2, 3
+[52] Soshi Shimada, Vladislav Golyanik, Weipeng Xu, Patrick
+P´erez, and Christian Theobalt. Neural monocular 3D human
+motion capture with physical awareness. ACM Transactions
+on Graphics, 40(4), aug 2021. 3
+[53] Soshi Shimada, Vladislav Golyanik, Weipeng Xu, and Chris-
+tian Theobalt. PhysCap: Physically plausible monocular 3D
+motion capture in real time. ACM Transactions on Graphics
+(ToG), 39(6):1–16, 2020. 3
+[54] Yu Sun, Qian Bao, Wu Liu, Yili Fu, Michael J Black, and Tao
+Mei. Monocular, one-stage, regression of multiple 3D people.
+In ICCV, 2021. 3
+[55] Yu Sun, Wu Liu, Qian Bao, Yili Fu, Tao Mei, and Michael J
+Black. Putting people in their place: Monocular regression of
+3D people in depth. In CVPR, 2022. 3
+[56] Zachary Teed and Jia Deng. DROID-SLAM: Deep visual
+SLAM for monocular, stereo, and RGB-D cameras. NeurIPS,
+2021. 2, 3, 4, 8
+[57] Garvita Tiwari, Dimitrije Antic, Jan Eric Lenssen, Nikolaos
+Sarafianos, Tony Tung, and Gerard Pons-Moll. Pose-NDF:
+Modeling human pose manifolds with neural distance fields.
+In ECCV, 2022. 2
+[58] Timo V on Marcard, Roberto Henschel, Michael J Black, Bodo
+Rosenhahn, and Gerard Pons-Moll. Recovering accurate 3D
+human pose in the wild using IMUs and a moving camera. In
+ECCV, 2018. 5
+[59] Kevin Xie, Tingwu Wang, Umar Iqbal, Yunrong Guo, Sanja
+Fidler, and Florian Shkurti. Physics-based human motion
+estimation and synthesis from videos. In ICCV, 2021. 3
+[60] Hongyi Xu, Eduard Gabriel Bazavan, Andrei Zanfir,
+William T Freeman, Rahul Sukthankar, and Cristian Smin-
+chisescu. GHUM & GHUML: Generative 3D human shape
+and articulated pose models. In CVPR, 2020. 2
+[61] Yufei Xu, Jing Zhang, Qiming Zhang, and Dacheng Tao.
+ViTPose: Simple vision transformer baselines for human
+pose estimation. In NeurIPS, 2022. 4
+[62] Ri Yu, Hwangpil Park, and Jehee Lee. Human dynamics from
+monocular video with dynamic camera movements. ACM
+Transactions on Graphics (TOG), 40(6):1–14, 2021. 2
+[63] Ye Yuan, Umar Iqbal, Pavlo Molchanov, Kris Kitani, and
+Jan Kautz. GLAMR: Global occlusion-aware human mesh
+recovery with dynamic cameras. In CVPR, 2022. 2, 5, 6, 7
+[64] Ye Yuan, Shih-En Wei, Tomas Simon, Kris Kitani, and Jason
+Saragih. SimPoE: Simulated character control for 3D human
+pose estimation. In CVPR, 2021. 3
+[65] Andrei Zanfir, Elisabeta Marinoiu, Mihai Zanfir, Alin-Ionut
+Popa, and Cristian Sminchisescu. Deep network for the inte-
+grated 3D sensing of multiple people in natural images. NIPS,
+2018. 3
+21231
+
+===== PAGE 11 / 11 =====
+[66] Hongwen Zhang, Yating Tian, Xinchi Zhou, Wanli Ouyang,
+Yebin Liu, Limin Wang, and Zhenan Sun. PyMAF: 3D human
+pose and shape regression with pyramidal mesh alignment
+feedback loop. In ICCV, 2021. 2
+[67] Jianfeng Zhang, Dongdong Yu, Jun Hao Liew, Xuecheng Nie,
+and Jiashi Feng. Body meshes as points. In CVPR, 2021. 3
+[68] Jason Y Zhang, Sam Pepose, Hanbyul Joo, Deva Ramanan,
+Jitendra Malik, and Angjoo Kanazawa. Perceiving 3D human-
+object spatial arrangements from a single image in the wild.
+In ECCV, 2020. 2
+[69] Siwei Zhang, Qianli Ma, Yan Zhang, Zhiyin Qian, Marc Polle-
+feys, Federica Bogo, and Siyu Tang. EgoBody: Human body
+shape, motion and social interactions from head-mounted
+devices. In ECCV, 2021. 2, 6, 7
+[70] Siwei Zhang, Yan Zhang, Federica Bogo, Marc Pollefeys,
+and Siyu Tang. Learning motion priors for 4D human body
+capture in 3D scenes. In ICCV, 2021. 5
+[71] Xingyi Zhou, Dequan Wang, and Philipp Kr¨ahenb¨uhl. Objects
+as points. arXiv preprint arXiv:1904.07850, 2019. 3
+21232

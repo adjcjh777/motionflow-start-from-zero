@@ -1,0 +1,2381 @@
+[
+  {
+    "itemID": 651,
+    "key": "782K3QGU",
+    "title": "World-Grounded Human Motion Recovery via Gravity-View Coordinates",
+    "pdf": "F:\\ZOTERO\\storage\\J7TJ8VTX\\Shen 等 - 2024 - World-Grounded Human Motion Recovery via Gravity-View Coordinates.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\782K3QGU.txt",
+    "pages": 11,
+    "characters": 59568,
+    "referenceStartPage": 8,
+    "headings": [
+      {
+        "page": 1,
+        "text": "1 INTRODUCTION"
+      },
+      {
+        "page": 2,
+        "text": "2 RELATED WORKS"
+      },
+      {
+        "page": 3,
+        "text": "3 METHOD"
+      },
+      {
+        "page": 3,
+        "text": "3.1 Global Trajectory Representation"
+      },
+      {
+        "page": 5,
+        "text": "3.2 Network Design"
+      },
+      {
+        "page": 5,
+        "text": "256 subspaces and combine them using the linearity of the inner"
+      },
+      {
+        "page": 5,
+        "text": "1 p\u0001 0"
+      },
+      {
+        "page": 5,
+        "text": "3.3 Implementation details"
+      },
+      {
+        "page": 5,
+        "text": "4 EXPERIMENTS"
+      },
+      {
+        "page": 5,
+        "text": "4.1 Datasets and Metrics"
+      },
+      {
+        "page": 6,
+        "text": "13.5 minutes, and 3DPW contains 37 sequences totaling 22.3 min-"
+      },
+      {
+        "page": 6,
+        "text": "4.2 Comparison on Global Motion Recovery"
+      },
+      {
+        "page": 7,
+        "text": "4.3 Comparison on Camera Space Motion Recovery"
+      },
+      {
+        "page": 7,
+        "text": "4.4 Understanding GVHMR"
+      },
+      {
+        "page": 7,
+        "text": "1430 frames (approximately 45 seconds). The preprocessing, which"
+      },
+      {
+        "page": 7,
+        "text": "6 hours to process. All models are tested with an RTX 4090 GPU. The"
+      },
+      {
+        "page": 7,
+        "text": "5 CONCLUSIONS"
+      },
+      {
+        "page": 8,
+        "text": "REFERENCES"
+      },
+      {
+        "page": 8,
+        "text": "568 (2024), 127063."
+      },
+      {
+        "page": 9,
+        "text": "14 pages. https://doi.org/10.1145/3478513.3480504"
+      }
+    ]
+  },
+  {
+    "itemID": 655,
+    "key": "ZDW5Q8VG",
+    "title": "RoboWheel: A Data Engine from Real-World Human Demonstrations for Cross-Embodiment Robotic Learning",
+    "pdf": "F:\\ZOTERO\\storage\\UXDPGPEF\\Zhang 等 - 2025 - RoboWheel A Data Engine from Real-World Human Demonstrations for Cross-Embodiment Robotic Learning.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\ZDW5Q8VG.txt",
+    "pages": 27,
+    "characters": 74832,
+    "referenceStartPage": 10,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 10,
+        "text": "References"
+      },
+      {
+        "page": 21,
+        "text": "1 One-handed pick&place Coconut water bottle (350 ml) Pick up and place the object."
+      },
+      {
+        "page": 21,
+        "text": "2 One-handed pick&place Black marker Pick up and place the object."
+      },
+      {
+        "page": 21,
+        "text": "3 One-handed pick&place Lidded ceramic mug (white) Pick up and place the object."
+      },
+      {
+        "page": 21,
+        "text": "4 One-handed pick&place Claw hammer Pick up and place the object."
+      },
+      {
+        "page": 21,
+        "text": "5 One-handed press Remote control Press buttons on the remote control."
+      },
+      {
+        "page": 21,
+        "text": "6 One-handed pour Kettle Pick up the kettle and perform a pouring motion."
+      },
+      {
+        "page": 21,
+        "text": "7 One-handed insert Gel pen + pen holder Insert the pen into the pen holder."
+      },
+      {
+        "page": 21,
+        "text": "8 One-handed open–close Tea gift box Open the tea gift box and then close it."
+      },
+      {
+        "page": 21,
+        "text": "9 One-handed pouring water Kettle + cup Place the cup at a fixed position, pick up the kettle to"
+      },
+      {
+        "page": 21,
+        "text": "10 One-handed block storage Blocks + block box Store blocks of different shapes into the block box."
+      },
+      {
+        "page": 21,
+        "text": "11 One-handed tabletop wiping Cleaning sponge Hold the sponge and wipe the tabletop."
+      },
+      {
+        "page": 21,
+        "text": "12 One-handed vacuum cleaning Handheld vacuum Use the handheld vacuum to clean the tabletop."
+      },
+      {
+        "page": 21,
+        "text": "13 One-handed tong picking Baking tongs + bun-shaped object Use tongs to pick up the bun-shaped object."
+      },
+      {
+        "page": 21,
+        "text": "14 One-handed bulb installation Light bulb + bulb socket Screw the light bulb into the socket."
+      },
+      {
+        "page": 21,
+        "text": "15 Two-handed pick&place Large plate Pick up and place the object with both hands."
+      },
+      {
+        "page": 21,
+        "text": "16 Two-handed pick&place Large juice bottle Pick up and place the object with both hands."
+      },
+      {
+        "page": 21,
+        "text": "17 Two-handed rotate Bottle with cap Cooperatively unscrew the cap with both hands, then"
+      },
+      {
+        "page": 21,
+        "text": "18 Two-handed clothes folding T-shirt Fold the T-shirt and place it at a fixed position."
+      },
+      {
+        "page": 21,
+        "text": "19 Two-handed item scanning Scanner gun + items to scan Pick up an item and scan it with the scanner gun."
+      },
+      {
+        "page": 21,
+        "text": "20 Two-handed table setting Tableware set Set the table following Western-style table-setting"
+      }
+    ]
+  },
+  {
+    "itemID": 659,
+    "key": "2FBRHP4T",
+    "title": "HumanMM: Global Human Motion Recovery from Multi-shot Videos",
+    "pdf": "F:\\ZOTERO\\storage\\L2DVT8FB\\Zhang 等 - 2025 - HumanMM Global Human Motion Recovery from Multi-shot Videos.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\2FBRHP4T.txt",
+    "pages": 23,
+    "characters": 76343,
+    "referenceStartPage": 10,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 5,
+        "text": "0 and C1,"
+      },
+      {
+        "page": 5,
+        "text": "0 = C0. To achieve human orientation alignment"
+      },
+      {
+        "page": 5,
+        "text": "0 to C1"
+      },
+      {
+        "page": 5,
+        "text": "3.4.1 Aligning Human Orientations Between Shots"
+      },
+      {
+        "page": 6,
+        "text": "1 , y(1)"
+      },
+      {
+        "page": 6,
+        "text": "1 ), (x(2)"
+      },
+      {
+        "page": 6,
+        "text": "1 , y(2)"
+      },
+      {
+        "page": 6,
+        "text": "1 ), · · · , (x(N)"
+      },
+      {
+        "page": 6,
+        "text": "1 , y(N)"
+      },
+      {
+        "page": 6,
+        "text": "1 )]⊤ ∈ R2×N"
+      },
+      {
+        "page": 6,
+        "text": "2 , y(1)"
+      },
+      {
+        "page": 6,
+        "text": "2 ), (x(2)"
+      },
+      {
+        "page": 6,
+        "text": "2 , y(2)"
+      },
+      {
+        "page": 6,
+        "text": "2 ), · · · , (x(N)"
+      },
+      {
+        "page": 6,
+        "text": "2 , y(N)"
+      },
+      {
+        "page": 6,
+        "text": "2 )]⊤ ∈"
+      },
+      {
+        "page": 6,
+        "text": "1 ES2 = 0. (3)"
+      },
+      {
+        "page": 6,
+        "text": "2 constraint on E through SVD decomposition and subse-"
+      },
+      {
+        "page": 6,
+        "text": "3.4.2 Aligning Human Poses Between Shots"
+      },
+      {
+        "page": 6,
+        "text": "1 , Γ1, F(I1), ϕm"
+      },
+      {
+        "page": 6,
+        "text": "2 , Γ2, F(I2), · · · ,"
+      },
+      {
+        "page": 7,
+        "text": "5 clips at t0, t1, ..., t4. For frames in these separated"
+      },
+      {
+        "page": 7,
+        "text": "25 sequences in a total of 24.0 minutes."
+      },
+      {
+        "page": 9,
+        "text": "60 videos. We then evaluate SLAHMR [26], WHAM [28],"
+      },
+      {
+        "page": 10,
+        "text": "References"
+      },
+      {
+        "page": 14,
+        "text": "0 fy cy 0"
+      },
+      {
+        "page": 14,
+        "text": "0 0 1 0"
+      },
+      {
+        "page": 14,
+        "text": "0 0 0 1"
+      },
+      {
+        "page": 15,
+        "text": "2 [1+( a−µa)T Σ−1a (a−µa)]"
+      },
+      {
+        "page": 16,
+        "text": "0 −tz ty"
+      },
+      {
+        "page": 16,
+        "text": "0 −tz ty"
+      },
+      {
+        "page": 16,
+        "text": "0 −tz ty"
+      },
+      {
+        "page": 16,
+        "text": "0 −tz ty"
+      },
+      {
+        "page": 16,
+        "text": "0 −tz ty"
+      },
+      {
+        "page": 16,
+        "text": "0 −tz ty"
+      },
+      {
+        "page": 17,
+        "text": "0 fy oy"
+      },
+      {
+        "page": 17,
+        "text": "0 0 1"
+      },
+      {
+        "page": 17,
+        "text": "1 , y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 ), (x(2)"
+      },
+      {
+        "page": 17,
+        "text": "1 , y(2)"
+      },
+      {
+        "page": 17,
+        "text": "1 ), · · · , (x(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 , y(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 )]⊤ ∈ R2×N and S2 = [( x(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 , y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 ), (x(2)"
+      },
+      {
+        "page": 17,
+        "text": "2 , y(2)"
+      },
+      {
+        "page": 17,
+        "text": "2 ), · · · , (x(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 , y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 )]⊤ ∈"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "0 − oy"
+      },
+      {
+        "page": 17,
+        "text": "0 − oy"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "0 − oy"
+      },
+      {
+        "page": 17,
+        "text": "0 − oy"
+      },
+      {
+        "page": 17,
+        "text": "0 − oy"
+      },
+      {
+        "page": 17,
+        "text": "0 − oy"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 + f12y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 + f13"
+      },
+      {
+        "page": 17,
+        "text": "2 + f31x(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 + f32y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 + f33 +"
+      },
+      {
+        "page": 17,
+        "text": "1 + f22y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 + f23"
+      },
+      {
+        "page": 17,
+        "text": "2 = 0. (27)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(1)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(1)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(i)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(i)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(N)"
+      },
+      {
+        "page": 17,
+        "text": "2 x(N)"
+      },
+      {
+        "page": 17,
+        "text": "1 y(N)"
+      },
+      {
+        "page": 18,
+        "text": "0 fy 0"
+      },
+      {
+        "page": 18,
+        "text": "0 fy oy"
+      },
+      {
+        "page": 18,
+        "text": "0 0 1"
+      },
+      {
+        "page": 18,
+        "text": "0 σ2 0"
+      },
+      {
+        "page": 18,
+        "text": "0 0 σ3"
+      },
+      {
+        "page": 18,
+        "text": "0 −1 0"
+      },
+      {
+        "page": 18,
+        "text": "1 0 0"
+      },
+      {
+        "page": 18,
+        "text": "0 0 1"
+      }
+    ]
+  },
+  {
+    "itemID": 663,
+    "key": "FG8RGH9N",
+    "title": "MAMMA: Markerless Accurate Multi-person Motion Acquisition",
+    "pdf": "F:\\ZOTERO\\storage\\UZRYXV4D\\Velasquez 等 - 2026 - MAMMA Markerless Accurate Multi-person Motion Acquisition.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\FG8RGH9N.txt",
+    "pages": 12,
+    "characters": 51634,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 3,
+        "text": "10 dancing sequences), and (ii) Interacting Couples (2"
+      },
+      {
+        "page": 3,
+        "text": "512 vertices from the SMPL-X body using Farthest"
+      },
+      {
+        "page": 7,
+        "text": "55 SMPL-X joints along with the PVE. We report the"
+      },
+      {
+        "page": 8,
+        "text": "26 hours on a consumer GPU—making it nearly three"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 667,
+    "key": "2VKCNSW9",
+    "title": "PARE: Part Attention Regressor for 3D Human Body Estimation",
+    "pdf": "F:\\ZOTERO\\storage\\ASB37BI3\\Kocabas 等 - 2021 - PARE Part Attention Regressor for 3D Human Body Estimation.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\2VKCNSW9.txt",
+    "pages": 21,
+    "characters": 60231,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      },
+      {
+        "page": 12,
+        "text": "10 14 17 19 21"
+      }
+    ]
+  },
+  {
+    "itemID": 670,
+    "key": "8XXPQJ9U",
+    "title": "Deep Patch Visual Odometry",
+    "pdf": "F:\\ZOTERO\\storage\\LZX5AYEC\\Teed 等 - 2023 - Deep Patch Visual Odometry.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\8XXPQJ9U.txt",
+    "pages": 19,
+    "characters": 57756,
+    "referenceStartPage": 10,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 1,
+        "text": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "text": "2 Related Work"
+      },
+      {
+        "page": 3,
+        "text": "3 Approach"
+      },
+      {
+        "page": 3,
+        "text": "0 fy cy 0"
+      },
+      {
+        "page": 3,
+        "text": "0 0 1 0"
+      },
+      {
+        "page": 3,
+        "text": "0 0 0 1"
+      },
+      {
+        "page": 4,
+        "text": "4 and 1"
+      },
+      {
+        "page": 4,
+        "text": "16 resolution. Many p × p"
+      },
+      {
+        "page": 4,
+        "text": "3.1 Update Operator"
+      },
+      {
+        "page": 5,
+        "text": "2 MLPs with one hidden unit each. For each edge (k, j) in the patch graph, the first MLP predicts"
+      },
+      {
+        "page": 6,
+        "text": "3.2 Training and Supervision"
+      },
+      {
+        "page": 7,
+        "text": "0.0 0.2 0.4 0.6 0.8 1.0"
+      },
+      {
+        "page": 7,
+        "text": "3.3 VO System"
+      },
+      {
+        "page": 8,
+        "text": "360 desk desk2 floor plant room rpy teddy xyz avg"
+      },
+      {
+        "page": 8,
+        "text": "4 Experiments"
+      },
+      {
+        "page": 9,
+        "text": "0.0 0.2 0.4 0.6 0.8 1.0"
+      },
+      {
+        "page": 9,
+        "text": "0.0 0.2 0.4 0.6 0.8 1.0"
+      },
+      {
+        "page": 9,
+        "text": "0.0 0.1 0.2 0.3 0.4 0.5 0.6"
+      },
+      {
+        "page": 10,
+        "text": "4.1 Ablations"
+      },
+      {
+        "page": 10,
+        "text": "5 Conclusion"
+      },
+      {
+        "page": 10,
+        "text": "References"
+      },
+      {
+        "page": 15,
+        "text": "60.0 30.1 20.2 8.0"
+      },
+      {
+        "page": 15,
+        "text": "32 96 160 224 288 352 416 480"
+      },
+      {
+        "page": 18,
+        "text": "0 2 4 6 8"
+      },
+      {
+        "page": 18,
+        "text": "0 2 4 6 8 10"
+      },
+      {
+        "page": 18,
+        "text": "0 2 4 6 8 10 12"
+      },
+      {
+        "page": 18,
+        "text": "0.0 2.5 5.0 7.5 10.0 12.5 15.0 17.5"
+      },
+      {
+        "page": 18,
+        "text": "0.0 2.5 5.0 7.5 10.0 12.5"
+      },
+      {
+        "page": 18,
+        "text": "0 1 2 3"
+      },
+      {
+        "page": 18,
+        "text": "0 1 2 3"
+      },
+      {
+        "page": 18,
+        "text": "0 1 2 3"
+      },
+      {
+        "page": 18,
+        "text": "0 1 2"
+      },
+      {
+        "page": 18,
+        "text": "0 1 2"
+      },
+      {
+        "page": 18,
+        "text": "0 1 2"
+      },
+      {
+        "page": 19,
+        "text": "0 5 10 15 20 25 30"
+      },
+      {
+        "page": 19,
+        "text": "0 10 20 30"
+      },
+      {
+        "page": 19,
+        "text": "0 20 40 60"
+      },
+      {
+        "page": 19,
+        "text": "0 10 20"
+      },
+      {
+        "page": 19,
+        "text": "0 5 10 15 20"
+      },
+      {
+        "page": 19,
+        "text": "0 5 10 15 20 25"
+      },
+      {
+        "page": 19,
+        "text": "0 5 10"
+      },
+      {
+        "page": 19,
+        "text": "0 10 20 30"
+      },
+      {
+        "page": 19,
+        "text": "0 5 10 15"
+      },
+      {
+        "page": 19,
+        "text": "0 2 4"
+      },
+      {
+        "page": 19,
+        "text": "0 10 20"
+      },
+      {
+        "page": 19,
+        "text": "0 5 10 15 20"
+      },
+      {
+        "page": 19,
+        "text": "0 10 20 30 40"
+      }
+    ]
+  },
+  {
+    "itemID": 678,
+    "key": "Q3CIYKVS",
+    "title": "WHAM: Reconstructing World-grounded Humans with Accurate 3D Motion",
+    "pdf": "F:\\ZOTERO\\storage\\5ZRN4TFE\\Shin 等 - 2024 - WHAM Reconstructing World-grounded Humans with Accurate 3D Motion.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\Q3CIYKVS.txt",
+    "pages": 11,
+    "characters": 51717,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 4,
+        "text": "4.3 and Sup. Mat. for details."
+      },
+      {
+        "page": 4,
+        "text": "0 from the motion feature ϕ(t)"
+      },
+      {
+        "page": 5,
+        "text": "0 , using the uni-"
+      },
+      {
+        "page": 5,
+        "text": "0 , v(t)"
+      },
+      {
+        "page": 5,
+        "text": "0 , ˜v(0), ..., ϕ(t)"
+      },
+      {
+        "page": 5,
+        "text": "0 , ˜v(t)\u0001"
+      },
+      {
+        "page": 6,
+        "text": "5 × 10−4. Then we finetune WHAM on 3DPW, MPI-INF-"
+      },
+      {
+        "page": 6,
+        "text": "1 × 10−5 for the pretrained components during finetuning."
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 679,
+    "key": "RDBMCWEU",
+    "title": "Decoupling Human and Camera Motion From Videos in the Wild",
+    "pdf": "F:\\ZOTERO\\storage\\5FRGRLLM\\Ye 等 - 2023 - Decoupling Human and Camera Motion From Videos in the Wild.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\RDBMCWEU.txt",
+    "pages": 11,
+    "characters": 50466,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 5,
+        "text": "0 with the"
+      },
+      {
+        "page": 5,
+        "text": "10 ⌉. We optimize {z0, . . . ,zH } adaptively,"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 680,
+    "key": "TEQDVTC5",
+    "title": "TRAM: Global Trajectory and Motion of 3D Humans from in-the-Wild Videos",
+    "pdf": "F:\\ZOTERO\\storage\\LKDFUUED\\Wang 等 - 2024 - TRAM Global Trajectory and Motion of 3D Humans from in-the-Wild Videos.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\TEQDVTC5.txt",
+    "pages": 21,
+    "characters": 55355,
+    "referenceStartPage": 15,
+    "headings": [
+      {
+        "page": 1,
+        "text": "1 University of Pennsylvania"
+      },
+      {
+        "page": 1,
+        "text": "2 Archimedes, Athena RC"
+      },
+      {
+        "page": 1,
+        "text": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "text": "2 Y. Wang et al."
+      },
+      {
+        "page": 3,
+        "text": "2 Related Work"
+      },
+      {
+        "page": 4,
+        "text": "4 Y. Wang et al."
+      },
+      {
+        "page": 4,
+        "text": "3 Method"
+      },
+      {
+        "page": 5,
+        "text": "3.1 Preliminary: 3D Human Model"
+      },
+      {
+        "page": 5,
+        "text": "3.2 Masked DROID-SLAM"
+      },
+      {
+        "page": 6,
+        "text": "6 Y. Wang et al."
+      },
+      {
+        "page": 6,
+        "text": "3.3 T rajectory Scale Estimation"
+      },
+      {
+        "page": 7,
+        "text": "3.4 Video T ransformer for Human Motion"
+      },
+      {
+        "page": 8,
+        "text": "8 Y. Wang et al."
+      },
+      {
+        "page": 9,
+        "text": "4 Experiments"
+      },
+      {
+        "page": 9,
+        "text": "4.1 Comparison on Camera T rajectory Recovery"
+      },
+      {
+        "page": 10,
+        "text": "10 Y. Wang et al."
+      },
+      {
+        "page": 11,
+        "text": "4.2 Comparison on Human T rajectory Recovery"
+      },
+      {
+        "page": 12,
+        "text": "12 Y. Wang et al."
+      },
+      {
+        "page": 12,
+        "text": "4.3 Comparison on Human Body Motion Reconstruction"
+      },
+      {
+        "page": 14,
+        "text": "14 Y. Wang et al."
+      },
+      {
+        "page": 14,
+        "text": "4.4 Limitations"
+      },
+      {
+        "page": 14,
+        "text": "5 Conclusions"
+      },
+      {
+        "page": 15,
+        "text": "References"
+      },
+      {
+        "page": 15,
+        "text": "1332 (2016)"
+      },
+      {
+        "page": 16,
+        "text": "16 Y. Wang et al."
+      },
+      {
+        "page": 16,
+        "text": "5588 (2020)"
+      },
+      {
+        "page": 18,
+        "text": "18 Y. Wang et al."
+      },
+      {
+        "page": 18,
+        "text": "135 (2015)"
+      },
+      {
+        "page": 19,
+        "text": "8896 (2023)"
+      },
+      {
+        "page": 20,
+        "text": "20 Y. Wang et al."
+      },
+      {
+        "page": 20,
+        "text": "13252 (2022)"
+      },
+      {
+        "page": 20,
+        "text": "7475 (2023)"
+      },
+      {
+        "page": 21,
+        "text": "11049 (2022)"
+      }
+    ]
+  },
+  {
+    "itemID": 681,
+    "key": "UB6E66DM",
+    "title": "PACE: Human and Camera Motion Estimation from in-the-wild Videos",
+    "pdf": "F:\\ZOTERO\\storage\\7ZHYCB6F\\Kocabas 等 - 2024 - PACE Human and Camera Motion Estimation from in-the-wild Videos.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\UB6E66DM.txt",
+    "pages": 13,
+    "characters": 61725,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 682,
+    "key": "EIFWKD23",
+    "title": "WHAC: World-Grounded Humans and Cameras",
+    "pdf": "F:\\ZOTERO\\storage\\9WDX7PHL\\Yin 等 - 2024 - WHAC World-Grounded Humans and Cameras.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\EIFWKD23.txt",
+    "pages": 18,
+    "characters": 45618,
+    "referenceStartPage": 15,
+    "headings": [
+      {
+        "page": 1,
+        "text": "1 SenseTime Research, 2 The University of Tokyo,"
+      },
+      {
+        "page": 1,
+        "text": "3 S-Lab, Nanyang Technological University"
+      },
+      {
+        "page": 1,
+        "text": "1 Introduction"
+      },
+      {
+        "page": 1,
+        "text": "1 Homepage: https://wqyin.github.io/projects/WHAC/."
+      },
+      {
+        "page": 2,
+        "text": "2 W. Yin et al."
+      },
+      {
+        "page": 3,
+        "text": "2 Related Works"
+      },
+      {
+        "page": 3,
+        "text": "2.1 Expressive Human Pose and Shape Estimation (EHPS)"
+      },
+      {
+        "page": 3,
+        "text": "2.2 W orld-grounded Recovery of Humans and Cameras"
+      },
+      {
+        "page": 4,
+        "text": "4 W. Yin et al."
+      },
+      {
+        "page": 4,
+        "text": "3 Methodology"
+      },
+      {
+        "page": 4,
+        "text": "3.1 Preliminaries"
+      },
+      {
+        "page": 5,
+        "text": "3.2 Recovering Camera-space Human Root T ranslation"
+      },
+      {
+        "page": 5,
+        "text": "0 f ∗ 0"
+      },
+      {
+        "page": 5,
+        "text": "0 0 1"
+      },
+      {
+        "page": 5,
+        "text": "0 f ∗ 0"
+      },
+      {
+        "page": 5,
+        "text": "0 0 1"
+      },
+      {
+        "page": 6,
+        "text": "6 W. Yin et al."
+      },
+      {
+        "page": 6,
+        "text": "3.3 Estimating W orld-frame Human Motions for Scale Extraction"
+      },
+      {
+        "page": 6,
+        "text": "0 , (6)"
+      },
+      {
+        "page": 6,
+        "text": "0 . Note Rw"
+      },
+      {
+        "page": 7,
+        "text": "3.4 Recovering Scaled Human and Camera T rajectories"
+      },
+      {
+        "page": 7,
+        "text": "4 WHAC-A-Mole Dataset"
+      },
+      {
+        "page": 8,
+        "text": "8 W. Yin et al."
+      },
+      {
+        "page": 8,
+        "text": "4.1 Interactive Human Motions"
+      },
+      {
+        "page": 9,
+        "text": "4.2 Camera T rajectory Generation"
+      },
+      {
+        "page": 10,
+        "text": "10 W. Yin et al."
+      },
+      {
+        "page": 10,
+        "text": "5 Experiments"
+      },
+      {
+        "page": 10,
+        "text": "5.1 Implementation Details"
+      },
+      {
+        "page": 10,
+        "text": "5.2 Datasets"
+      },
+      {
+        "page": 11,
+        "text": "5.3 Evaluation Metrics"
+      },
+      {
+        "page": 11,
+        "text": "5.4 W orld-grounded Benchmarks"
+      },
+      {
+        "page": 12,
+        "text": "12 W. Yin et al."
+      },
+      {
+        "page": 12,
+        "text": "5.5 Camera-space Benchmarks"
+      },
+      {
+        "page": 13,
+        "text": "5.6 Ablation Study"
+      },
+      {
+        "page": 13,
+        "text": "5.7 Visualization"
+      },
+      {
+        "page": 14,
+        "text": "14 W. Yin et al."
+      },
+      {
+        "page": 14,
+        "text": "6 Conclusion"
+      },
+      {
+        "page": 15,
+        "text": "References"
+      },
+      {
+        "page": 16,
+        "text": "16 W. Yin et al."
+      },
+      {
+        "page": 17,
+        "text": "8866 (2023) 3"
+      },
+      {
+        "page": 18,
+        "text": "18 W. Yin et al."
+      },
+      {
+        "page": 18,
+        "text": "11049 (2022) 3, 12"
+      },
+      {
+        "page": 18,
+        "text": "1333 (2020) 3"
+      },
+      {
+        "page": 18,
+        "text": "4822 (2021) 3"
+      }
+    ]
+  },
+  {
+    "itemID": 683,
+    "key": "7ZPRE52B",
+    "title": "Human Mesh Recovery From Multiple Shots",
+    "pdf": "F:\\ZOTERO\\storage\\L6L3PWXC\\Pavlakos 等 - 2022 - Human Mesh Recovery From Multiple Shots.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\7ZPRE52B.txt",
+    "pages": 11,
+    "characters": 48194,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 5,
+        "text": "2 (1)"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 684,
+    "key": "H5392U2S",
+    "title": "LEAP-VO: Long-term Effective Any Point Tracking for Visual Odometry",
+    "pdf": "F:\\ZOTERO\\storage\\BF4B79FJ\\Chen 等 - 2024 - LEAP-VO Long-term Effective Any Point Tracking for Visual Odometry.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\H5392U2S.txt",
+    "pages": 10,
+    "characters": 46878,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 4,
+        "text": "2 |Σa|"
+      },
+      {
+        "page": 4,
+        "text": "2 [1+(a−µa)TΣ−1a (a−µa)]"
+      },
+      {
+        "page": 6,
+        "text": "100 frames with more than 30 tracked moving humans."
+      },
+      {
+        "page": 7,
+        "text": "01 02 03 04 05 06 07"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 685,
+    "key": "4XECTVXX",
+    "title": "Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views",
+    "pdf": "F:\\ZOTERO\\storage\\T2VAFPLA\\Dong 等 - 2019 - Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\4XECTVXX.txt",
+    "pages": 10,
+    "characters": 39658,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 3,
+        "text": "2 presents an overview of our approach. First, an"
+      },
+      {
+        "page": 4,
+        "text": "3 shows an example, where the corre-"
+      },
+      {
+        "page": 5,
+        "text": "1 randomly initialize P and Y = 0 ;"
+      },
+      {
+        "page": 5,
+        "text": "2 while not converged do"
+      },
+      {
+        "page": 5,
+        "text": "3 Q←D λ"
+      },
+      {
+        "page": 5,
+        "text": "4 P←P C(Q− 1"
+      },
+      {
+        "page": 5,
+        "text": "5 Y ← Y k + ρ(P− Q) ;"
+      },
+      {
+        "page": 5,
+        "text": "6 end"
+      },
+      {
+        "page": 5,
+        "text": "7 quantize P with a threshold equal to 0.5."
+      },
+      {
+        "page": 7,
+        "text": "1 shows that the 3DPS"
+      },
+      {
+        "page": 7,
+        "text": "1 as well as the observa-"
+      },
+      {
+        "page": 7,
+        "text": "4 shows some representative results of the pro-"
+      },
+      {
+        "page": 8,
+        "text": "2 show that our approach without the 3DPS model"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 686,
+    "key": "5FBXCCII",
+    "title": "4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras",
+    "pdf": "F:\\ZOTERO\\storage\\J5C8L64G\\Zhang 等 - 2020 - 4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\5FBXCCII.txt",
+    "pages": 10,
+    "characters": 40421,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 2,
+        "text": "6 multiview video cameras, see Fig. 1 and the supplemental"
+      },
+      {
+        "page": 5,
+        "text": "2 (x/c)2"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 687,
+    "key": "BWIB3UIQ",
+    "title": "Learnable Triangulation of Human Pose",
+    "pdf": "F:\\ZOTERO\\storage\\N5CQ4QD4\\Iskakov 等 - 2019 - Learnable Triangulation of Human Pose.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\BWIB3UIQ.txt",
+    "pages": 10,
+    "characters": 41383,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 7,
+        "text": "3 with absolute MPJPE used as the main"
+      },
+      {
+        "page": 8,
+        "text": "28 cameras is surpassed by the volumetric approach with"
+      },
+      {
+        "page": 8,
+        "text": "34 mm for the volumetric approach, which seems reason-"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      },
+      {
+        "page": 9,
+        "text": "2013 through 13 September 2013 . British Machine Vision"
+      }
+    ]
+  },
+  {
+    "itemID": 688,
+    "key": "WC9WSCGY",
+    "title": "Look Ma, no markers: holistic performance capture without the hassle",
+    "pdf": "F:\\ZOTERO\\storage\\65M4349P\\Hewitt 等 - 2024 - Look Ma, no markers holistic performance capture without the hassle.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\WC9WSCGY.txt",
+    "pages": 20,
+    "characters": 95444,
+    "referenceStartPage": 19,
+    "headings": [
+      {
+        "page": 1,
+        "text": "1 INTRODUCTION"
+      },
+      {
+        "page": 2,
+        "text": "2 • Hewitt et al."
+      },
+      {
+        "page": 2,
+        "text": "2 RELATED WORK"
+      },
+      {
+        "page": 2,
+        "text": "2.1 Traditional Performance Capture"
+      },
+      {
+        "page": 2,
+        "text": "2.2 Machine Learning Approaches"
+      },
+      {
+        "page": 3,
+        "text": "2.3 Models and Data"
+      },
+      {
+        "page": 3,
+        "text": "3 SYNTHETIC DATA"
+      },
+      {
+        "page": 3,
+        "text": "3.1 Parametric Human Model"
+      },
+      {
+        "page": 4,
+        "text": "4 • Hewitt et al."
+      },
+      {
+        "page": 4,
+        "text": "3.2 Asset Library"
+      },
+      {
+        "page": 5,
+        "text": "3.3 Training Datasets"
+      },
+      {
+        "page": 5,
+        "text": "4 PERFORMANCE CAPTURE"
+      },
+      {
+        "page": 5,
+        "text": "1428 landmarks for the full body, 141 for each hand and 744 for the face."
+      },
+      {
+        "page": 5,
+        "text": "4.1 Neural Networks"
+      },
+      {
+        "page": 6,
+        "text": "6 • Hewitt et al."
+      },
+      {
+        "page": 6,
+        "text": "1428 landmarks on the body (see Figure 9), body pose, 𝝃 ∈ R23×6,"
+      },
+      {
+        "page": 6,
+        "text": "4.2 Model Fitting"
+      },
+      {
+        "page": 7,
+        "text": "5 EXPERIMENTS"
+      },
+      {
+        "page": 8,
+        "text": "8 • Hewitt et al."
+      },
+      {
+        "page": 8,
+        "text": "5 mm / 10 mm"
+      },
+      {
+        "page": 8,
+        "text": "6 DISCUSSION"
+      },
+      {
+        "page": 8,
+        "text": "6.1 Limitations"
+      },
+      {
+        "page": 9,
+        "text": "6.2 Conclusion"
+      },
+      {
+        "page": 10,
+        "text": "10 • Hewitt et al."
+      },
+      {
+        "page": 12,
+        "text": "12 • Hewitt et al."
+      },
+      {
+        "page": 12,
+        "text": "207 textures, enhancing the diversity of the selection in terms of"
+      },
+      {
+        "page": 13,
+        "text": "2.0 and 𝛼𝑟 to 1.0 for both body and hand DNNs. For the neural"
+      },
+      {
+        "page": 14,
+        "text": "14 • Hewitt et al."
+      },
+      {
+        "page": 14,
+        "text": "0 0 ≤ 𝑡 ≤ 1"
+      },
+      {
+        "page": 14,
+        "text": "5 and 10mm error."
+      },
+      {
+        "page": 16,
+        "text": "16 • Hewitt et al."
+      },
+      {
+        "page": 18,
+        "text": "18 • Hewitt et al."
+      },
+      {
+        "page": 19,
+        "text": "1 2 3 4"
+      },
+      {
+        "page": 19,
+        "text": "REFERENCES"
+      },
+      {
+        "page": 20,
+        "text": "20 • Hewitt et al."
+      }
+    ]
+  },
+  {
+    "itemID": 689,
+    "key": "WGM9H7NS",
+    "title": "Multiple View Geometry Transformers for 3D Human Pose Estimation",
+    "pdf": "F:\\ZOTERO\\storage\\3VE2BIQD\\Liao 等 - 2024 - Multiple View Geometry Transformers for 3D Human Pose Estimation.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\WGM9H7NS.txt",
+    "pages": 10,
+    "characters": 45254,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "1 University of Toronto 2 Southeast University 3 Microsoft Research Asia"
+      },
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 2,
+        "text": "2 (a), it takes as input a set of initialized queries that en-"
+      },
+      {
+        "page": 4,
+        "text": "5 examples"
+      },
+      {
+        "page": 7,
+        "text": "1280 because of the GPU memory limitation in training."
+      },
+      {
+        "page": 8,
+        "text": "128 77.9 93.4 26.2"
+      },
+      {
+        "page": 8,
+        "text": "256 86.8 97.4 20.1"
+      },
+      {
+        "page": 8,
+        "text": "512 90.7 98.4 18.0"
+      },
+      {
+        "page": 8,
+        "text": "1024 92.3 99.3 16.0"
+      },
+      {
+        "page": 8,
+        "text": "1280 92.0 99.6 16.0"
+      },
+      {
+        "page": 8,
+        "text": "1 5.2 96.4 47.2"
+      },
+      {
+        "page": 8,
+        "text": "2 79.2 97.9 19.9"
+      },
+      {
+        "page": 8,
+        "text": "3 88.6 98.9 17.6"
+      },
+      {
+        "page": 8,
+        "text": "4 92.3 99.3 16.0"
+      },
+      {
+        "page": 8,
+        "text": "5 91.0 99.4 16.3"
+      },
+      {
+        "page": 8,
+        "text": "1 86.0 98.5 19.1"
+      },
+      {
+        "page": 8,
+        "text": "2 87.0 99.0 17.9"
+      },
+      {
+        "page": 8,
+        "text": "3 90.5 99.2 17.4"
+      },
+      {
+        "page": 8,
+        "text": "4 91.4 99.2 17.0"
+      },
+      {
+        "page": 8,
+        "text": "5 92.3 99.3 16.0"
+      },
+      {
+        "page": 8,
+        "text": "6 90.8 99.1 16.7"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 690,
+    "key": "U4J6UW73",
+    "title": "AvatarPose: Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Videos",
+    "pdf": "F:\\ZOTERO\\storage\\AWZDEPLI\\Lu 等 - 2024 - AvatarPose Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Video.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\U4J6UW73.txt",
+    "pages": 20,
+    "characters": 50429,
+    "referenceStartPage": 15,
+    "headings": [
+      {
+        "page": 1,
+        "text": "1 Department of Computer Science, ETH Zürich, Switzerland,"
+      },
+      {
+        "page": 1,
+        "text": "2 Max Planck Institute for Intelligent Systems, Germany"
+      },
+      {
+        "page": 2,
+        "text": "2 F. Lu et al."
+      },
+      {
+        "page": 2,
+        "text": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "text": "2 Related Work"
+      },
+      {
+        "page": 3,
+        "text": "2.1 Multi-Person 3D Pose Estimation"
+      },
+      {
+        "page": 4,
+        "text": "4 F. Lu et al."
+      },
+      {
+        "page": 4,
+        "text": "2.2 3D Human Modeling"
+      },
+      {
+        "page": 4,
+        "text": "2.3 3D Human Datasets for Close Interaction"
+      },
+      {
+        "page": 5,
+        "text": "3 Method"
+      },
+      {
+        "page": 5,
+        "text": "3.1 Multi-Avatar Prior Learning"
+      },
+      {
+        "page": 6,
+        "text": "6 F. Lu et al."
+      },
+      {
+        "page": 8,
+        "text": "8 F. Lu et al."
+      },
+      {
+        "page": 8,
+        "text": "3.2 Avatar-guided Pose Optimization"
+      },
+      {
+        "page": 9,
+        "text": "4 Experiments"
+      },
+      {
+        "page": 10,
+        "text": "10 F. Lu et al."
+      },
+      {
+        "page": 10,
+        "text": "4.1 Comparison to SotA"
+      },
+      {
+        "page": 12,
+        "text": "12 F. Lu et al."
+      },
+      {
+        "page": 12,
+        "text": "4.2 Additional Qualitative Samples"
+      },
+      {
+        "page": 12,
+        "text": "3 people. We also demonstrate results on the Shelf [3] dataset, which contains 4"
+      },
+      {
+        "page": 12,
+        "text": "4.3 Ablation Study"
+      },
+      {
+        "page": 14,
+        "text": "14 F. Lu et al."
+      },
+      {
+        "page": 14,
+        "text": "4.4 Limitations and Future Work"
+      },
+      {
+        "page": 14,
+        "text": "5 Conclusion"
+      },
+      {
+        "page": 15,
+        "text": "References"
+      },
+      {
+        "page": 15,
+        "text": "6865 (2020)"
+      },
+      {
+        "page": 16,
+        "text": "16 F. Lu et al."
+      },
+      {
+        "page": 16,
+        "text": "15601 (2018)"
+      },
+      {
+        "page": 16,
+        "text": "7213 (2020)"
+      },
+      {
+        "page": 16,
+        "text": "7223 (2020)"
+      },
+      {
+        "page": 17,
+        "text": "15 (2022)"
+      },
+      {
+        "page": 18,
+        "text": "18 F. Lu et al."
+      },
+      {
+        "page": 18,
+        "text": "13252 (2022)"
+      },
+      {
+        "page": 20,
+        "text": "20 F. Lu et al."
+      }
+    ]
+  },
+  {
+    "itemID": 691,
+    "key": "3YNNWPAC",
+    "title": "Epipolar Transformers",
+    "pdf": "F:\\ZOTERO\\storage\\LRD6XTUE\\He 等 - 2020 - Epipolar Transformers.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\3YNNWPAC.txt",
+    "pages": 10,
+    "characters": 45986,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 3,
+        "text": "2 (b) and the following equation:"
+      },
+      {
+        "page": 4,
+        "text": "34 color cameras and 46 monochrome cameras. Only the"
+      },
+      {
+        "page": 4,
+        "text": "23 subjects doing various one and two handed poses. We"
+      },
+      {
+        "page": 4,
+        "text": "3 visualizes some predictions"
+      },
+      {
+        "page": 4,
+        "text": "2 (a)) popularized"
+      },
+      {
+        "page": 5,
+        "text": "100 times when there are few cameras) and ensure that for"
+      },
+      {
+        "page": 6,
+        "text": "0.1 mm, which is insigniﬁcant. The performance might be"
+      },
+      {
+        "page": 6,
+        "text": "50 with image resolution 256 ×256 proposed in simple"
+      },
+      {
+        "page": 7,
+        "text": "6 shows a challenging example"
+      },
+      {
+        "page": 7,
+        "text": "6 shows the performance of several state-"
+      },
+      {
+        "page": 8,
+        "text": "7 shows the performance of several state-of-"
+      },
+      {
+        "page": 8,
+        "text": "19.0 mm, which is the best among methods using vanilla"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 692,
+    "key": "CAYH66GF",
+    "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+    "pdf": "F:\\ZOTERO\\storage\\HFZEDV4N\\Liao 等 - 2025 - BeyondMimic From Motion Tracking to Versatile Humanoid Control via Guided Diffusion.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\CAYH66GF.txt",
+    "pages": 59,
+    "characters": 106992,
+    "referenceStartPage": null,
+    "headings": [
+      {
+        "page": 6,
+        "text": "Results"
+      },
+      {
+        "page": 26,
+        "text": "12.0 m/s"
+      },
+      {
+        "page": 31,
+        "text": "0 1Failure even at max iteration"
+      },
+      {
+        "page": 33,
+        "text": "1550039 (2016)."
+      },
+      {
+        "page": 51,
+        "text": "4060 Mobile GPU. We use TensorRT to accelerate the inference speed. The diffusion model infer-"
+      },
+      {
+        "page": 51,
+        "text": "20 ms using 20 denoising steps. The light-weight V AE decoder is inferenced in synchronously and"
+      },
+      {
+        "page": 54,
+        "text": "2 +𝐽 2 with unit kg·m2. Near-zero"
+      },
+      {
+        "page": 54,
+        "text": "2 Total"
+      }
+    ]
+  },
+  {
+    "itemID": 693,
+    "key": "YSRCS2YU",
+    "title": "Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos",
+    "pdf": "F:\\ZOTERO\\storage\\UQ2GLF3Z\\Ye 等 - 2025 - Video2Policy Scaling up Manipulation Tasks in Simulation through Internet Videos.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\YSRCS2YU.txt",
+    "pages": 16,
+    "characters": 69908,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 1,
+        "text": "100 videos from the Something-Something-v2"
+      },
+      {
+        "page": 5,
+        "text": "10 evaluation episodes across 3 runs with different seeds."
+      },
+      {
+        "page": 6,
+        "text": "5 iterations and sample 8 reward functions at each iteration"
+      },
+      {
+        "page": 6,
+        "text": "1 2 3 4 5 6 7 8"
+      },
+      {
+        "page": 7,
+        "text": "256 size of RGB image observation and the 7-dim actions."
+      },
+      {
+        "page": 7,
+        "text": "10 20 30 40 50 60 70 80 90 100"
+      },
+      {
+        "page": 7,
+        "text": "0.55 0.60"
+      },
+      {
+        "page": 7,
+        "text": "0.64 0.65 0.69"
+      },
+      {
+        "page": 7,
+        "text": "0.74 0.75"
+      },
+      {
+        "page": 8,
+        "text": "2 is adopted for segmentation, where the pixel position of the"
+      },
+      {
+        "page": 8,
+        "text": "1 example of the reward function instead of 8 samples. The"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      },
+      {
+        "page": 15,
+        "text": "0.0 0.2 0.4 0.6 0.8 1.0"
+      }
+    ]
+  },
+  {
+    "itemID": 694,
+    "key": "4CHLW9L4",
+    "title": "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras",
+    "pdf": "F:\\ZOTERO\\storage\\T3AP9RNT\\Teed和Deng - 2021 - DROID-SLAM Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\4CHLW9L4.txt",
+    "pages": 12,
+    "characters": 45587,
+    "referenceStartPage": 10,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 1,
+        "text": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "text": "2 Related Work"
+      },
+      {
+        "page": 3,
+        "text": "3 Approach"
+      },
+      {
+        "page": 4,
+        "text": "3.1 Feature Extraction and Correlation"
+      },
+      {
+        "page": 4,
+        "text": "3.2 Update Operator"
+      },
+      {
+        "page": 5,
+        "text": "3.3 Training"
+      },
+      {
+        "page": 6,
+        "text": "3.4 SLAM System"
+      },
+      {
+        "page": 7,
+        "text": "4 Experiments"
+      },
+      {
+        "page": 9,
+        "text": "360 desk desk2 ﬂoor plant room rpy teddy xyz avg"
+      },
+      {
+        "page": 9,
+        "text": "0 1 2 3 4 5 6 7 8"
+      },
+      {
+        "page": 9,
+        "text": "5 Conclusion"
+      },
+      {
+        "page": 10,
+        "text": "References"
+      },
+      {
+        "page": 11,
+        "text": "2011 international conference on computer vision, pages 2320–2327. IEEE, 2011."
+      }
+    ]
+  },
+  {
+    "itemID": 695,
+    "key": "GRN6NVAM",
+    "title": "You Only Teach Once: Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations",
+    "pdf": "F:\\ZOTERO\\storage\\I9BN8I5S\\Zhou 等 - 2025 - You Only Teach Once Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\GRN6NVAM.txt",
+    "pages": 22,
+    "characters": 0,
+    "referenceStartPage": null,
+    "headings": []
+  },
+  {
+    "itemID": 696,
+    "key": "RTY5PR6T",
+    "title": "HaWoR: World-Space Hand Motion Reconstruction from Egocentric Videos",
+    "pdf": "F:\\ZOTERO\\storage\\TC45TNIZ\\Zhang 等 - 2025 - HaWoR World-Space Hand Motion Reconstruction from Egocentric Videos.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\RTY5PR6T.txt",
+    "pages": 11,
+    "characters": 47204,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 4,
+        "text": "2 + ||βt − eβt||2"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  },
+  {
+    "itemID": 697,
+    "key": "7C5PJZZ6",
+    "title": "ManipTrans: Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning",
+    "pdf": "F:\\ZOTERO\\storage\\3BS6SSTR\\Li 等 - 2025 - ManipTrans Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning.pdf",
+    "text": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\obsidian_corpus\\7C5PJZZ6.txt",
+    "pages": 13,
+    "characters": 72052,
+    "referenceStartPage": 9,
+    "headings": [
+      {
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "page": 2,
+        "text": "1.34 million frames of robotic hand manipulation, covering"
+      },
+      {
+        "page": 5,
+        "text": "1.34 million frames, including ∼ 600 sequences involving"
+      },
+      {
+        "page": 8,
+        "text": "0 100 200 300 400 500"
+      },
+      {
+        "page": 8,
+        "text": "0 200 400 600 800"
+      },
+      {
+        "page": 9,
+        "text": "References"
+      }
+    ]
+  }
+]

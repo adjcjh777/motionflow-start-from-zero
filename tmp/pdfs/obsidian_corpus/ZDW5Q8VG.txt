@@ -1,0 +1,1596 @@
+
+===== PAGE 1 / 27 =====
+RoboWheel: A Data Engine from Real-World Human Demonstrations for
+Cross-Embodiment Robotic Learning
+Yuhong Zhang1 * Zihan Gao1,∗ Shengpeng Li2 Ling-Hao Chen1 Kaisheng Liu2 Runqing Cheng2
+Xiao Lin2† Junjia Liu2,3 Zhuoheng Li4 Jingyi Feng5 Ziyan He2 Jintian Lin2
+Zheyan Huang1 Zhifang Liu1 Haoqian Wang1†
+1Tsinghua University 2Synapath 3CUHK 4HKU 5PolyU
+{dsyuhong, gaozihanthu, adreamob, thu.lhchen}@gmail.com
+Project page:https://zhangyuhong01.github.io/Robowheel
+Multimodal 
+support Training
+Support multimodal 
+downstream tasks
+ Dataset
+π0
+RDT
+Act
+Diffusion Policy
+……
+···
+Clutter
+Different Arms
+···
+···
+Texture
+···
+Object Retrieval
+Trajectories, Lighting ...
+Augmentation
+Cross-domain robot
+HOI data sources
+public datasets
+Recording
+Online video
+ Reconstruction
+ Retarget
+Figure 1. TheRoboWheeldata engine. Our pipeline could process hand-object interaction (HOI) videos from diverse sources (e.g., record-
+ings and public datasets) through high-fidelity reconstruction to recover physically consistent trajectories. The reconstructed motions are
+retargeted to cross-domain robotic embodiments (e.g., arms, dexterous hands, humanoids), and enhanced with multi-modal data augmen-
+tations (e.g., object retrieval, texture, trajectories). This generates a large-scale dataset with multimodal observations, supporting training
+for various vision-language-action (VLA) and imitation learning models (e.g., ACT, Diffusion Policy).
+Abstract
+We introduceRoboWheel, a data engine that converts hu-
+man hand–object interaction (HOI) videos into training-
+ready supervision for cross-morphology robotic learning.
+From monocular RGB/RGB-D inputs, we perform high-
+*Equal contribution, †Corresponding author. Work done by Yuhong
+Zhang, Zihan Gao during the internship at Synapath Research.
+precision HOI reconstruction and enforce physical plausi-
+bility via a reinforcement learning (RL) optimizer that re-
+fines hand–object relative poses under contact and penetra-
+tion constraints. The reconstructed, contact-rich trajecto-
+ries are then retargeted to cross-embodiments, robot arms
+with simple end-effectors, dexterous hands, and humanoids,
+yielding executable actions and rollouts. To scale coverage,
+we build a simulation-augmented framework on Isaac Sim
+arXiv:2512.02729v1  [cs.RO]  2 Dec 2025
+
+===== PAGE 2 / 27 =====
+with diverse domain randomization (embodiments, trajec-
+tories, object retrieval, background textures, hand motion
+mirroring), which enriches the distributions of trajectories
+and observations while preserving spatial relationships and
+physical plausibility. The entire data pipeline forms an end-
+to-end pipeline from video→reconstruction→retarget-
+ing→augmentation→data acquisition. We validate the
+data on mainstream vision–language–action (VLA) and im-
+itation learning architectures, demonstrating that trajecto-
+ries produced by our pipeline are as stable as those from
+teleoperation and yield comparable continual performance
+gains. To our knowledge, this provides the first quantitative
+evidence that HOI modalities can serve as effective super-
+vision for robotic learning. Compared with teleoperation,
+RoboWheel is lightweight: a single monocular RGB(D)
+camera is sufficient to extract a universal, embodiment-
+agnostic motion representation that could be flexibly retar-
+geted across embodiments. We further assemble a large-
+scale multimodal dataset combining multi-camera captures,
+monocular videos, and public HOI corpora for training and
+evaluating embodied models.
+1. Introduction
+Embodied agents learn most effectively when their super-
+vision matches how humans interact with the world. How-
+ever, obtaining specific robot-usable supervision at scale is
+challenging. Existing data collection pipelines mainly rely
+on teleoperation or studio motion capture, which demands
+specialized hardware and careful curation, limiting the di-
+versity of action behaviors and their transferability across
+robot embodiments and tasks. At the same time, multiple
+data sources provide vast amounts of hand–object interac-
+tion (HOI) information containing rich and real-world ma-
+nipulation strategies, yet these signals are rarely converted
+into training-ready data for robots due to reconstruction
+noise, physical implausibility, and embodiment mismatch.
+Recent advances in human- and object-centric percep-
+tion suggest an opportunity to close this gap. Methods
+based on SMPL-H/MANO [46, 48, 50] and 6D object
+pose or mesh tracking [39, 40, 47] can recover detailed
+geometry and motion from monocular RGB/RGB-D in-
+puts. Nevertheless, contact estimates are often inconsistent,
+hand–object interpenetrations arise under occlusion, trajec-
+tories lack temporal smoothness, and the recovered motions
+generally violate kinematic and dynamic constraints.
+Bridging this gap requires a practical, scalable process-
+ing pipeline that satisfies three key requirements: (i) en-
+abling large-scale, continuous acquisition of robot–object
+interaction trajectories in real-world operational spaces
+while enforcing physical plausibility; (ii) supporting flexi-
+ble retargeting of these trajectories to diverse robot embodi-
+ments—even across domains—while preserving interaction
+semantics; and (iii) maintaining scalability by enabling ef-
+fective composition of data augmentation strategies. Ex-
+isting paradigms for robot data collection—teleoperation
+and simulated data generation—fail to meet these require-
+ments jointly: teleoperation is costly and hardware-specific,
+whereas purely synthetic simulation data often does not re-
+flect real-world perceptual and contact distributions.
+We address these challenges withRoboWheel, a data en-
+gine that transforms real-world hand–object demonstrations
+into supervision for cross-embodiment robotic learning.
+Starting from monocular RGB(D) HOI videos,RoboWheel
+integrates state-of-the-art hand, body, and object motion es-
+timators into a unified reconstruction framework. A multi-
+stage physical plausibility optimization then refines the tra-
+jectories: signed distance function (SDF)-based penalties
+discourage interpenetration and encourage contact, and a
+residual reinforcement learning (RL) policy further adjusts
+hand–object relative poses under reachability and stability
+priors. The resulting trajectories are mapped into a canoni-
+cal action space and retargeted to heterogeneous robot mor-
+phologies—including 6/7-DoF arms with parallel grippers,
+dexterous hands, and humanoids, and output executable
+control sequences in both operational and joint spaces.
+To scale coverage while preserving interaction seman-
+tics, we replay the retargeted trajectories in simulation
+across multiple robotic arms using GPU-accelerated paral-
+lel inverse kinematics. Within this environment, we apply
+domain randomization and diverse augmentations for obser-
+vation and robotic action, including embodiment variations,
+trajectory distribution enrichment, object retrieval and re-
+placement, background texture randomization, cluttered ta-
+ble configurations, hand mirroring, and more.
+On top of this engine, we constructHORA(Hand–Object
+toRobotAction dataset), a large-scale multimodal dataset
+from three sources: a custom multi-view motion capture
+system with tactile-sensor gloves, an RGB(D) HOI record-
+ing setup, and multiple public HOI datasets. As a multi-
+modal dataset,HORAcombines the data modalities of HOI
+corpora and embodied robot datasets andHORAsupports
+both HOI-related analysis and downstream robotic learning.
+In summary, our key contributions as follows.
+•Physically plausible HOI reconstruction and cross-
+domain retargeting.A monocular RGB/RGB-D HOI
+reconstruction framework that integrates state-of-the-art
+hand, body, and object motion estimation with physics-
+based optimization. The framework supports flexible
+cross-embodiment retargeting, outputs executable motion
+trajectories, and provides scalable supervision signals for
+downstream learning.
+•Simulation-augmented data flywheel.We implement
+rich augmentation and domain randomization in simula-
+tion driven by HOI data. This data flywheel is validated
+on mainstream VLA and imitation learning models, and
+we conduct a quantitative evaluation of the quality and
+2
+
+===== PAGE 3 / 27 =====
+effectiveness of both the HOI transformation and the aug-
+mentation strategy.
+•Large-scale multimodal dataset.A multimodal dataset
+of over 150,000 sequences is constructed from multi-
+view motion capture, public HOI datasets, and recorded
+videos. It includes embodiment trajectories, observations,
+assets, HOI annotations, and task descriptions, with a
+mocap-based subset also providing tactile signals, offer-
+ing a rich and scalable resource for robotic learning and
+downstream HOI-related tasks.
+2. Related Work
+HOI datasets and monocular reconstruction.High-
+precision HOI annotations remain costly, as most public
+3D HOI datasets rely on multiview rigs or motion cap-
+ture (MoCap) systems for accurate hand-object geome-
+try [5, 14, 15, 33, 37]. Large egocentric video corpora like
+[13] use head-mounted cameras to avoid MoCap but lack
+frame-accurate 3D HOI geometry for reconstruction [12].
+Recent whole-body motion datasets such as [49] scale to
+millions of SMPL-X frames but are not dedicated HOI
+datasets and offer limited hand-object contact supervision.
+On the algorithmic side, [8] reconstructs objects by fus-
+ing pixel-aligned features with 3D hand geometry in a
+transformer-based coarse-to-fine point cloud decoder, yield-
+ing dense object geometry with high frame fidelity, while
+[11] jointly reconstructs articulated hands and objects using
+compositional SDF and contact constraints. These methods,
+however, are generally limited to single-frame or in-contact
+scenarios and struggle with approach/withdrawal phases,
+generalizability, occlusion, low video resolution, and vary-
+ing hand movement speeds. Recently, more generalizable
+approaches [30, 31, 43] have used data-driven priors; for
+instance, [43] introduces diffusion-guided, per-video opti-
+mization to enhance robustness under occlusion, albeit at
+the cost of heavier computation and the need for short clips.
+Robotic Learning from Human DemonstrationEarly
+work in vision-based programming by demonstration
+mapped human hand poses to robot grasps directly from
+images, establishing a pipeline from grasp recognition to
+example-based robot execution [20]. More recent systems
+leverage richer HOI signals: [53] extract binocular hand-
+motion cues from human videos, compress trajectories into
+keyframes with coordination masks, augment demonstra-
+tions geometrically, and train a bimanual diffusion pol-
+icy that executes long-horizon dual-arm tasks and gener-
+alizes across scenes. Complementarily, [38] treat human
+gestures as structured priors, retrieving grasp affordances
+from HOI memories and transferring them to novel objects,
+yielding robust performance in single-object and cluttered
+settings. At scale, cross-embodiment corpora and models
+(Open X-Embodiment/RT-X) demonstrate positive transfer
+across heterogeneous robots, motivating retargetable super-
+vision from human interactions [36]. Specialized transfer
+frameworks extend this idea to dexterous bimanual manip-
+ulation via residual learning [23], while whole-body hu-
+manoid control benefits from motion-tracking pipelines dis-
+tilled into guided diffusion policies that enable versatile
+downstream behaviors [35]. Together, these threads indi-
+cate a viable route from human HOI video to robot-usable
+policies via reconstruction, retargeting, and augmentation.
+Embodied models and scalable data for generalist ma-
+nipulation.Generalistvision–language–actionpolicies
+pretrained on large video and robot corpora to enable in-
+struction following and out-of-distribution generalization
+across tasks and embodiments [2, 3, 19, 54]. In paral-
+lel, imitation- and diffusion-based visuomotor learning em-
+phasize stable training and multimodal action distributions,
+from classic action-diffusion policies to large diffusion
+foundation models that scale to bimanual control [9, 26]. To
+reduce data and hardware barriers, low-cost bimanual tele-
+operation systems provide dense demonstrations for fine-
+grained skills [51], while object-/pose-centric representa-
+tions and semantic flows improve cross-object generaliza-
+tion and pose awareness [7]. At the dataset/benchmark
+layer, dual-arm generators and domain-randomized plat-
+forms supply scalable supervision with unified evalua-
+tion [6, 27]; open-instruction rearrangement benchmarks
+probe 6-DoF reasoning under language guidance [10]; and
+video-driven pipelines synthesize long-horizon tasks di-
+rectly from Internet videos [44]. Recent work on task-
+centriclatent actionsfurther mitigates embodiment mis-
+match by learning instruction-conditioned action spaces
+transferable across robots [4].
+3. Method
+3.1. System Overview
+We build a systematic pipeline covering in-the-wild hand-
+object interaction(HOI) videos into robot-usable supervi-
+sion data. Our pipeline overview is illustrated in Fig. 2.
+3.2. HOI Reconstruction from RGB(D) videos
+Problem setup.Given video frames{I t}T
+t=1, our goal is
+to recover metrically consistent trajectories together with
+parametric representation of the hand and mesh of the ma-
+nipulated object in the same world coordinate ,while (i)
+preventing hand–object interpenetration and (ii) enforcing
+physically plausible, temporally stable contact.Concretely,
+the state of the hand pose at timetis,
+ht = (θ h(t),R w
+h (t),t w
+h (t)),(1)
+whereθ h(t)is the hand pose,R w
+h (t)andt w
+h (t)are the
+global transform and wrist of hands in the world coordi-
+nate. The object state is the rigid 6D pose tied to its (scale-
+resolved) geometry,p t =T w
+o (t)∈SE(3), defines the
+location and rotation of the object.
+3
+
+===== PAGE 4 / 27 =====
+hand motion: ? ? ?? ?, ? ? ?? ?
+ whole-body motion: ? ? ???, ? ? ???, ? ? ???, ? ? ?? ? 
+geometry
+Mesh Generalization
+texture
+scaling
+...
+Pose TrackDepth&Segment
+       Simulator
+      RL Policy
+??? ?
+Collision-Free HOI
+  
+     
+SDF  ? ???? ??? : {? ? ????
+? ,  ?? ????
+? } ∈ ? ? ?? ?
+RL ? ???? ??? :  { ?? ?? ?
+? ? , ? ? ?? ?}
+cam2world
+canoical action space ?  
+Observation from sim or real replay
+Diverse Data Augment
+  TSDF
+Cross Domain Retargeting
+Model Training
+Arms  Retargeting
+VLA/IL
+Arm: pick up the bottle and pour water.
+Human Motion Est.
+π0, RDT, Act, 
+Diffusion Policy
+Object Motion Est.
+Corss-Embodiment Retargeting and Model Training
+Physically Plausible  HOI
+  
+Humanoid
+Dexterous hands
+Figure 2. Given monocular RGB(-D) input, we first estimate the motion of the hand or wholebody and the manipulated object. We then
+perform a joint optimization, guided by TSDF and reinforcement learning, to improve physical plausibility and ensure robotic reachability.
+The resulting trajectories are retargeted to heterogeneous embodiments—including arms, dexterous hands, and humanoids. Finally, domain
+randomization for both observation and trajectories in Isaac Sim is applied to enrich observational diversity for robotic arms, and the
+generated embodied data is validated across both VLA and IL policy benchmarks.
+Human and hand motion recovery.Our method initially
+determines whether a clip implieshand-onlyorwhole-body
+motion. For thehand-onlycase, we estimateh t per frame
+using [28]. Otherwise, we estimate the SMPL-H param-
+eters via [49] and directly produce the world coordinate
+body poseθ b(t)and the shapeβ b, equivalently extracting
+the hand stateh t.
+Object reconstruction and pose estimation.We ground
+the manipulated object, obtaining the per-frame maskm t
+and depthD t (predicted by [29] or RGB-D) in the video.
+Conditioned on semantic cues, we use a multiview 3D gen-
+eratorG[52] to produce an unscaled textured mesh ˆMo.
+Then we recover the metric scale of the manipulated ob-
+ject by back-projecting the depth map inside the mask to a
+point setP t ={X c(p) =D t(p)K −1˜p|p∈m t}, aggre-
+gating asP= S
+t Pt. We obtain the rescaled object mesh
+Mo viaM o =s o ˆMo,wheres o denotes the ratio between
+the diagonals of the bounding boxes ofPand ˆMo. With
+(Mo, Mt, Dt), a correspondence-driven trackerF(·)[39]
+estimates the pose stream of the camera frame objectT c
+o (t).
+To eliminate viewpoint-dependent inconsistencies in
+real-world HOI videos, we first estimate the camera in-
+trinsicsKand the camera-to-world transformationT w
+c =
+(Rwc, twc)using [34]. This allows us to transform all re-
+constructed hand-object interactions to the world coordinate
+system. We then align the resulting trajectories to acanoni-
+cal action spaceAby constructing a reference frame based
+on body joint positions, ensuring consistency across hetero-
+geneous sources. For detailed transformation steps, please
+refer to Appendix.
+Optimization for physical plausibility.Letϕ o(x;t)be
+a watertight object Truncated Signed Distance Function
+(TSDF, positive outside), and hand verticesV h. First, we
+optimize the hand parametert w
+h to avoid penetration be-
+tween object and hand-palm by minimizingϕ 2
+o(V palm
+h , t).
+As shown in the upper-right corner of Fig. 2, we then op-
+timize the hand parametersR w
+wrist,t w
+wrist ∈θ h, to avoid
+hand–object interpenetration. Detailed collision optimiza-
+tion strategy is described in the supplementary material.
+With collision-free HOI initialization, we introduce a
+residual RL policy [22] to obtain physically plausible
+hand–object poses while ensuring reachability on the robot.
+Specifically, a residual learning strategy is applied to re-
+fine the trajectories of both the hand and the object. The
+RL policy then encourages accurate tracking of these re-
+fined trajectories while promoting physically consistent
+contact once the hand–object distance drops below a thresh-
+old. The resulting state after RL is denoted ass t =
+ht, p t, ˙ht,˙pt,C t
+
+. Here,ht, p t denote the hand poses and
+object poses, respectively, along with their corresponding
+4
+
+===== PAGE 5 / 27 =====
+Open Open Open OpenHold Hold
+Hand 
+State
+Gripper 
+Pose
+Gripper 
+State
+grasp by full hand
+ grasp by finger
+   KNN
+Figure 3. Map the hand’s joints to the gripper’s end-effector pose, includ-
+ing the corresponding mapping of the gripper’s opening and closing state.
+velocities andC t denotes the contact force.Reward function
+rt is defined as follows:
+rt =λ geoΦgeo (∥∆ht∥+∥∆p t∥)
+λdynΦdyn
+
+∥∆˙ht∥+∥∆ ˙pt∥
+
++λ conΦcon (Ct), (2)
+whereΦdenotes the reward function and∆denotes the er-
+ror between resulting statess t and target states.
+3.3. Cross-Embodiment Retargeting
+Based on the physically plausible joint HOI reconstruction
+in Section 3.2, we obtained physically plausible trajecto-
+ries{h t, pt}T
+t=1 and ensured stable hand-object contacts.
+We aim to retarget these to heterogeneous robot embodi-
+ments—industrial arms, dexterous hands, and humanoids.
+Robot arms.Given accurate 3D hand joints, we re-
+target hand poses into executable end-effector poses
+{Tg(t), g(t)}T
+t=1 for a parallel-jaw gripper (Fig. 3). In-
+spired by [21], we implement two complementary orien-
+tation constructions depending on whether thewhole hand
+(palm-involved) oronly finger tipsdominate the contact
+geometry. We use a kNN classifier to determine the ges-
+ture category.Whole-handretargeting builds a stable palm
+frame from MCP joints to suppress fingertip jitter;finger-
+onlymapping aligns to a hand-intrinsic frame and uses the
+index–thumb chord to define the gripper axis. For the de-
+tailed retargeting algorithm, please refer to the Appendix.To
+assess the state of the gripper, we employ CoTracker [17]
+to track the motion trajectories of key points on the ma-
+nipulated object. The gripper state is determined based on
+the displacement of these key points.If these points remain
+stationary, the gripper is classified as open; otherwise, it is
+classified as closed. By focusing on keypoints rather than
+the object’s mask, this approach achieves robustness to the
+visual ambiguity induced by severe occlusions during ma-
+nipulation. We subsequently conducted real-robot experi-
+ments on a UR5 robotic arm equipped with a parallel grip-
+per to validate the effectiveness of this retargeting method.
+Dexterous hands and humanoids.Beyond retargeting to
+simple gripper-based arms, our high-fidelity HOI recon-
+struction offers a glimpse into transferring human demon-
+strations to more complex embodiments, including dexter-
+ous hands and humanoid robots. For dexterous hands, we
+retarget the reconstructed hand motions to the joint space of
+target robotic hands using kinematic similarity and contact-
+preserving constraints. For whole-body human demon-
+strations, we extend retargeting to humanoid platforms by
+leveraging full-body SMPL-H estimates. The resulting mo-
+tion sequences are adapted to humanoid joint trees through
+inverse kinematics and dynamics-aware optimization, en-
+suring physical plausibility and intent preservation. Prelim-
+inary validations are provided in the Appendix.
+Replay Assessment and Language CaptionWhen re-
+playing trajectories in simulation, executions may fail due
+to precision or non-physical collisions in the physics en-
+gine. To mitigate this, we employ Qwen2.5 VL [1] for au-
+tomatic binary task evaluation (success/failure). The model
+takes as input the task description along with both wrist-
+and third-view simulated observations to determine whether
+the action has been successfully completed. For trajectories
+deemed successful, we further derive and refine fine-grained
+language instructions using [16].
+3.4. Data Augmentation in Simulation
+While preserving contact semantics and physical plausibil-
+ity that are critical for embodiment control, we perform ex-
+tensive simulation-based data augmentation to enrich the
+diversity of visual observations and motion trajectories. All
+augmentation strategies are applied within the canonical ac-
+tion spaceAto handle different manipulation orientations.
+More visualizations are provided in the Appendix.
+Different types of arm retargeting.Given an executable
+end-effector (EE) trajectory{T g(t)}produced by our retar-
+geting method, we generate observations for heterogeneous
+arms, as illustrated in Fig. 4. In Isaac Sim, we instantiate
+five widely used6/7-DoF robotic arms as simulation assets,
+includingUR5/UR5e,Franka Emika Panda,KUKA LBR
+iiwa 7,Kinova Gen3, andRethink Robotics Sawyer. HOI-
+derived 6D EE trajectoriesT g(t)∈SE(3),t= 1, . . . , T,
+are mapped into feasible joint trajectories using cuRobo’s
+GPU-accelerated inverse kinematic (IK) backend [32]. For
+each robotic arm, at every timestep we invoke IK solver
+with the target poseT g(t). The solver returns a feasible
+joint configuration:
+qt = arg min
+q
+Cgoal(Tg(t), q)
+s.t.qmin ⪯q⪯q max,C coll(q)≤0,
+(3)
+whereC goal is cuRobo’s pose reaching cost andC coll is the
+self-collision constraint. To encourage temporal consis-
+tency, we use the previous solutionqt−1 as the IK seed when
+invoking the solver.
+Episodes that pass the replay check preserve the original
+HOI intent (e.g., grasp/place/pour) while providing embod-
+5
+
+===== PAGE 6 / 27 =====
+iment diversity in joint space. We export both the joint-
+space commands{q t}T
+t=1 (arm and gripper included) and
+aligned operational-space labels per robot, enabling multi-
+morphology policy training from the same HOI source.
+Object retrieval and replacement.We build a large ob-
+ject library by combining [52] generations with in-house
+scans; each asset includes a watertight mesh, texture, cat-
+egory tag, and a canonical pose. For a source episode with
+object meshM o and object pose stream{To(t)}, we retrieve
+top-Ksubstitutes ˜M={ ˜Mk}using a fused similarity,
+S(M o, ˜M) =αCD
+ ˆMo, ˆ˜M
+
++β
+
+1−IoU AABB
+
++γ
+
+ϕsem(Mo), ϕ sem( ˜M)
+
+,
+(4)
+where ˆ·denotes unit AABB normalization,CDis the sym-
+metric Chamfer distance on surface samples,IoU AABB
+measures coarse shape compatibility, andϕ sem are
+text–shape embeddings.
+To ensure replay compatibility on a retrieved substi-
+tute, we align principal axes and bind the same maximum
+AABB and canonical pose definition as the sourceM o.
+Under this binding, the original EE motion plan and the
+hand–object interaction geometry remain consistent, so the
+control trajectory can be directly replayed on geometri-
+cally/semantically matched novel objects (e.g., mug↔cup-
+with-handle, box↔carton).
+Trajectory augmentation.Informed by [41] and tailored
+to our setting, we represent each demonstration as a trajec-
+toryτ={(T g(t), g(t))}T
+t=1, whereT g(t) = (R(t), p(t))∈
+SE(3)denotes the EE pose with orientationR(t)and trans-
+lationp(t), andg(t)is the gripper command. The trajectory
+is partitioned into object-centric segments{τ (k)}, each la-
+beled by a contact statec (k) ∈ {hold,open}. Instead of
+re-planning trajectories, we augment them as follows.
+(i)For interaction segments (c (k) =hold), we apply an
+object-frame rigid transformT o ∈SE(3)to each waypoint:
+˜Tg(t) =T oTg(t),˜g(t) =g(t).
+LetR ∆ :=Rot(T o). To maintain continuity without
+motion-plan regeneration, the same EE orientation change
+is applied to non-interaction segments (see (ii)), and the ori-
+entation change induced byR ∆ is kept small for IK feasi-
+bility and repeatable execution.
+(ii)For each non-interaction segment (c(k) =open), we
+linearly remap the translational path and set the EE orien-
+tation as ˜R(t) =R ∆R(t). Letp s, pe be the original end-
+points andˆps,ˆpe the remapped anchors: the anchor adja-
+cent to a transformed interaction segment is fixed by that
+segment, while the opposite anchor is chosen within a pre-
+defined reachable set. Withα t ∈[0,1]denoting the nor-
+malized progress along the original segment fromp s top e,
+˜pt = ˆps +α t(ˆpe −ˆps) +
+h
+pt −
+
+ps+α t(pe −p s)
+i
+.(5)
+4. Dataset
+Using theRoboWheelpipeline, we build a large-scale mul-
+timodal HOI-robotic datasetHORA. The dataset integrates
+multiple data sources and leverages successive stages of
+theRoboWheelto convert heterogeneous inputs into a uni-
+fied hoi representation, followed by cross-embodiment re-
+targeting and diversified data augmentation. Data sources
+include: (i) a custom multi-view mocap system equipped
+with tactile sensor–instrumented gloves, (ii) multiple pub-
+lic HOI datasets, and (iii) a custom RGB(D) video capture
+setup. For source (i), high-precision HOI signals are ob-
+tained via triangulation and FoundationStereo [40], while
+the remaining robot-relevant modalities are generated using
+theRoboWheelretargeting and augmentation pipeline. For
+source (ii), existing HOI modalities in public datasets are
+directly convert to the canonical action spaceA, then retar-
+geted and augmented in the same manner. For source (iii),
+the fullRoboWheelpipeline processes raw videos to extract
+both HOI and embodied modalities. For detailed informa-
+tion on the tasks included in each subset, please refer to our
+Appendix. The following sections detail the modality com-
+position and statistics ofHORA, as well as the acquisition
+system for themocap subset.
+4.1. Modalities Composition and Statistics.
+As summarized in Tab. 1,RoboWheelproduces a uni-
+fied multimodal representation across the three subsets of
+HORA. These modalities can be broadly grouped into two
+categories: those for HOI downstream tasks and those for
+robot-related tasks. The HOI modalities include sequences
+of hand MANO parameters (pose/shape with global orien-
+tation and translation) in world frame from the original data
+source, object 6dof pose, object assets, and hand–object
+contact annotations. The robot-related modalities include
+observations from the robot wrist and third-person view-
+points, as well as end-effector pose trajectories for the
+robotic arm. All trajectories are transformed into the canon-
+ical action spaceA.
+Themocap subsetprovides tactile signals, robotic ob-
+servations, and HOI annotations. Concretely, we release the
+6-DoF object pose, object assets, and a dense tactile map
+for both the hand and the object. Therecording subset
+provides the same HOI and robotic modalities, except for
+tactile signals, because the collection setup did not include
+the hardware. Thepublic HOI subsetis constructed from
+existing HOI datasets [5, 15, 24, 33, 37] and currently in-
+cludes the cross-embodiments modalities retargeted to dif-
+ferent arms (6/7-DoF). The three subsets together consti-
+tute roughly 150k trajectories, distributed shown in Fig. 5.
+4.2. Custom-built Mocap system
+Acquisition SystemOur high-precision mocap subset is
+collected with a synchronized, multi-sensor capture rig, the
+data acquisition setup and tactile glove are shown in Fig. 6.
+6
+
+===== PAGE 7 / 27 =====
+Clutter 
+or not
+Texture
+Object 
+Retrieval
+Arms
+Figure 4.RoboWheeldiverse augmentation in simulation.
+Dataset Tactile Robotic data HOI data # Trajectories Object Info Granularity
+GRAB [33]✗ ✗✓1334 6-DoF pose & Contact maps
+HO3D (v3) [15]✗ ✗✓68 6-DoF pose & Assets
+DexYCB [5]✗ ✗✓1,000 6-DoF pose & Assets
+HO-Cap [37]✗ ✗✓∼64 6-DoF pose & Assets
+TACO [24]✗ ✗✓2,500 Assets
+DROID [18]✗✓ ✓76,000 Assets
+LIBERO [25]✗✓✗366 Assets
+UCSD Kitchen [42]✗✓✗150
+HORA(Recordings)✗ ✓ ✓ 23560 6-DoF object pose & Assets
+HORA(Mocap) ✓ ✓ ✓ 63141 6-DoF object pose & Assets & Tactile map
+HORA(Public Dataset)✗ ✓ ✓ 66924
+Table 1. Modalities and scale comparison. ForHORA, the first three rows correspond to our mocap,
+recorded RGB(D), and public HOI subsets. “✗” and “✓” denote absence and presence, respectively.
+Figure 5. Composition of the
+three subsets inHORA.
+Tactile Signal for hand and objectData Collection Setup
+Figure 6. Data collection setup and tactile information.
+We use three Intel RealSense D455 RGB-D cameras con-
+nected via hardware sync cables to obtain time-aligned,
+metric depth from multiple viewpoints, and eight additional
+RGB cameras, yielding up to eleven views for each interac-
+tion. All cameras are extrinsically calibrated into a common
+world coordinate frame and temporally synchronized with
+the hand instrumentation.
+Hand motion and tactile sensing are recorded using
+EVT2developed byPaxini. The glove integrates
+•29 magnetic encodersdistributed over the hand kine-
+matic chain (wrist, palm, and phalanges), which provide
+joint-level pose measurements.
+•16 Gen3 tactile (haptic) sensorsmounted on key contact
+regions (fingertips, finger pads, and palm), which mea-
+sure local normal forces.
+These signals are used both for fitting MANO parameters
+and for deriving tactile and contact annotations that we re-
+lease as part of the dataset.
+Fitting to MANO with tactile signalsWe develop a
+tactile-guided, multi-constraint optimization scheme for
+motion retargeting. By registering glove measurements
+to the MANO hand model (or a target robot URDF) and
+jointly enforcing constraints on tactile contact states, wrist
+pose calibration, joint smoothness, and anatomical priors,
+7
+
+===== PAGE 8 / 27 =====
+the system optimizes all frames in parallel to produce spa-
+tiotemporally consistent, tactile-synchronized, and physi-
+cally plausible motion trajectories. See Appendix for im-
+plementation details of the retargeting algorithm.
+5. Experiment
+5.1. HOI Reconstruction Quality
+We evaluate HOI reconstruction quality on [37] with com-
+mon metrics in Sec. 5.1 and Fig. 7. All methods receive
+the same camera parameters and object meshes for a fair
+comparison. We compareRoboWheelwith HORT [2025],
+HOLD [2023], and DiffHOI [2023].
+5.2. Validation ofHORAData
+Here we show howHORAdata support downstream tasks
+and how well learned skills transfer with data augmentation.
+Performance on different VLA/IL models.To study
+how Robowheel reconstructions translate to downstream
+control, we benchmark eight household tasks grouped by
+difficulty (Easy/Hard) and evaluate several VLA/IL algo-
+rithms (ACT, DP, RDT, Pi0). We evaluate each algo-
+rithm under three training regimes: (i) fine-tuning on 10
+teleoperation demonstrations (tele.), (ii) fine-tuning on 10
+HORAtrajectories (HORA), and (iii) a two-stage curriculum
+that first pre-trains on 5kHORAtrajectories and then fine-
+tunes on 10HORAtrajectories (reported as RDT+5kHORA
+and Pi0+5kHORA).The third training regime is applied only
+to RDT and Pi0, as the other methods do not support pre-
+training. Per-task success rate(%) is reported in the same
+real setup in Tab. 3. Macro averages within each difficulty
+group are reported. See Appendix for more results.
+As shown in Tab. 3 and Fig. 8, VLA policies (Pi0 &
+RDT) pretrained with 5kHORAdata achieved the high-
+est success rates, demonstrating a remarkable performance
+improvement over counterparts without pretraining. The
+impact of this improvement is more evident in tasks of
+higher complexity. Notably, when training or fine-tuning
+these VLA/IL methods with an identical number of train-
+ing episodes from teleoperation orHORA, policies trained
+solely onHORAachieve performance comparable to those
+trained on teleoperation data, despite the sim-to-real gap.
+The underlying reason for this is twofold. First,RoboWheel
+provides precise HOI reconstruction, enabling the genera-
+tion of trajectories with accuracy approaching that of tele-
+operation, ensuring effective transfer from simulation to
+real-world environments. Second, data augmentation is ap-
+plied toHORA, and its broader data distribution helps the
+policy mitigate the negative impact of the visual domain
+gap, endowing the policies with enhanced robustness.
+Impact ofHORAon Model RobustnessTo assess
+whether the data augmentation strategies inHORAen-
+hance the robustness of VLAs,we compare RDT fine-tuned
+onHORAonly (HORA) versusHORAwith augmentation
+(HORA-aug). Specifically,we select four tasks and con-
+duct real-robot experiments under three distribution shifts:
+unseen objects,unseen backgrounds, andcluttered scenes.
+Each cell showssuccesses/trialsfor two independent runs,
+as shown in Tab. 4. When trained on theHORAwithout
+augmentation, the fine-tuned RDT still manages to achieve
+some successful trials when encountering unseen objects
+or inferring in cluttered environments. However, when the
+background is altered, inducing substantial changes in the
+observations, the model exhibits catastrophic degradation
+in performance. In contrast, the fine-tuned RDT with aug-
+mentedHORAshows a significant improvement in han-
+dling new observations, particularly in the unseen back-
+ground setting, where the success rate increased by 25%.
+These results demonstrate that training onHORA, particu-
+larly with augmentation, substantially enhances the robust-
+ness of VLA models to visual variations.
+5.3. Real-robot replay performance comparison
+Under the same hand joints sequence input, we retarget the
+motions to a two-finger gripper using both existing meth-
+ods and our proposed approach as discussed in Sec. 3.3,
+executing an identical set of tasks and measuring success
+rates to quantitatively evaluate the robustness of each map-
+ping scheme. As shown in Tab. 5, our retargeting method
+consistently achieves higher success rates across all manip-
+ulation tasks. Its refined formulation of gripper orientation
+proves more robust, enabling stable yet flexible execution
+under diverse and dynamic hand-gesture regimes.
+6. Conclusion and Discussion
+Conclusion.Our data engine,RoboWheel, transforms real-
+world HOI videos into cross-embodiment robotic learn-
+ing supervision by integrating high-fidelity hand–object re-
+construction, physically plausible trajectory optimization,
+and cross-embodiment retargeting. Leveraging unified HOI
+representation that is inherently robust to existing embod-
+iment variations,RoboWheelprovides a scaleble frame-
+work for generating robotic training data. The framework
+is further strengthened with a rich suite of simulation-
+based data augmentation strategies. Based on two self-
+developed hardware platforms and existing public HOI
+datasets, we have constructed a large-scale HOI-to-Robot
+datasetHORA, which supports VLA models and imitation-
+learning approaches. Furthermore, our study establishes
+the first quantitatively validated evidence that HOI data can
+serve as an effective upstream modality for training models
+across diverse downstream, embodiment-specific tasks.
+Limitations and Future Work.The scope of our real-
+world cross-embodiment experiments—particularly those
+involving dexterous hands and humanoid remains limited.
+Expanding cross-domain validation in both real-world and
+simulated settings will be an important direction in future.
+8
+
+===== PAGE 9 / 27 =====
+Method Object Hand Rel. pose consistency↓
+CD (cm)↓F5 (%)↑F10 (%)↑Hand jitter (cm/s 2)↓W-MPJPE (mm)↓Trans (cm)↓Rot (deg)↓
+HORT 8.9 55.0 83.0 3.35 19.92 3.54 -
+DiffHOI 7.2 59.6 78.1 4.59 20.21 4.51 -
+HOLD 7.5 53.2 77.9 3.47 20.59 2.44 -
+Ours 5.1 63.4 89.1 0.92 7.81 0.26 1.9
+Table 2. HOI reconstruction quality comparison.Object surface:CD (cm) = bidirectional Chamfer distance; F5/F10 (%) = F-score at
+5/10 mm.Hand:Hand jitter (cm/s 2) = time-avg. norm of frame-to-frame wrist/palm acceleration (30 FPS, 2nd-order diff.); W-MPJPE
+(mm) = world frame MPJPE.Rel. pose consistency:std ofT rel(t) =T −1
+h (t)To(t)in translation (cm) / rotation (deg).
+Figure 7. HOI reconstruction results ofRoboWheel.Whether the data comes from public HOI datasets (e.g., DexYCB) or not,RoboWheel
+can achieve high-precision HOI reconstruction.
+Real-world Tasks Diff.
+ACT
+tele.|HORA
+DP
+tele.|HORA
+RDT
+tele.|HORA
+Pi0
+tele.|HORA
+RDT+5kHORA
+HORA
+Pi0+5kHORA
+HORA
+Pick up milk
+Easy
+15.0|0.0 20.0|15.0 55.0|30.0 70.0|65.0 70.0 80.0
+Lift wooden cup 0.0|0.0 45.0|25.0 75.0|45.0 65.0|55.0 70.0 70.0
+Place milk 35.0|0.0 50.0|35.0 70.0|50.0 80.0|55.0 85.0 80.0
+Restore bowl 0.0|0.0 5.0|0.0 65.0|65.0 60.0|60.0 75.0 75.0
+Average 12.5|0.0 30.0|18.8 66.3|47.5 68.8|58.8 75.0 76.3
+Move banana
+Hard
+0.0|0.0 5.0|0.0 55.0|20.0 40.0|15.0 65.0 60.0
+Upright milk 0.0|0.0 0.0|15.0 45.0|30.0 60.0|50.0 60.0 75.0
+Pour cola 0.0|0.0 0.0|10.0 35.0|35.0 25.0|35.0 40.0 55.0
+Tip teacup 0.0|0.0 0.0|0.0 5.0|15.0 35.0|25.0 25.0 45.0
+Average 0.0|0.0 1.3|6.3 35.0|25.0 40.0|31.3 47.5 58.8
+Table 3. Real-world task performance (%) grouped by difficulty.
+Acknowledgement
+This research was funded through the National
+Key Research and Development Program of China
+(Project No. 2022YFB36066), in part by the Shen-
+zhen Science and Technology Project under Grant
+(KJZD20240903103210014).
+9
+
+===== PAGE 10 / 27 =====
+Real-world Tasks Unseen Object Clutter Objects Unseen Background
+HORA HORA-augHORA HORA-augHORA HORA-aug
+Lift wooden cup 4/105/104/104/100/104/10
+Place milk 5/106/105/106/101/103/10
+Upright milk 3/103/104/104/103/105/10
+Pour cola 3/103/103/104/102/104/10
+Average3.75/104.25/10(+0.5)4.00/104.50/10(+0.5)1.50/104.00/10(+2.5)
+Table 4. Task performance in unseen scenarios with RDT.
+Task Ours GAT-Grasp yoto
+Lift wooden cup 87.525.0 75.0
+Place bowl 10062.5 100
+Upritght milk 10050.0 62.5
+Pour cola 10062.5 75.0
+move banana 87.562.5 87.5
+Tip teacup 87.537.5 00.0
+Macro avg 91.750.0 66.7
+Table 5. Robotdirect replaysuc-
+cess rate↑(%).
+Place milk
+Pour cola
+Tip teacup
+Upright milk
+Figure 8. Real-world Performance on 4 Tasks.
+References
+[1] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin
+Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun
+Tang, et al. Qwen2. 5-vl technical report.arXiv preprint
+arXiv:2502.13923, 2025. 5
+[2] Kevin Black, Noah Brown, James Darpinian, Karan Dha-
+balia, Danny Driess, Adnan Esmail, Michael Equi, Chelsea
+Finn, Niccolo Fusai, Manuel Y Galliker, et al.π0. 5: a
+vision-language-action model with open-world generaliza-
+tion.arXiv preprint arXiv:2504.16054, 2025. 3
+[3] Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen
+Chebotar, Joseph Dabis, Chelsea Finn, Keerthana Gopalakr-
+ishnan, Karol Hausman, Alex Herzog, Jasmine Hsu, et al.
+Rt-1: Robotics transformer for real-world control at scale.
+arXiv preprint arXiv:2212.06817, 2022. 3
+[4] Qingwen Bu, Yanting Yang, Jisong Cai, Shenyuan Gao,
+Guanghui Ren, Maoqing Yao, Ping Luo, and Hongyang Li.
+Univla: Learning to act anywhere with task-centric latent ac-
+tions.arXiv preprint arXiv:2505.06111, 2025. 3
+[5] Yu-Wei Chao, Wei Yang, Yu Xiang, Pavlo Molchanov,
+Ankur Handa, Jonathan Tremblay, Yashraj S. Narang, Karl
+Van Wyk, Umar Iqbal, Stan Birchfield, Jan Kautz, and Di-
+eter Fox. Dexycb: A benchmark for capturing hand grasp-
+ing of objects. InProceedings of the IEEE/CVF Conference
+on Computer Vision and Pattern Recognition (CVPR), pages
+9044–9053, 2021. 3, 6, 7
+[6] Tianxing Chen, Zanxin Chen, Baijun Chen, Zijian Cai, Yibin
+Liu, Qiwei Liang, Zixuan Li, Xianliang Lin, Yiheng Ge,
+Zhenyu Gu, et al. Robotwin 2.0: A scalable data gen-
+erator and benchmark with strong domain randomization
+for robust bimanual robotic manipulation.arXiv preprint
+arXiv:2506.18088, 2025. 3
+[7] Tianxing Chen, Yao Mu, Zhixuan Liang, Zanxin Chen,
+Shijia Peng, Qiangyu Chen, Mingkun Xu, Ruizhen Hu,
+Hongyuan Zhang, Xuelong Li, et al. G3flow: Generative
+3d semantic flow for pose-aware and generalizable object
+manipulation. InProceedings of the Computer Vision and
+Pattern Recognition Conference, pages 1735–1744, 2025. 3
+[8] Zerui Chen, Rolandos Alexandros Potamias, Shizhe Chen,
+and Cordelia Schmid. Hort: Monocular hand-held ob-
+jects reconstruction with transformers.arXiv preprint
+arXiv:2503.21313, 2025. 3, 8
+[9] Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun
+Du, Benjamin Burchfiel, Russ Tedrake, and Shuran Song.
+Diffusion policy: Visuomotor policy learning via action dif-
+fusion.The International Journal of Robotics Research, page
+02783649241273668, 2023. 3
+[10] Yufei Ding, Haoran Geng, Chaoyi Xu, Xiaomeng Fang, Ji-
+azhao Zhang, Songlin Wei, Qiyu Dai, Zhizheng Zhang, and
+He Wang. Open6dor: Benchmarking open-instruction 6-dof
+object rearrangement and a vlm-based approach. In2024
+IEEE/RSJ International Conference on Intelligent Robots
+and Systems (IROS), pages 7359–7366. IEEE, 2024. 3
+[11] Zicong Fan, Maria Parelli, Maria Eleni Kadoglou, Xu
+Chen, Muhammed Kocabas, Michael J Black, and Otmar
+Hilliges. Hold: Category-agnostic 3d reconstruction of in-
+teracting hands and objects from video. InProceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 494–504, 2024. 3
+[12] Kristen Grauman, Michael Wray, Adriano Fragomeni,
+Jonathan P. N. Munro, Will Price, Pablo Arbelaez, David
+Crandall, Dima Damen, Giovanni Maria Farinella, Bernard
+10
+
+===== PAGE 11 / 27 =====
+Ghanem, C. V . Jawahar, Kris M. Kitani, Aude Oliva,
+Hyun Soo Park, James M. Rehg, Yoichi Sato, Mike Zheng
+Shou, Antonio Torralba, Jitendra Malik, et al. Ego4d:
+Around the world in 3,000 hours of egocentric video. In
+Proceedings of the IEEE/CVF Conference on Computer Vi-
+sion and Pattern Recognition (CVPR), pages 18973–18990,
+2022. 3
+[13] Kristen Grauman, Andrew Westbury, Lorenzo Torresani,
+Kris Kitani, Jitendra Malik, Triantafyllos Afouras, Kumar
+Ashutosh, Vijay Baiyya, Siddhant Bansal, Bikram Boote,
+et al. Ego-exo4d: Understanding skilled human activity
+from first-and third-person perspectives. InProceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 19383–19400, 2024. 3
+[14] Shreyas Hampali, Mahdi Rad, Markus Oberweger, and Vin-
+cent Lepetit. Honnotate: A method for 3d annotation of hand
+and object poses. InProceedings of the IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition (CVPR),
+2020. 3
+[15] Shreyas Hampali, Mahdi Rad, Markus Oberweger, and
+Vincent Lepetit. Ho-3d v3: Improving the accuracy of
+hand-object poses in the ho-3d dataset.arXiv preprint
+arXiv:2107.00887, 2021. 3, 6, 7
+[16] Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perel-
+man, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Weli-
+hinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card.
+arXiv preprint arXiv:2410.21276, 2024. 5
+[17] Nikita Karaev, Iurii Makarov, Jianyuan Wang, Natalia
+Neverova, Andrea Vedaldi, and Christian Rupprecht. Co-
+tracker3: Simpler and better point tracking by pseudo-
+labelling real videos.arXiv preprint arXiv:2410.11831,
+2024. 5
+[18] Alexander Khazatsky, Karl Pertsch, Suraj Nair, Ash-
+win Balakrishna, Sudeep Dasari, Siddharth Karamcheti,
+Soroush Nasiriany, Mohan Kumar Srirama, Lawrence Yun-
+liang Chen, Kirsty Ellis, et al. Droid: A large-scale
+in-the-wild robot manipulation dataset.arXiv preprint
+arXiv:2403.12945, 2024. 7
+[19] Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao,
+Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan
+Foster, Grace Lam, Pannag Sanketi, et al. Openvla: An
+open-source vision-language-action model.arXiv preprint
+arXiv:2406.09246, 2024. 3
+[20] Hedvig Kjellstrom, Javier Romero, and Danica Kragic. Vi-
+sual recognition of grasps for human-to-robot mapping.
+In2008 IEEE/RSJ International Conference on Intelligent
+Robots and Systems, pages 3192–3199. IEEE, 2008. 3
+[21] Hedvig Kjellstrom, Javier Romero, and Danica Kragic. Vi-
+sual recognition of grasps for human-to-robot mapping.
+In2008 IEEE/RSJ International Conference on Intelligent
+Robots and Systems, pages 3192–3199. IEEE, 2008. 5
+[22] Kailin Li, Puhao Li, Tengyu Liu, Yuyang Li, and Siyuan
+Huang. Maniptrans: Efficient dexterous bimanual manip-
+ulation transfer via residual learning. InProceedings of the
+Computer Vision and Pattern Recognition Conference, pages
+6991–7003, 2025. 4
+[23] Kailin Li, Puhao Li, Tengyu Liu, Yuyang Li, and Siyuan
+Huang. Maniptrans: Efficient dexterous bimanual manip-
+ulation transfer via residual learning. InProceedings of the
+Computer Vision and Pattern Recognition Conference, pages
+6991–7003, 2025. 3
+[24] Rongao Li, Jie Fu, Bo-Wen Zhang, Tao Huang, Zhihong
+Sun, Chen Lyu, Guang Liu, Zhi Jin, and Ge Li. Taco: Top-
+ics in algorithmic code generation dataset.arXiv preprint
+arXiv:2312.14852, 2023. 6, 7
+[25] Bo Liu, Yifeng Zhu, Chongkai Gao, Yihao Feng, Qiang Liu,
+Yuke Zhu, and Peter Stone. Libero: Benchmarking knowl-
+edge transfer for lifelong robot learning.Advances in Neural
+Information Processing Systems, 36:44776–44791, 2023. 7
+[26] Songming Liu, Lingxuan Wu, Bangguo Li, Hengkai Tan,
+Huayu Chen, Zhengyi Wang, Ke Xu, Hang Su, and Jun Zhu.
+Rdt-1b: a diffusion foundation model for bimanual manipu-
+lation.arXiv preprint arXiv:2410.07864, 2024. 3
+[27] Yao Mu, Tianxing Chen, Shijia Peng, Zanxin Chen, Zeyu
+Gao, Yude Zou, Lunkai Lin, Zhiqiang Xie, and Ping Luo.
+Robotwin: Dual-arm robot benchmark with generative dig-
+ital twins. InProceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition (CVPR), 2025. 3
+[28] Georgios Pavlakos, Dandan Shan, Ilija Radosavovic, Angjoo
+Kanazawa, David Fouhey, and Jitendra Malik. Recon-
+structing hands in 3d with transformers. InProceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 9826–9836, 2024. 4
+[29] Luigi Piccinelli, Christos Sakaridis, Yung-Hsu Yang, Mat-
+tia Segu, Siyuan Li, Wim Abbeloos, and Luc Van Gool.
+Unidepthv2: Universal monocular metric depth estimation
+made simpler.arXiv preprint arXiv:2502.20110, 2025. 4
+[30] Aditya Prakash, Matthew Chang, Matthew Jin, and Saurabh
+Gupta. Learning hand-held object reconstruction from in-
+the-wild videos.arXiv preprint, 2023. 3
+[31] Wentian Qu, Zhaopeng Cui, Yinda Zhang, Chenyu Meng,
+Cuixia Ma, Xiaoming Deng, and Hongan Wang. Novel-
+view synthesis and pose estimation for hand-object interac-
+tion from sparse views. InProceedings of the IEEE/CVF
+international conference on computer vision, pages 15100–
+15111, 2023. 3
+[32] Balakumar Sundaralingam, Siva Kumar Sastry Hari, Adam
+Fishman, Caelan Garrett, Karl Van Wyk, Valts Blukis,
+Alexander Millane, Helen Oleynikova, Ankur Handa, Fabio
+Ramos, et al. Curobo: Parallelized collision-free robot mo-
+tion generation. In2023 IEEE International Conference on
+Robotics and Automation (ICRA), pages 8112–8119. IEEE,
+2023. 5
+[33] Omid Taheri, Nima Ghorbani, Michael J Black, and Dim-
+itrios Tzionas. Grab: A dataset of whole-body human grasp-
+ing of objects. InEuropean conference on computer vision,
+pages 581–600. Springer, 2020. 3, 6, 7
+[34] Zachary Teed and Jia Deng. Droid-slam: Deep visual slam
+for monocular, stereo, and rgb-d cameras.Advances in neu-
+ral information processing systems, 34:16558–16569, 2021.
+4, 3
+[35] Takara E. Truong, Qiayuan Liao, Xiaoyu Huang, Guy Tevet,
+C. Karen Liu, and Koushil Sreenath. Beyondmimic: From
+motion tracking to versatile humanoid control via guided dif-
+fusion.arXiv preprint, 2025. 3
+11
+
+===== PAGE 12 / 27 =====
+[36] Quan Vuong, Sergey Levine, Homer Rich Walke, Karl
+Pertsch, Anikait Singh, Ria Doshi, Charles Xu, Jianlan Luo,
+Liam Tan, Dhruv Shah, et al. Open x-embodiment: Robotic
+learning datasets and rt-x models. InTowards General-
+ist Robots: Learning Paradigms for Scalable Skill Acquisi-
+tion@ CoRL2023, 2023. 3
+[37] Jikai Wang, Qifan Zhang, Yu-Wei Chao, Bowen Wen, Xi-
+aohu Guo, and Yu Xiang. Ho-cap: A capture system and
+dataset for 3d reconstruction and pose tracking of hand-
+object interaction.arXiv preprint arXiv:2406.06843, 2024.
+3, 6, 7, 8
+[38] Ruixiang Wang, Huayi Zhou, Xinyue Yao, Guiliang Liu,
+and Kui Jia. Gat-grasp: Gesture-driven affordance trans-
+fer for task-aware robotic grasping.arXiv preprint
+arXiv:2503.06227, 2025. 3
+[39] Bowen Wen, Wei Yang, Jan Kautz, and Stan Birchfield.
+Foundationpose: Unified 6d pose estimation and tracking of
+novel objects. InProceedings of the IEEE/CVF Conference
+on Computer Vision and Pattern Recognition, pages 17868–
+17879, 2024. 2, 4
+[40] Bowen Wen, Matthew Trepte, Joseph Aribido, Jan Kautz,
+Orazio Gallo, and Stan Birchfield. Foundationstereo: Zero-
+shot stereo matching. InProceedings of the Computer Vi-
+sion and Pattern Recognition Conference, pages 5249–5260,
+2025. 2, 6
+[41] Zhengrong Xue, Shuying Deng, Zhenyang Chen, Yixuan
+Wang, Zhecheng Yuan, and Huazhe Xu. Demogen: Syn-
+thetic demonstration generation for data-efficient visuomo-
+tor policy learning.arXiv preprint arXiv:2502.16932, 2025.
+6
+[42] Ge Yan, Kris Wu, and Xiaolong Wang. ucsd kitchens dataset.
+2023. 7
+[43] Jie Yang, Bingliang Li, Fengyu Yang, Ailing Zeng, Lei
+Zhang, and Ruimao Zhang. Boosting human-object inter-
+action detection with text-to-image diffusion model.arXiv
+preprint arXiv:2305.12252, 2023. 3
+[44] Weirui Ye, Fangchen Liu, Zheng Ding, Yang Gao, Oleh Ry-
+bkin, and Pieter Abbeel. Video2policy: Scaling up manip-
+ulation tasks in simulation through internet videos.arXiv
+preprint arXiv:2502.09886, 2025. 3
+[45] Yufei Ye, Poorvi Hebbar, Abhinav Gupta, and Shubham Tul-
+siani. Diffusion-guided reconstruction of everyday hand-
+object interaction clips. InProceedings of the IEEE/CVF
+international conference on computer vision, pages 19717–
+19728, 2023. 8
+[46] Wanqi Yin, Zhongang Cai, Ruisi Wang, Fanzhou Wang,
+Chen Wei, Haiyi Mei, Weiye Xiao, Zhitao Yang, Qingping
+Sun, Atsushi Yamashita, et al. Whac: World-grounded hu-
+mans and cameras. InEuropean Conference on Computer
+Vision, pages 20–37. Springer, 2024. 2
+[47] Jiyao Zhang, Weiyao Huang, Bo Peng, Mingdong Wu, Fei
+Hu, Zijian Chen, Bo Zhao, and Hao Dong. Omni6dpose:
+A benchmark and model for universal 6d object pose esti-
+mation and tracking. InEuropean Conference on Computer
+Vision, pages 199–216. Springer, 2024. 2
+[48] Jinglei Zhang, Jiankang Deng, Chao Ma, and Rolan-
+dos Alexandros Potamias. Hawor: World-space hand motion
+reconstruction from egocentric videos. InProceedings of the
+Computer Vision and Pattern Recognition Conference, pages
+1805–1815, 2025. 2
+[49] Yuhong Zhang, Jing Lin, Ailing Zeng, Guanlin Wu, Shun-
+lin Lu, Yurong Fu, Yuanhao Cai, Ruimao Zhang, Haoqian
+Wang, and Lei Zhang. Motion-x++: A large-scale multi-
+modal 3d whole-body human motion dataset.arXiv preprint
+arXiv:2501.05098, 2025. 3, 4
+[50] Yuhong Zhang, Guanlin Wu, Ling-Hao Chen, Zhuokai Zhao,
+Jing Lin, Xiaoke Jiang, Jiamin Wu, Zhuoheng Li, Hao Frank
+Yang, Haoqian Wang, et al. Humanmm: Global human mo-
+tion recovery from multi-shot videos. InProceedings of the
+Computer Vision and Pattern Recognition Conference, pages
+1973–1983, 2025. 2
+[51] Tony Z Zhao, Vikash Kumar, Sergey Levine, and Chelsea
+Finn. Learning fine-grained bimanual manipulation with
+low-cost hardware.arXiv preprint arXiv:2304.13705, 2023.
+3, 8
+[52] Zibo Zhao, Zeqiang Lai, Qingxiang Lin, Yunfei Zhao,
+Haolin Liu, Shuhui Yang, Yifei Feng, Mingxin Yang, Sheng
+Zhang, Xianghui Yang, et al. Hunyuan3d 2.0: Scaling diffu-
+sion models for high resolution textured 3d assets generation.
+arXiv preprint arXiv:2501.12202, 2025. 4, 6
+[53] Huayi Zhou, Ruixiang Wang, Yunxin Tai, Yueci Deng, Guil-
+iang Liu, and Kui Jia. You only teach once: Learn one-shot
+bimanual robotic manipulation from video demonstrations.
+arXiv preprint arXiv:2501.14208, 2025. 3
+[54] Brianna Zitkovich, Tianhe Yu, Sichun Xu, Peng Xu, Ted
+Xiao, Fei Xia, Jialin Wu, Paul Wohlhart, Stefan Welker,
+Ayzaan Wahid, et al. Rt-2: Vision-language-action models
+transfer web knowledge to robotic control. InConference on
+Robot Learning, pages 2165–2183. PMLR, 2023. 3
+12
+
+===== PAGE 13 / 27 =====
+RoboWheel: A Data Engine from Real-World Human Demonstrations
+for Cross-Embodiment Robotic Learning
+Supplementary Material
+Contents
+A . Notations 2
+B . Transform to Canonical Action Space 3
+C . Hand Gesture to Robot Arm 4
+C.1. Mapping Algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+C.2. Replay Comparison with Different Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+C.3. Cross-Arm Retargeting Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+D . Experiment Details 6
+D.1 . Implementation and Hyper-Parameters of VLA/IL policies . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+D.2 . TrainingHORAon Maniptrans . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+D.3 . Real-world Validation Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+E . Dataset Details 8
+E.1.HORAMocap Handware Setup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+E.2. From Glove Fitting to MANO Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+E.3. Task Description forHORA. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+F. Data Augmentation 11
+F.1. Cross-Embodiment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+F.2. Background Variation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+F.3. Object Retrival . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+F.4. Hand Mirror . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+1
+
+===== PAGE 14 / 27 =====
+A. Notations
+Symbol Meaning Notes / Space
+{It}T
+t=1 Input frame sequence RGB / RGB-D
+KCamera intrinsics Known or estimated
+T w
+c Camera pose in world frameSE(3); often(R wc, twc)
+Π(·)Pinhole projection operator 3D→pixel coordinates
+ht Hand state at timet(θ h(t), R w
+h (t), t w
+h (t))
+θh(t)Hand(MANO) parameters Joint angles
+Rw
+h (t), t w
+h (t)Wrist pose in world (rot/trans)SO(3)andR 3
+pt Object state at timet T w
+o (t)∈SE(3)
+T w
+o (t) = (Ro(t), t o(t))Object pose in world (rot/trans)SE(3)
+Mo, ˆMo Object mesh (metric / up-to-scale) Triangle mesh + texture
+so Object scale factor From depth–mesh alignment
+mt, D t Object mask and depth map attSegmentation and depth
+Pt, PBack-projected points (per-frame / global) FromD t andK
+AABB(·)Axis-aligned bounding box Use diagonal viadiag(·)
+ACanonical action space Unified by C2W and facing origin
+T A
+w = (Rw→A, t w→A)World-to-action-space transform Coordinate re-alignment
+∆2(·)Second-order temporal difference Jitter suppression
+ρ(·)Robust loss (e.g., Geman–McClure) For reprojection errors
+d(·,·)Point–set / point–surface distance For proximity/attraction
+Vh, V o Hand mesh vertices / object surface points Geometry sets
+ϕh(x;t)Hand signed distance field (SDF) Positive outside (as used here)
+T SDFo object truncated signed distance function negative inside and zero else
+˜qi(t)World coords of sampled object surface pointR o(t)q loc
+i +t o(t)
+Nt Near-contact candidate set|ϕ h|< τ band or Top-K
+∥ · ∥F Frobenius norm For rotation log etc.
+logSO(3)(·)Lie-group log map onSO(3)Rotation discrepancy
+dSE(3)(·,·)Geodesic distance onSE(3)Pose discrepancy
+Eπ[·]Expectation under policyπRL objective
+rt Instantaneous reward Weighted components
+ψlimits(·)Joint-limit margin reward Prefer mid-range
+πθ Residual policy network Added toa IK
+Trel(t)Relative poseT −1
+h (t)T o(t)Hand–object relative pose
+Rg, p g Gripper pose (rot/trans) From hand keypoints
+q(r)
+t Joint configuration of robotrattFrom bounded-rate IK
+ϕlim(q)Joint-limit penalty IK constraint term
+S= diag(−1,1,1)Left–right mirror matrix About sagittal plane
+Ry(π)Rotation aboutybyπUsed withSto set facing
+φsem(·)Semantic embedding (text–shape) For semantic similarity
+γt Discount factor power RL return discounting
+2
+
+===== PAGE 15 / 27 =====
+source camera 𝑇𝑇𝑤𝑤𝑤𝑤𝑤
+𝑅𝑅𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠
+𝐿𝐿𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠
+𝑅𝑅𝑠𝑖𝑖𝑖𝑖
+𝐿𝐿𝑠𝑖𝑖𝑖𝑖
+x y
+z
+canonical action space
+𝑟𝑟𝑥𝑥𝑥𝑥= Ⅱ𝑥𝑥𝑥𝑥𝐿𝐿𝑠𝑠𝑠𝑠𝑠− 𝑅𝑅𝑠𝑠𝑠𝑠𝑠+ (𝐿𝐿𝑠𝑖𝑖𝑖𝑖− 𝑅𝑅𝑠𝑖𝑖𝑖𝑖))
+⃑𝑥𝑥= 𝑟𝑟𝑥𝑥𝑥𝑥
+𝑟𝑟𝑥𝑥𝑥𝑥
+⃑𝑦𝑦= 0,1,0 𝑇𝑇 ⃑𝑧𝑧= ⃑𝑥𝑥x ⃑𝑦𝑦
+𝑇𝑇𝑐𝑐𝑤𝑤𝑤
+Figure 9. Our pipeline decouples the reconstructed hand-object motions from the specific camera viewpoint of the source video. We first
+lift the reconstructions to a consistent world frame using the camera-to-world transformationT c2w. Subsequently, we normalize these
+trajectories into a canonical action space viaT w2A. This two-step alignment ensures that the retargeted actions maintain a consistent
+approach direction and kinematic interpretation across all robotic embodiments.
+B. Transform to Canonical Action Space
+Real-world HOI videos are captured under arbitrary viewpoints, which leads to view-dependent reconstructions of both hand
+and object. To eliminate this inconsistency, we adopt a lifting procedure, as shown in Fig. 9. In the first step, all reconstructed
+HOI results are transformed from their respective camera coordinate systems into the same world coordinate system. In the
+second step, the trajectories in the world coordinate system are further normalized into a unified canonical action space,
+ensuring that interaction trajectories from heterogeneous sources become retargetable.
+Step 1: Estimate(K, T w
+c )and lift to the world frame.We assume a static-camera prior and estimate camera intrinsicsK
+and a (time-invariant) camera-to-world transformT w
+c = (Rwc, twc)with DROID-SLAM [34], optimizing sparse/semi-dense
+reprojection together with temporal smoothness:
+min
+K, T wc
+X
+t,i
+Π
+
+K,(T w
+c )−1;X i
+
+−u i,t
+2
+2
++λ
+
+∥∆twc∥2
+2 +
+ logSO(3)(R⊤
+wcR +
+wc)
+2
+2
+
+,
+(6)
+where(·) + denotes the next keyframe. We adopt the keyframe solution as the clipwiseT w
+c . We also evaluated DPVO and
+COLMAP but found DROID-SLAM more stable on our setting. With the fixedT w
+c for each clip, we could project our
+estimatedh t,p t convert to the world frame:
+Step 2: Align to canonical action spaceA.Given the left/right hip and shoulder positionsp L/R
+hip , p L/R
+sho in the world
+coordinate system{Z}, we first compute a lateral reference vector on thexz-plane:
+vlat = Π xz
+
+(pL
+hip −p R
+hip) + (pL
+sho −p R
+sho)
+
+.
+We then construct the canonical frameAwith the following conventions:
+3
+
+===== PAGE 16 / 27 =====
+•z A is aligned with the scene up direction (gravity / ground normal).
+•y A is determined by the dominant interaction direction (e.g., the average hand→object approach vector).
+•x A is obtained by the right-hand rule, ensuring orthonormality.
+After orthonormalization, these axes form the rotation matrixR w→ A∈SO(3). Finally, we center the action trajectory at
+the object position (by default, at the first salient framet 0), giving the translationt w→ A=−R w→ Atw
+o (t0)and the resulting
+rigid transformationT A
+w = (Rw→ A, t w→ A).
+C. Hand Gesture to Robot Arm
+C.1. Mapping Algorithm
+For the two different gesture types, whole-hand and finger-only, we designed corresponding mapping schemes to translate
+hand motions to a two-fingered gripper. For whole-hand gestures, our method primarily leverages 3d joints on the palm
+plane to define the gripper’s orientation and spatial position. For finger-only gestures, we incorporate fingertip positions to
+accommodate dexterous manipulation. The detailed mapping algorithm pseudocode under two gestures is shown in Fig. 10.
+Algorithm 1Whole-Hand (Palm-Involved) Gripper Pose
+Construction
+Input:wristk wri, index MCPk mcp
+ind ,
+ring MCPk mcp
+ring
+Output:Gripper pose(R g,p g).
+w←k wri,i←k mcp
+ind ,r←k mcp
+ring
+// Extract keypoints
+o←(w+i+r)/3// palm origin
+vx ←(r−w)// X-axis direction
+¯x←v x/(NORMALIZE(v x) + 10−8)
+// Normalized X-axis
+vz ←CROSS PRODUCT(i−w,r−w)
+// Z-axis (palm normal)
+¯z←v z/(NORMALIZE(v z) + 10−8)
+// Normalized Z-axis
+¯y←CROSS PRODUCT( ¯z, ¯x)
+// Y-axis direction
+¯z←SIGN(⋄)· ¯z
+Rg ←CONCATENATE([ ¯x, ¯y, ¯z])
+// Rotation matrix
+pg ←o+d z ¯z// Position
+Return(R g,p g)
+Algorithm 2Finger-Only (Pinch/Precision) Gripper Pose
+Construction
+Input:index TIPk tip
+ind, index MCPk mcp
+index , thumb tip
+ktip
+thumb, thumb MCPk mcp
+thumb
+Output:Gripper pose(R g,p g).
+i←k tip
+ind,m←k mcp
+ind ,t←k tip
+thumb,r←k mcp
+thumb
+// Extract keypoints
+o←(t+i)/2// palm origin
+vz ←(i−m)// Z-axis direction
+¯z←v z/(NORMALIZE(v z) + 10−8)
+// Normalized Z-axis
+vy ←CROSS PRODUCT(i−m,m−r)
+// Y-axis (palm normal)
+¯y←v y/(NORMALIZE(v y) + 10−8)
+// Normalized Y-axis
+¯x←CROSS PRODUCT( ¯y, ¯z)
+// X-axis direction
+¯z←SIGN(⋄)· ¯z
+Rg ←CONCATENATE([ ¯x, ¯y, ¯z])
+// Rotation matrix
+pg ←o// Position
+Return(R g,p g)
+Figure 10. Following our gesture classification scheme, we divide grasping into two categories and combine them into the final two-finger
+gripper pose based on the hand joint space orientation.
+C.2. Replay Comparison with Different Methods
+Replay Comparison by Different Methods: We compared the mapping method ofRoboWheelwith YOTO and GAT-Grasp.
+YOTO and GAT-Grasp result in discrepancies in gripper position or orientation mapping, leading to failure, whileRoboWheel
+provides more accurate and reasonable mapping,as shown in Fig. 11.
+C.3. Cross-Arm Retargeting Performance
+In Tab. 5, we report the real-world SR of different mapping methods on UR5. To further assess the generalization and
+scalability of our approach, we deploy the same mapping algorithm across multiple manipulators (UR5, Gen3, iiwa7, Sawyer,
+and Franka) in simulation. As shown in Tab. 6, our method achieves consistently high performance on all arms, with SR
+4
+
+===== PAGE 17 / 27 =====
+Ours
+GAT-Grasp
+YOTO
+Figure 11. Replay Comparison by Different Methods: We compared the mapping method ofRoboWheelwith YOTO and GAT-Grasp.
+YOTO and GAT-Grasp result in discrepancies in gripper position or orientation mapping, leading to failure, whileRoboWheelprovides
+more accurate and reasonable mapping.
+Task UR5 Gen3 iiwa7 Sawyer Franka
+flip milk10/10(100%)10/10(100%)7/10(70%)10/10(100%)7/10(70%)
+place milk10/10(100%)10/10(100%)10/10(100%)10/10(100%)10/10(100%)
+pour cola10/10(100%)10/10(100%)10/10(100%)10/10(100%)10/10(100%)
+Table 6. Scaled success rates for 10 trials per task using the same retarget method.
+remaining stable despite differences in kinematics and embodiments. This indicates that the proposed mapping is robust and
+scalable for cross-embodiment transfer.
+5
+
+===== PAGE 18 / 27 =====
+D. Experiment Details
+We used theHORAto train four VLA/IL policies, namely ACT, DP, RDT-1B, and Pi0, to validate the effectiveness of our
+data. Before training these models, we preprocessed the data into the format of observations, actions, and instructions (if
+required) for model training.
+D.1. Implementation and Hyper-Parameters of VLA/IL policies
+For ACT, we trained each task for 20,000 iterations, with 90% of the data used for training and the remaining 10% for valida-
+tion. When training DP, we kept the same training steps, learning rate, and chunk size as ACT. The specific hyperparameter
+values are listed in Tab. 7.
+ACT DP
+Hyperparameter Value Hyperparameter Value
+Chunk size 16 Chunk size 16
+Hidden dim 512 Action horizon 8
+Batch size 16 Batch size 16
+Learning rate 1e-5 Learning rate 1e-5
+Dim feedforward 3200 Observation horizon 8
+Training steps 20000 Training steps 20000
+Table 7. Hyperparameters used to train ACT and DP.
+RDTwas pretrained for 100,000 steps with a batch size of 8 per GPU on 4 GPUs, and all single-task fine-tuning was
+conducted for 10,000 steps with a batch size of 8 per GPU on a single GPUs.Pi0was pretrained for 100,000 steps with a
+batch size of 32 on 8 GPUs, and all fine-tuning was performed for 30,000 steps using the same batch size on a single GPU.
+All remaining hyperparameters for RDT and Pi0 were set according to their official documentation.
+D.2. TrainingHORAon Maniptrans
+We mapped the hand gestures onto the dexterous hands and completed the training in a simulation environment. The training
+outcomes are shown in Fig. 12.
+xhand
+inspire
+Figure 12. Visualization results of maniptrans
+D.3. Real-world Validation Results
+Here, we present the experimental results for all designed tasks conducted on physical robot(UR5),as shown in Fig. 13.
+6
+
+===== PAGE 19 / 27 =====
+Upright milk
+Pick up milk
+Lift wooden 
+cup
+Move banana
+Store bowl
+Place milk
+Pour cola
+Tip teacup
+Figure 13. Visualization of eight tasks on real robot
+7
+
+===== PAGE 20 / 27 =====
+E. Dataset Details
+We construct a large-scale dataset (HORA) with three subsets:HORA-Mocap(multi-view mocap with tactile gloves),HORA-
+Recordings(in-house RGB(D) recordings without tactile), andHORA-Public(retargeted public HOI datasets).
+E.1.HORAMocap Handware Setup
+GloveThe glove is instrumented with 16 Gen3 tactile sensors and 29 magnetic encoders. Worn on a single hand, it enables
+the acquisition of high-frequency tactile data. The tactile sensors are capable of detecting pressure, force, and vibration,
+while the magnetic encoders are used to capture precise joint angles and movements of the fingers. This combination allows
+for detailed hand-object interaction data to be gathered with high temporal resolution. Visualization of the Mocap Hardware
+setup and gloves in simulation is shown as Fig. 14.
+Figure 14. Visualization of the Mocap Hardware setup and gloves in simulation.
+RGBD CamerasThree Intel RealSense D455 RGBD cameras are used to capture depth and RGB data simultaneously.
+The cameras are mounted at strategic locations to ensure optimal coverage and accurate 3D spatial data. The depth cam-
+eras provide high-resolution depth maps, while the RGB cameras offer high-quality color images. For synchronized data
+acquisition, a synchronization cable is employed, connecting three cameras to ensure precise temporal alignment across all
+devices.
+RGB CamerasA total of eight high-resolution RGB cameras are used for detailed visual tracking. These cameras are
+positioned to cover different angles, enabling comprehensive capture of the environment and subjects. The cameras are used
+to provide complementary visual data to the depth information provided by the RGBD cameras.
+E.2. From Glove Fitting to MANO Parameters
+We retarget glove-based kinematic fits to the MANO hand model through a unified differentiable optimization. Both the
+glove and MANO use differentiable forward kinematics (FK), allowing a smooth transition that preserves global pose and
+local contact geometry.
+Glove-domain fitting.We first calibrate the glove using multi-view constraints. To ensure consistent correspondence, we
+define: (i) a link-level mapping between glove joints and MANO joints, and (ii) tactile sensor points assigned to glove links.
+Contact constraints are activated only for links with nonzero force. If a link has no force, its position/normal constraints
+are disabled. For links under force, we apply force-aware weights: strong-force sensor points have weight1.0, while other
+activated points have weight0.3. The glove fitting objective is
+Lglove =L contact +L wrist +L jlim +L smooth +L anat,(7)
+whereL contact aligns positions and normals at tactile points,L wrist constrains the wrist pose,L jlim penalizes joint-limit vi-
+olations,L smooth enforces temporal smoothness, andL anat regularizes anatomical plausibility. All frames are optimized in
+parallel. To handle wrist floating, we prepend a free 6-DoF transform before the glove wrist base.
+Retargeting initialization.The optimized glove motion is used to initialize MANO. We copy the glove global wrist trans-
+form (including the 6-DoF floating pose) to MANO’s root pose, and map each glove joint rotation to its corresponding
+MANO joint using the predefined correspondence. This yields an initial MANO pose close to the contact-consistent glove
+fit.
+8
+
+===== PAGE 21 / 27 =====
+MANO refinement.Starting from the retargeted initialization, we refine MANO parameters under the same constraints,
+now expressed on MANO joints/vertices. MANO pose is parameterized by 16 articulated joints, each with 3-DoF axis-angle
+rotations, i.e.,
+θ∈R 16×3,(8)
+together with a global wrist pose. We minimize
+Lmano =L contact +L wrist +L jlim +L smooth +L anat,(9)
+using the same force-aware contact weights transferred from glove links. This refinement produces anatomically valid MANO
+poses while preserving tactile interaction geometry.
+E.3. Task Description forHORA
+TheHORA-Mocap subset is designed to provide a compact yet diverse set of everyday household manipulation skills captured
+with high-fidelity motion tracking. We curate tasks that range from simple, atomic primitives (e.g., pick-and-place, pressing,
+pouring, inserting, and opening/closing) to mid- and long-horizon activities that require multi-step coordination and object-
+centric reasoning (e.g., pouring water into a cup, storing blocks, tabletop cleaning, tong-based picking, and bulb installation).
+To reflect realistic human hand usage, the task taxonomy is simplified into one-handed and two-handed categories, covering
+both single-handed interactions and cooperative bimanual behaviors such as rotating a cap, folding clothes, scanning items,
+and table setting. For detailed task descriptions and visualization, please refer to the Tab.8 and Fig.15. The resulting task
+suite offers a structured benchmark for learning and evaluating dexterous manipulation policies under varied object types,
+action primitives, and temporal horizons.
+# Task type Primitive / skill Manipulated objects Task description
+1 One-handed pick&place Coconut water bottle (350 ml) Pick up and place the object.
+2 One-handed pick&place Black marker Pick up and place the object.
+3 One-handed pick&place Lidded ceramic mug (white) Pick up and place the object.
+4 One-handed pick&place Claw hammer Pick up and place the object.
+5 One-handed press Remote control Press buttons on the remote control.
+6 One-handed pour Kettle Pick up the kettle and perform a pouring motion.
+7 One-handed insert Gel pen + pen holder Insert the pen into the pen holder.
+8 One-handed open–close Tea gift box Open the tea gift box and then close it.
+9 One-handed pouring water Kettle + cup Place the cup at a fixed position, pick up the kettle to
+pour water, put down the kettle, then deliver the cup
+to a target position.
+10 One-handed block storage Blocks + block box Store blocks of different shapes into the block box.
+11 One-handed tabletop wiping Cleaning sponge Hold the sponge and wipe the tabletop.
+12 One-handed vacuum cleaning Handheld vacuum Use the handheld vacuum to clean the tabletop.
+13 One-handed tong picking Baking tongs + bun-shaped object Use tongs to pick up the bun-shaped object.
+14 One-handed bulb installation Light bulb + bulb socket Screw the light bulb into the socket.
+15 Two-handed pick&place Large plate Pick up and place the object with both hands.
+16 Two-handed pick&place Large juice bottle Pick up and place the object with both hands.
+17 Two-handed rotate Bottle with cap Cooperatively unscrew the cap with both hands, then
+re-tighten it.
+18 Two-handed clothes folding T-shirt Fold the T-shirt and place it at a fixed position.
+19 Two-handed item scanning Scanner gun + items to scan Pick up an item and scan it with the scanner gun.
+20 Two-handed table setting Tableware set Set the table following Western-style table-setting
+rules.
+Table 8.HORA-Mocap subset task list.
+9
+
+===== PAGE 22 / 27 =====
+Figure 15.HORA-Mocap Overview,
+10
+
+===== PAGE 23 / 27 =====
+F. Data Augmentation
+In this section, we present various data augmentation strategies and additional details applied to more tasks.
+F.1. Cross-Embodiment
+Here, we present additional results from the data augmentation module, demonstrating motion retargeting for HOI recon-
+struction to different robotic arms. Fig. 16 and Fig. 17 show the retargeted motions for the tasks ”flip milk,” ”pour water,”
+and ”place milk” to theUR5/UR5e,Franka Emika Panda,KUKA LBR iiwa 7,Kinova Gen3, andRethink Robotics Sawyer
+arms, respectively.
+UR5
+Franka
+Gen3
+Iiwa7
+Sawyer
+Flip milk
+ 
+UR5
+Franka
+Gen3
+Iiwa7
+Sawye
+Pour Cola
+r
+Figure 16. Visualization of robot arm augmentation:flip milk and pour Water
+11
+
+===== PAGE 24 / 27 =====
+Place milk
+UR5
+Franka
+Gen3
+Iiwa7
+Sawyer
+Figure 17. Visualization of robot arm augmentation:place milk
+F.2. Background Variation
+As shown in Fig. 18, we apply scene-level visual randomization to diversify the pixel distribution while keeping task dynam-
+ics and contact semantics unchanged:i) workspace and background appearance randomization (e.g., tabletop, backsplash)
+via texture and normal-map swaps, and adjustment of basic PBR parameters (albedo/roughness);ii) illumination randomized
+using parametric light sources with variations in spatial placement, intensity, color, color temperature, and emission radius,
+enabling a broad range of plausible lighting conditions;iii) clutter regime ranging from empty scenes to heavy distractors,
+with randomly sampled object positions and orientations placed collision-free outside the robot’s swept volume via rejection
+sampling;iv) mild camera intrinsics/extrinsics jitter consistent with prior calibration to emulate plausible view changes.
+F.3. Object Retrival
+Our object-retrieval augmentation strategy successfully enables the transfer of manipulation skills to novel objects in simu-
+lation. By replacing the original object with a retrieved counterpart that shares high geometric and semantic similarity, and
+initializing it in the same canonical pose, the robot can reliably execute the same action trajectory. Visually confirmed in
+Fig. 19, Fig. 20, and Fig. 21 for tasks including ”pour water”, ”tip tea cup”, and ”place box”.
+F.4. Hand Mirror
+Motivation.Many daily manipulations are left–right symmetric up to a sagittal-plane reflection; mirroring increases trajec-
+tory diversity without changing task semantics.
+Operator.Let the sagittal reflection beS= diag(−1,1,1). For positions,p ′(t) =S p(t). A pure reflection is improper
+for orientations, so we compose aπ-rotation about they-axis to recover a proper rotation:
+R′(t) =S R(t)S·R y(π),det
+
+R′(t)
+
+= +1.(10)
+We mirrorbothhand and object about the same plane so thatT ′
+rel(t) =T ′
+h(t)−1T ′
+o(t) =T rel(t), preserving contact frames
+and approach vectors. Gripper chirality and finger-axis signs are flipped consistently.
+Safeguards.We exclude actions whose handedness encodes semantics (e.g., threaded fasteners), detected via a non-zero
+screw component about the taskz-axis exceedingτ screw. Mirrored rollouts must pass the replay check on a reference arm
+before inclusion.
+12
+
+===== PAGE 25 / 27 =====
+Original Augmentation
+Clutter or not
+Background
+Variation
+Object 
+Retrieval
+Figure 18. Diverse background texture augmentation inRoboWheel.
+13
+
+===== PAGE 26 / 27 =====
+Figure 19. Object Retrieval augmentation
+Figure 20. Object Retrieval augmentation
+14
+
+===== PAGE 27 / 27 =====
+Figure 21. Object Retrieval augmentation
+15

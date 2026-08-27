@@ -1,0 +1,6 @@
+[submodule "thirdparty/GVHMR"]
+	path = thirdparty/GVHMR
+	url = https://github.com/zju3dv/GVHMR.git
+[submodule "thirdparty/mamma"]
+	path = thirdparty/mamma
+	url = https://github.com/cuevhv/mamma.git

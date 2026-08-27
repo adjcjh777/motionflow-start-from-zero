@@ -1,0 +1,1956 @@
+{
+  "generatedAt": "2026-08-26T06:51:52.595547+00:00",
+  "target": {
+    "dataDirectory": "F:\\ZOTERO",
+    "collectionID": 1,
+    "collectionKey": "HIPIKKD4",
+    "collectionName": "Motionflow",
+    "connectorTarget": "C1"
+  },
+  "expectedCandidates": 20,
+  "verifiedCandidates": 20,
+  "allVerified": true,
+  "activeTopLevelItemsInMotionflow": 26,
+  "importReceipt": {
+    "sessionID": "motionflow-foundation-cce9b0b5804a40c6a26300d527c5ef98",
+    "connectorItemIDs": {
+      "wham": "mf-wham-8ddb5de59a5c47e3bba58f46a899c996",
+      "slahmr": "mf-slahmr-1798112750114e3fb72098f5ab1396dd",
+      "tram": "mf-tram-8d8d75533cf64632bfa6a50aa581dd4c",
+      "pace": "mf-pace-9bb16e97736b41a0b6842c29f245735d",
+      "whac": "mf-whac-7280c448c926493a8c861570db32791f",
+      "multishot_hmr": "mf-multishot_hmr-690dcb6bb80e4bd3a04e1201e2ce07a5",
+      "leap_vo": "mf-leap_vo-3fa62f6723ea43378a7d5de9d1bae2f2",
+      "mvpose": "mf-mvpose-a72cedaf7f2149d985160e2573a6eea5",
+      "assoc4d": "mf-assoc4d-ecddf8e4326c48b99d1738d96817fa2f",
+      "learnable_triangulation": "mf-learnable_triangulation-aefb2a420bc940788779aa3fb7a86991",
+      "look_ma": "mf-look_ma-1f171e5dd34446d385860e3e82b6d8d8",
+      "mvgformer": "mf-mvgformer-670c9abd175949e29f2d643392718874",
+      "avatarpose": "mf-avatarpose-5bd2bbf8f4c548c5b7539c7cbf017c3a",
+      "epipolar_transformers": "mf-epipolar_transformers-e4c1e7a34d44436db8a5890821ec6e1d",
+      "beyondmimic": "mf-beyondmimic-f11551fc736d41a9b35bdb7f9cd98939",
+      "video2policy": "mf-video2policy-4dfbc7ac4250444c8f4507757b87d1c7",
+      "droid_slam": "mf-droid_slam-1a4a9c26e40a4d1e8d84b7fbeec18928",
+      "yoto": "mf-yoto-d584f701a900460cb108599cf3a9c0fd",
+      "hawor": "mf-hawor-45eff8903d9445eb8195868ff2f79257",
+      "maniptrans": "mf-maniptrans-21dee45e621f4469a8c5d37807b2b8b9"
+    },
+    "selectedCollection": {
+      "libraryID": 1,
+      "libraryName": "我的文库",
+      "libraryEditable": true,
+      "filesEditable": true,
+      "editable": true,
+      "id": 1,
+      "name": "Motionflow",
+      "targets": [
+        {
+          "id": "L1",
+          "name": "我的文库",
+          "filesEditable": true,
+          "level": 0
+        },
+        {
+          "id": "C4",
+          "name": "hugging face blog",
+          "filesEditable": true,
+          "level": 1
+        },
+        {
+          "id": "C1",
+          "name": "Motionflow",
+          "filesEditable": true,
+          "level": 1,
+          "recent": true
+        },
+        {
+          "id": "C5",
+          "name": "Re-Identifacation",
+          "filesEditable": true,
+          "level": 1
+        },
+        {
+          "id": "C3",
+          "name": "trending paper",
+          "filesEditable": true,
+          "level": 1
+        },
+        {
+          "id": "C2",
+          "name": "VLA",
+          "filesEditable": true,
+          "level": 1
+        },
+        {
+          "id": "C6",
+          "name": "VLM",
+          "filesEditable": true,
+          "level": 1
+        }
+      ],
+      "tags": {
+        "L1": [
+          {
+            "tag": "Adaptation models",
+            "type": 1
+          },
+          {
+            "tag": "Architecture",
+            "type": 1
+          },
+          {
+            "tag": "Artificial Intelligence",
+            "type": 0
+          },
+          {
+            "tag": "Benchmark testing",
+            "type": 1
+          },
+          {
+            "tag": "Buildings",
+            "type": 1
+          },
+          {
+            "tag": "categorization",
+            "type": 1
+          },
+          {
+            "tag": "ccfInfo: CCF-A CVPR",
+            "type": 0
+          },
+          {
+            "tag": "ccfInfo: CCF-A ICML",
+            "type": 0
+          },
+          {
+            "tag": "ccfInfo: CCF-A TPAMI",
+            "type": 0
+          },
+          {
+            "tag": "ccfInfo: CCF-B ECCV",
+            "type": 0
+          },
+          {
+            "tag": "ccfInfo: CCF-None CORR",
+            "type": 0
+          },
+          {
+            "tag": "ccfInfo: Net Error: 0",
+            "type": 0
+          },
+          {
+            "tag": "ccfInfo: Not Found",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 0",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 1",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 146",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 15",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 2",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 202",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 28",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 3",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 32",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 33",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 331",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 35310",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 5",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 561",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 65",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 6799",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 71",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: 76",
+            "type": 0
+          },
+          {
+            "tag": "citationNumber: Not Found",
+            "type": 0
+          },
+          {
+            "tag": "clip",
+            "type": 1
+          },
+          {
+            "tag": "CLIP",
+            "type": 0
+          },
+          {
+            "tag": "CLIP Model",
+            "type": 0
+          },
+          {
+            "tag": "Clothing-Changing ReID",
+            "type": 0
+          },
+          {
+            "tag": "Codes",
+            "type": 1
+          },
+          {
+            "tag": "Communication Efficiency",
+            "type": 0
+          },
+          {
+            "tag": "Computational modeling",
+            "type": 1
+          },
+          {
+            "tag": "Computer architecture",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Artificial Intelligence",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Computation and Language",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Computer Vision and Pattern Recognition",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Graphics",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Information Retrieval",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Machine Learning",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Multimedia",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Neural and Evolutionary Computing",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Robotics",
+            "type": 1
+          },
+          {
+            "tag": "computer vision",
+            "type": 0
+          },
+          {
+            "tag": "Computer vision",
+            "type": 1
+          },
+          {
+            "tag": "CroHD dataset",
+            "type": 0
+          },
+          {
+            "tag": "Cross-modal Learning",
+            "type": 0
+          },
+          {
+            "tag": "Crowd Counting",
+            "type": 0
+          },
+          {
+            "tag": "crowd counting",
+            "type": 0
+          },
+          {
+            "tag": "Decoding",
+            "type": 1
+          },
+          {
+            "tag": "Dense Interaction Learning",
+            "type": 0
+          },
+          {
+            "tag": "Density Estimation",
+            "type": 0
+          },
+          {
+            "tag": "density estimation",
+            "type": 0
+          },
+          {
+            "tag": "detection",
+            "type": 1
+          },
+          {
+            "tag": "diffusion transformer",
+            "type": 0
+          },
+          {
+            "tag": "Electrical Engineering and Systems Science - Systems and Control",
+            "type": 1
+          },
+          {
+            "tag": "Feature Centralization",
+            "type": 0
+          },
+          {
+            "tag": "Feature diversity",
+            "type": 1
+          },
+          {
+            "tag": "Feature extraction",
+            "type": 1
+          },
+          {
+            "tag": "Federated Learning",
+            "type": 0
+          },
+          {
+            "tag": "Fine-grained ReID",
+            "type": 0
+          },
+          {
+            "tag": "FOS: Computer and information sciences",
+            "type": 1
+          },
+          {
+            "tag": "generative model",
+            "type": 0
+          },
+          {
+            "tag": "Hard Sample Generation",
+            "type": 0
+          },
+          {
+            "tag": "Image and video retrieval",
+            "type": 1
+          },
+          {
+            "tag": "image editing",
+            "type": 0
+          },
+          {
+            "tag": "image generation",
+            "type": 0
+          },
+          {
+            "tag": "In-context Learning",
+            "type": 0
+          },
+          {
+            "tag": "Large Language Models",
+            "type": 0
+          },
+          {
+            "tag": "Lifelong person re-identification",
+            "type": 1
+          },
+          {
+            "tag": "Machine vision",
+            "type": 1
+          },
+          {
+            "tag": "Model generalization",
+            "type": 1
+          },
+          {
+            "tag": "MOTA metric",
+            "type": 0
+          },
+          {
+            "tag": "multimodal generation",
+            "type": 0
+          },
+          {
+            "tag": "multimodal learning",
+            "type": 0
+          },
+          {
+            "tag": "Multimodal Learning",
+            "type": 0
+          },
+          {
+            "tag": "multimodal models",
+            "type": 0
+          },
+          {
+            "tag": "Multiple Object Tracking",
+            "type": 0
+          },
+          {
+            "tag": "Neural networks",
+            "type": 1
+          },
+          {
+            "tag": "Pedestrians",
+            "type": 1
+          },
+          {
+            "tag": "Person Re-identification",
+            "type": 0
+          },
+          {
+            "tag": "Recognition: Categorization",
+            "type": 1
+          },
+          {
+            "tag": "Recognition: detection",
+            "type": 1
+          },
+          {
+            "tag": "reid",
+            "type": 1
+          },
+          {
+            "tag": "Representation learning",
+            "type": 1
+          },
+          {
+            "tag": "retrieval",
+            "type": 1
+          },
+          {
+            "tag": "Robotics (cs.RO)",
+            "type": 1
+          },
+          {
+            "tag": "Self-& semi-& meta- Transfer/low-shot/long-tail learning",
+            "type": 1
+          },
+          {
+            "tag": "self-supervised learning",
+            "type": 0
+          },
+          {
+            "tag": "Spatio-temporal Representation",
+            "type": 0
+          },
+          {
+            "tag": "Task analysis",
+            "type": 1
+          },
+          {
+            "tag": "Training",
+            "type": 1
+          },
+          {
+            "tag": "Training-Free Framework",
+            "type": 0
+          },
+          {
+            "tag": "Video analysis and understanding",
+            "type": 1
+          },
+          {
+            "tag": "Video surveillance",
+            "type": 1
+          },
+          {
+            "tag": "Video-based Person Re-identification",
+            "type": 0
+          },
+          {
+            "tag": "Vision applications and systems",
+            "type": 1
+          },
+          {
+            "tag": "Vision Language Models",
+            "type": 0
+          },
+          {
+            "tag": "VLA",
+            "type": 0
+          },
+          {
+            "tag": "zero-shot learning",
+            "type": 0
+          },
+          {
+            "tag": "人群密度估计",
+            "type": 0
+          },
+          {
+            "tag": "人群计数数据集",
+            "type": 0
+          },
+          {
+            "tag": "关键思路 想法",
+            "type": 0
+          },
+          {
+            "tag": "分布复现学习",
+            "type": 0
+          },
+          {
+            "tag": "图像分割",
+            "type": 0
+          },
+          {
+            "tag": "图变换器",
+            "type": 0
+          },
+          {
+            "tag": "多模态提示",
+            "type": 0
+          },
+          {
+            "tag": "多模态预训练",
+            "type": 0
+          },
+          {
+            "tag": "多特征融合",
+            "type": 0
+          },
+          {
+            "tag": "密度图估计",
+            "type": 0
+          },
+          {
+            "tag": "对比学习",
+            "type": 0
+          },
+          {
+            "tag": "无样本学习",
+            "type": 0
+          },
+          {
+            "tag": "无监督人群计数",
+            "type": 0
+          },
+          {
+            "tag": "无监督域自适应",
+            "type": 0
+          },
+          {
+            "tag": "无监督学习",
+            "type": 0
+          },
+          {
+            "tag": "模型压缩",
+            "type": 0
+          },
+          {
+            "tag": "深度学习",
+            "type": 0
+          },
+          {
+            "tag": "深度残差网络",
+            "type": 0
+          },
+          {
+            "tag": "知识蒸馏",
+            "type": 0
+          },
+          {
+            "tag": "系统综述",
+            "type": 0
+          },
+          {
+            "tag": "组合原型学习",
+            "type": 0
+          },
+          {
+            "tag": "终身行人重识别",
+            "type": 0
+          },
+          {
+            "tag": "统一模型",
+            "type": 0
+          },
+          {
+            "tag": "编码器-解码器网络",
+            "type": 0
+          },
+          {
+            "tag": "行人重识别",
+            "type": 0
+          },
+          {
+            "tag": "视觉语言模型",
+            "type": 0
+          },
+          {
+            "tag": "计算机视觉",
+            "type": 0
+          },
+          {
+            "tag": "跨模态学习",
+            "type": 0
+          },
+          {
+            "tag": "集成融合框架",
+            "type": 0
+          },
+          {
+            "tag": "零样本学习",
+            "type": 0
+          },
+          {
+            "tag": "领域泛化",
+            "type": 0
+          },
+          {
+            "tag": "骨架行人重识别",
+            "type": 0
+          }
+        ]
+      }
+    },
+    "collection": {
+      "collectionID": 1,
+      "collectionName": "Motionflow",
+      "key": "HIPIKKD4"
+    },
+    "attachments": [
+      {
+        "slug": "wham",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "slahmr",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "tram",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "pace",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "whac",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "multishot_hmr",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "leap_vo",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "mvpose",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "assoc4d",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "learnable_triangulation",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "look_ma",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "mvgformer",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "avatarpose",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "epipolar_transformers",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "beyondmimic",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "video2policy",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "droid_slam",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "yoto",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "hawor",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      },
+      {
+        "slug": "maniptrans",
+        "status": 201,
+        "response": "",
+        "attempts": 1
+      }
+    ]
+  },
+  "items": [
+    {
+      "slug": "wham",
+      "ok": true,
+      "itemID": 678,
+      "itemKey": "Q3CIYKVS",
+      "itemType": "conferencePaper",
+      "title": "WHAM: Reconstructing World-grounded Humans with Accurate 3D Motion",
+      "DOI": "10.1109/CVPR52733.2024.00202",
+      "extra": "arXiv:2312.07531 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 698,
+          "key": "5ZRN4TFE",
+          "contentType": "application/pdf",
+          "path": "storage:Shin 等 - 2024 - WHAM Reconstructing World-grounded Humans with Accurate 3D Motion.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\5ZRN4TFE\\Shin 等 - 2024 - WHAM Reconstructing World-grounded Humans with Accurate 3D Motion.pdf",
+          "exists": true,
+          "bytes": 8645982,
+          "sha256": "776d4a4b87c2fba99e3349efddead79f788c7870cc926ca9618a295ce1c227f7",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\wham__arxiv-2312.07531.pdf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Shin_WHAM_Reconstructing_World-grounded_Humans_with_Accurate_3D_Motion_CVPR_2024_paper.pdf",
+        "bytes": 8645982,
+        "pages": 11,
+        "sha256": "776d4a4b87c2fba99e3349efddead79f788c7870cc926ca9618a295ce1c227f7",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "slahmr",
+      "ok": true,
+      "itemID": 679,
+      "itemKey": "RDBMCWEU",
+      "itemType": "conferencePaper",
+      "title": "Decoupling Human and Camera Motion From Videos in the Wild",
+      "DOI": "10.1109/CVPR52729.2023.02033",
+      "extra": "arXiv:2302.12827 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 699,
+          "key": "5FRGRLLM",
+          "contentType": "application/pdf",
+          "path": "storage:Ye 等 - 2023 - Decoupling Human and Camera Motion From Videos in the Wild.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\5FRGRLLM\\Ye 等 - 2023 - Decoupling Human and Camera Motion From Videos in the Wild.pdf",
+          "exists": true,
+          "bytes": 5557212,
+          "sha256": "79d62b71c0eb7962557c886a978933b5d9c6f3011c11a69e5287528cdbb9dc35",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\slahmr__arxiv-2302.12827.pdf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Ye_Decoupling_Human_and_Camera_Motion_From_Videos_in_the_Wild_CVPR_2023_paper.pdf",
+        "bytes": 5557212,
+        "pages": 11,
+        "sha256": "79d62b71c0eb7962557c886a978933b5d9c6f3011c11a69e5287528cdbb9dc35",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "tram",
+      "ok": true,
+      "itemID": 680,
+      "itemKey": "TEQDVTC5",
+      "itemType": "conferencePaper",
+      "title": "TRAM: Global Trajectory and Motion of 3D Humans from in-the-Wild Videos",
+      "DOI": "10.1007/978-3-031-73247-8_27",
+      "extra": "arXiv:2403.17346 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "proceedingsTitle": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 700,
+          "key": "LKDFUUED",
+          "contentType": "application/pdf",
+          "path": "storage:Wang 等 - 2024 - TRAM Global Trajectory and Motion of 3D Humans from in-the-Wild Videos.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\LKDFUUED\\Wang 等 - 2024 - TRAM Global Trajectory and Motion of 3D Humans from in-the-Wild Videos.pdf",
+          "exists": true,
+          "bytes": 5399589,
+          "sha256": "057c123aefc7cd5b6c50da85e10d12c50f179417cd49a355e6502c209264f097",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\tram__arxiv-2403.17346.pdf",
+        "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/01796.pdf",
+        "bytes": 5399589,
+        "pages": 21,
+        "sha256": "057c123aefc7cd5b6c50da85e10d12c50f179417cd49a355e6502c209264f097",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "pace",
+      "ok": true,
+      "itemID": 681,
+      "itemKey": "UB6E66DM",
+      "itemType": "conferencePaper",
+      "title": "PACE: Human and Camera Motion Estimation from in-the-wild Videos",
+      "DOI": "10.1109/3DV62453.2024.00103",
+      "extra": "arXiv:2310.13768 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 8,
+      "expectedCreatorCount": 8,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 701,
+          "key": "7ZHYCB6F",
+          "contentType": "application/pdf",
+          "path": "storage:Kocabas 等 - 2024 - PACE Human and Camera Motion Estimation from in-the-wild Videos.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\7ZHYCB6F\\Kocabas 等 - 2024 - PACE Human and Camera Motion Estimation from in-the-wild Videos.pdf",
+          "exists": true,
+          "bytes": 15274014,
+          "sha256": "67bd1fb31148bf33fbafebc3c103b19e0cf3267004285746aba3f1050e7eb0a9",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\pace__arxiv-2310.13768.pdf",
+        "url": "https://arxiv.org/pdf/2310.13768",
+        "bytes": 15274014,
+        "pages": 13,
+        "sha256": "67bd1fb31148bf33fbafebc3c103b19e0cf3267004285746aba3f1050e7eb0a9",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "whac",
+      "ok": true,
+      "itemID": 682,
+      "itemKey": "EIFWKD23",
+      "itemType": "conferencePaper",
+      "title": "WHAC: World-Grounded Humans and Cameras",
+      "DOI": "10.1007/978-3-031-72754-2_2",
+      "extra": "arXiv:2403.12959 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 12,
+      "expectedCreatorCount": 12,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "proceedingsTitle": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 702,
+          "key": "9WDX7PHL",
+          "contentType": "application/pdf",
+          "path": "storage:Yin 等 - 2024 - WHAC World-Grounded Humans and Cameras.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\9WDX7PHL\\Yin 等 - 2024 - WHAC World-Grounded Humans and Cameras.pdf",
+          "exists": true,
+          "bytes": 6270886,
+          "sha256": "4d33ff3481c1a053251227d5b67d6157d4beae6b677ec869c90c0df331b82dbc",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\whac__arxiv-2403.12959.pdf",
+        "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04945.pdf",
+        "bytes": 6270886,
+        "pages": 18,
+        "sha256": "4d33ff3481c1a053251227d5b67d6157d4beae6b677ec869c90c0df331b82dbc",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "multishot_hmr",
+      "ok": true,
+      "itemID": 683,
+      "itemKey": "7ZPRE52B",
+      "itemType": "conferencePaper",
+      "title": "Human Mesh Recovery From Multiple Shots",
+      "DOI": "10.1109/CVPR52688.2022.00154",
+      "extra": "arXiv:2012.09843 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 3,
+      "expectedCreatorCount": 3,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 703,
+          "key": "L6L3PWXC",
+          "contentType": "application/pdf",
+          "path": "storage:Pavlakos 等 - 2022 - Human Mesh Recovery From Multiple Shots.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\L6L3PWXC\\Pavlakos 等 - 2022 - Human Mesh Recovery From Multiple Shots.pdf",
+          "exists": true,
+          "bytes": 7724299,
+          "sha256": "3a76fe05e5dab58165330aabfa1ddb75d8c6de32904533d4309f2182b1dac53f",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\multishot_hmr__arxiv-2012.09843.pdf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Pavlakos_Human_Mesh_Recovery_From_Multiple_Shots_CVPR_2022_paper.pdf",
+        "bytes": 7724299,
+        "pages": 11,
+        "sha256": "3a76fe05e5dab58165330aabfa1ddb75d8c6de32904533d4309f2182b1dac53f",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "leap_vo",
+      "ok": true,
+      "itemID": 684,
+      "itemKey": "H5392U2S",
+      "itemType": "conferencePaper",
+      "title": "LEAP-VO: Long-term Effective Any Point Tracking for Visual Odometry",
+      "DOI": "10.1109/CVPR52733.2024.01876",
+      "extra": "arXiv:2401.01887 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 704,
+          "key": "BF4B79FJ",
+          "contentType": "application/pdf",
+          "path": "storage:Chen 等 - 2024 - LEAP-VO Long-term Effective Any Point Tracking for Visual Odometry.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\BF4B79FJ\\Chen 等 - 2024 - LEAP-VO Long-term Effective Any Point Tracking for Visual Odometry.pdf",
+          "exists": true,
+          "bytes": 10456991,
+          "sha256": "8d52766788105fbe49af0533c97e0192439922aeafa98ef5ca9b71566ece3b6c",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\leap_vo__arxiv-2401.01887.pdf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Chen_LEAP-VO_Long-term_Effective_Any_Point_Tracking_for_Visual_Odometry_CVPR_2024_paper.pdf",
+        "bytes": 10456991,
+        "pages": 10,
+        "sha256": "8d52766788105fbe49af0533c97e0192439922aeafa98ef5ca9b71566ece3b6c",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "mvpose",
+      "ok": true,
+      "itemID": 685,
+      "itemKey": "4XECTVXX",
+      "itemType": "conferencePaper",
+      "title": "Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views",
+      "DOI": "10.1109/CVPR.2019.00798",
+      "extra": "arXiv:1901.04111 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 5,
+      "expectedCreatorCount": 5,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 705,
+          "key": "T2VAFPLA",
+          "contentType": "application/pdf",
+          "path": "storage:Dong 等 - 2019 - Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\T2VAFPLA\\Dong 等 - 2019 - Fast and Robust Multi-Person 3D Pose Estimation From Multiple Views.pdf",
+          "exists": true,
+          "bytes": 1497309,
+          "sha256": "83c8b4b46da686d16392239377e62205852cbe6013d25f84ae43d602c69ed84a",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\mvpose__arxiv-1901.04111.pdf",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Dong_Fast_and_Robust_Multi-Person_3D_Pose_Estimation_From_Multiple_Views_CVPR_2019_paper.pdf",
+        "bytes": 1497309,
+        "pages": 10,
+        "sha256": "83c8b4b46da686d16392239377e62205852cbe6013d25f84ae43d602c69ed84a",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "assoc4d",
+      "ok": true,
+      "itemID": 686,
+      "itemKey": "5FBXCCII",
+      "itemType": "conferencePaper",
+      "title": "4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras",
+      "DOI": "10.1109/CVPR42600.2020.00140",
+      "extra": "arXiv:2002.12625 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 6,
+      "expectedCreatorCount": 6,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 706,
+          "key": "J5C8L64G",
+          "contentType": "application/pdf",
+          "path": "storage:Zhang 等 - 2020 - 4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\J5C8L64G\\Zhang 等 - 2020 - 4D Association Graph for Realtime Multi-Person Motion Capture Using Multiple Video Cameras.pdf",
+          "exists": true,
+          "bytes": 5557137,
+          "sha256": "4683bc4170bbe4812624165a24e27e801a941a56d8c3aa5edf96b54da49b89d2",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\assoc4d__arxiv-2002.12625.pdf",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Zhang_4D_Association_Graph_for_Realtime_Multi-Person_Motion_Capture_Using_Multiple_CVPR_2020_paper.pdf",
+        "bytes": 5557137,
+        "pages": 10,
+        "sha256": "4683bc4170bbe4812624165a24e27e801a941a56d8c3aa5edf96b54da49b89d2",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "learnable_triangulation",
+      "ok": true,
+      "itemID": 687,
+      "itemKey": "BWIB3UIQ",
+      "itemType": "conferencePaper",
+      "title": "Learnable Triangulation of Human Pose",
+      "DOI": "10.1109/ICCV.2019.00781",
+      "extra": "arXiv:1905.05754 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 707,
+          "key": "N5CQ4QD4",
+          "contentType": "application/pdf",
+          "path": "storage:Iskakov 等 - 2019 - Learnable Triangulation of Human Pose.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\N5CQ4QD4\\Iskakov 等 - 2019 - Learnable Triangulation of Human Pose.pdf",
+          "exists": true,
+          "bytes": 1736748,
+          "sha256": "39287f80c69c363a8879506fd36fe5b9550b78830b6ab1c76b586fb1f80c6ef3",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\learnable_triangulation__arxiv-1905.05754.pdf",
+        "url": "https://openaccess.thecvf.com/content_ICCV_2019/papers/Iskakov_Learnable_Triangulation_of_Human_Pose_ICCV_2019_paper.pdf",
+        "bytes": 1736748,
+        "pages": 10,
+        "sha256": "39287f80c69c363a8879506fd36fe5b9550b78830b6ab1c76b586fb1f80c6ef3",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "look_ma",
+      "ok": true,
+      "itemID": 688,
+      "itemKey": "WC9WSCGY",
+      "itemType": "journalArticle",
+      "title": "Look Ma, no markers: holistic performance capture without the hassle",
+      "DOI": "10.1145/3687772",
+      "extra": "arXiv:2410.11520 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 11,
+      "expectedCreatorCount": 11,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "publicationTitle": true,
+        "volume": true,
+        "issue": true,
+        "pages": true
+      },
+      "attachments": [
+        {
+          "itemID": 708,
+          "key": "65M4349P",
+          "contentType": "application/pdf",
+          "path": "storage:Hewitt 等 - 2024 - Look Ma, no markers holistic performance capture without the hassle.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\65M4349P\\Hewitt 等 - 2024 - Look Ma, no markers holistic performance capture without the hassle.pdf",
+          "exists": true,
+          "bytes": 22102742,
+          "sha256": "9a8a0b6b10d0b3355e5c2b8f7e1421464d9c2a8829bf8b89c96375ee14d4f694",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\look_ma__arxiv-2410.11520.pdf",
+        "url": "https://arxiv.org/pdf/2410.11520",
+        "bytes": 22102742,
+        "pages": 20,
+        "sha256": "9a8a0b6b10d0b3355e5c2b8f7e1421464d9c2a8829bf8b89c96375ee14d4f694",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "mvgformer",
+      "ok": true,
+      "itemID": 689,
+      "itemKey": "WGM9H7NS",
+      "itemType": "conferencePaper",
+      "title": "Multiple View Geometry Transformers for 3D Human Pose Estimation",
+      "DOI": "10.1109/CVPR52733.2024.00074",
+      "extra": "arXiv:2311.10983 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 5,
+      "expectedCreatorCount": 5,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 709,
+          "key": "3VE2BIQD",
+          "contentType": "application/pdf",
+          "path": "storage:Liao 等 - 2024 - Multiple View Geometry Transformers for 3D Human Pose Estimation.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\3VE2BIQD\\Liao 等 - 2024 - Multiple View Geometry Transformers for 3D Human Pose Estimation.pdf",
+          "exists": true,
+          "bytes": 2231487,
+          "sha256": "c23dad6abf8f33918de8eb861fc29e13c31c54bc01800e7c0112cd90335ebd67",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\mvgformer__arxiv-2311.10983.pdf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Liao_Multiple_View_Geometry_Transformers_for_3D_Human_Pose_Estimation_CVPR_2024_paper.pdf",
+        "bytes": 2231487,
+        "pages": 10,
+        "sha256": "c23dad6abf8f33918de8eb861fc29e13c31c54bc01800e7c0112cd90335ebd67",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "avatarpose",
+      "ok": true,
+      "itemID": 690,
+      "itemKey": "U4J6UW73",
+      "itemType": "conferencePaper",
+      "title": "AvatarPose: Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Videos",
+      "DOI": "10.1007/978-3-031-73668-1_13",
+      "extra": "arXiv:2408.02110 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "proceedingsTitle": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 710,
+          "key": "AWZDEPLI",
+          "contentType": "application/pdf",
+          "path": "storage:Lu 等 - 2024 - AvatarPose Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Video.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\AWZDEPLI\\Lu 等 - 2024 - AvatarPose Avatar-Guided 3D Pose Estimation of Close Human Interaction from Sparse Multi-view Video.pdf",
+          "exists": true,
+          "bytes": 9983576,
+          "sha256": "5309febdf0ac67004e20ee452b8a655cd9c80e7c78eeed81c68751463aeb8b29",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\avatarpose__arxiv-2408.02110.pdf",
+        "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06979.pdf",
+        "bytes": 9983576,
+        "pages": 20,
+        "sha256": "5309febdf0ac67004e20ee452b8a655cd9c80e7c78eeed81c68751463aeb8b29",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "epipolar_transformers",
+      "ok": true,
+      "itemID": 691,
+      "itemKey": "3YNNWPAC",
+      "itemType": "conferencePaper",
+      "title": "Epipolar Transformers",
+      "DOI": "10.1109/CVPR42600.2020.00780",
+      "extra": "arXiv:2005.04551 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 711,
+          "key": "LRD6XTUE",
+          "contentType": "application/pdf",
+          "path": "storage:He 等 - 2020 - Epipolar Transformers.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\LRD6XTUE\\He 等 - 2020 - Epipolar Transformers.pdf",
+          "exists": true,
+          "bytes": 824497,
+          "sha256": "0ee229a0bd3277ab164487766dd281bd609f5e0523918002cf59aa6146e8f460",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\epipolar_transformers__arxiv-2005.04551.pdf",
+        "url": "https://openaccess.thecvf.com/content_CVPR_2020/papers/He_Epipolar_Transformers_CVPR_2020_paper.pdf",
+        "bytes": 824497,
+        "pages": 10,
+        "sha256": "0ee229a0bd3277ab164487766dd281bd609f5e0523918002cf59aa6146e8f460",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "beyondmimic",
+      "ok": true,
+      "itemID": 692,
+      "itemKey": "CAYH66GF",
+      "itemType": "preprint",
+      "title": "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion",
+      "DOI": "10.48550/arXiv.2508.08241",
+      "extra": "arXiv:2508.08241 [cs.RO]",
+      "archiveID": "arXiv:2508.08241",
+      "inMotionflow": true,
+      "creatorCount": 7,
+      "expectedCreatorCount": 7,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "repository": true,
+        "archiveID": true
+      },
+      "attachments": [
+        {
+          "itemID": 712,
+          "key": "HFZEDV4N",
+          "contentType": "application/pdf",
+          "path": "storage:Liao 等 - 2025 - BeyondMimic From Motion Tracking to Versatile Humanoid Control via Guided Diffusion.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\HFZEDV4N\\Liao 等 - 2025 - BeyondMimic From Motion Tracking to Versatile Humanoid Control via Guided Diffusion.pdf",
+          "exists": true,
+          "bytes": 12502471,
+          "sha256": "6219a2b66ccdab4233a1043439bceaaea3252dadbb037b470671584fc1487db1",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\beyondmimic__arxiv-2508.08241.pdf",
+        "url": "https://arxiv.org/pdf/2508.08241",
+        "bytes": 12502471,
+        "pages": 59,
+        "sha256": "6219a2b66ccdab4233a1043439bceaaea3252dadbb037b470671584fc1487db1",
+        "title": "Preprint PDF"
+      }
+    },
+    {
+      "slug": "video2policy",
+      "ok": true,
+      "itemID": 693,
+      "itemKey": "YSRCS2YU",
+      "itemType": "preprint",
+      "title": "Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos",
+      "DOI": "10.48550/arXiv.2502.09886",
+      "extra": "arXiv:2502.09886 [cs.RO]",
+      "archiveID": "arXiv:2502.09886",
+      "inMotionflow": true,
+      "creatorCount": 6,
+      "expectedCreatorCount": 6,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "repository": true,
+        "archiveID": true
+      },
+      "attachments": [
+        {
+          "itemID": 713,
+          "key": "UQ2GLF3Z",
+          "contentType": "application/pdf",
+          "path": "storage:Ye 等 - 2025 - Video2Policy Scaling up Manipulation Tasks in Simulation through Internet Videos.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\UQ2GLF3Z\\Ye 等 - 2025 - Video2Policy Scaling up Manipulation Tasks in Simulation through Internet Videos.pdf",
+          "exists": true,
+          "bytes": 952904,
+          "sha256": "780490cdf94fb207440f0552ef753929142dd61a3fbda60921e708dfcad1e257",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\video2policy__arxiv-2502.09886.pdf",
+        "url": "https://arxiv.org/pdf/2502.09886",
+        "bytes": 952904,
+        "pages": 16,
+        "sha256": "780490cdf94fb207440f0552ef753929142dd61a3fbda60921e708dfcad1e257",
+        "title": "Preprint PDF"
+      }
+    },
+    {
+      "slug": "droid_slam",
+      "ok": true,
+      "itemID": 694,
+      "itemKey": "4CHLW9L4",
+      "itemType": "conferencePaper",
+      "title": "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras",
+      "DOI": null,
+      "extra": "arXiv:2108.10869 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 2,
+      "expectedCreatorCount": 2,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "proceedingsTitle": true,
+        "pages": true,
+        "publisher": true,
+        "volume": true
+      },
+      "attachments": [
+        {
+          "itemID": 714,
+          "key": "T3AP9RNT",
+          "contentType": "application/pdf",
+          "path": "storage:Teed和Deng - 2021 - DROID-SLAM Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\T3AP9RNT\\Teed和Deng - 2021 - DROID-SLAM Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras.pdf",
+          "exists": true,
+          "bytes": 5062959,
+          "sha256": "1b16ca146edbdfd95606334eaf6a74b1807dc0d29044a259d916f2b9a768111d",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\droid_slam__arxiv-2108.10869.pdf",
+        "url": "https://proceedings.neurips.cc/paper/2021/file/89fcd07f20b6785b92134bd6c1d0fa42-Paper.pdf",
+        "bytes": 5062959,
+        "pages": 12,
+        "sha256": "1b16ca146edbdfd95606334eaf6a74b1807dc0d29044a259d916f2b9a768111d",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "yoto",
+      "ok": true,
+      "itemID": 695,
+      "itemKey": "GRN6NVAM",
+      "itemType": "conferencePaper",
+      "title": "You Only Teach Once: Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations",
+      "DOI": "10.15607/RSS.2025.XXI.149",
+      "extra": "arXiv:2501.14208 [cs.RO]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 6,
+      "expectedCreatorCount": 6,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "proceedingsTitle": true,
+        "publisher": true,
+        "volume": true
+      },
+      "attachments": [
+        {
+          "itemID": 715,
+          "key": "I9BN8I5S",
+          "contentType": "application/pdf",
+          "path": "storage:Zhou 等 - 2025 - You Only Teach Once Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\I9BN8I5S\\Zhou 等 - 2025 - You Only Teach Once Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations.pdf",
+          "exists": true,
+          "bytes": 15312933,
+          "sha256": "a1065eb98fe1c4d5a14491823dd26b01ae76d16b9da8d4d3e8797fed8243893d",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\yoto__arxiv-2501.14208.pdf",
+        "url": "https://www.roboticsproceedings.org/rss21/p149.pdf",
+        "bytes": 15312933,
+        "pages": 22,
+        "sha256": "a1065eb98fe1c4d5a14491823dd26b01ae76d16b9da8d4d3e8797fed8243893d",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "hawor",
+      "ok": true,
+      "itemID": 696,
+      "itemKey": "RTY5PR6T",
+      "itemType": "conferencePaper",
+      "title": "HaWoR: World-Space Hand Motion Reconstruction from Egocentric Videos",
+      "DOI": "10.1109/CVPR52734.2025.00175",
+      "extra": "arXiv:2501.02973 [cs.CV]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 4,
+      "expectedCreatorCount": 4,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 716,
+          "key": "TC45TNIZ",
+          "contentType": "application/pdf",
+          "path": "storage:Zhang 等 - 2025 - HaWoR World-Space Hand Motion Reconstruction from Egocentric Videos.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\TC45TNIZ\\Zhang 等 - 2025 - HaWoR World-Space Hand Motion Reconstruction from Egocentric Videos.pdf",
+          "exists": true,
+          "bytes": 1645476,
+          "sha256": "d90c143bfc4e73d5fa6ca41fe601348a72fd01f9b25e91b2b47b853f46e39553",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\hawor__arxiv-2501.02973.pdf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zhang_HaWoR_World-Space_Hand_Motion_Reconstruction_from_Egocentric_Videos_CVPR_2025_paper.pdf",
+        "bytes": 1645476,
+        "pages": 11,
+        "sha256": "d90c143bfc4e73d5fa6ca41fe601348a72fd01f9b25e91b2b47b853f46e39553",
+        "title": "Full Text PDF"
+      }
+    },
+    {
+      "slug": "maniptrans",
+      "ok": true,
+      "itemID": 697,
+      "itemKey": "7C5PJZZ6",
+      "itemType": "conferencePaper",
+      "title": "ManipTrans: Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning",
+      "DOI": "10.1109/CVPR52734.2025.00656",
+      "extra": "arXiv:2503.21860 [cs.RO]",
+      "archiveID": null,
+      "inMotionflow": true,
+      "creatorCount": 5,
+      "expectedCreatorCount": 5,
+      "metadataChecks": {
+        "itemType": true,
+        "title": true,
+        "DOI": true,
+        "arxiv": true,
+        "authors": true,
+        "allExpectedFields": true
+      },
+      "fieldChecks": {
+        "title": true,
+        "abstractNote": true,
+        "date": true,
+        "url": true,
+        "libraryCatalog": true,
+        "language": true,
+        "extra": true,
+        "shortTitle": true,
+        "DOI": true,
+        "conferenceName": true,
+        "pages": true,
+        "publisher": true
+      },
+      "attachments": [
+        {
+          "itemID": 717,
+          "key": "3BS6SSTR",
+          "contentType": "application/pdf",
+          "path": "storage:Li 等 - 2025 - ManipTrans Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning.pdf",
+          "linkMode": 1,
+          "resolvedPath": "F:\\ZOTERO\\storage\\3BS6SSTR\\Li 等 - 2025 - ManipTrans Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning.pdf",
+          "exists": true,
+          "bytes": 3629834,
+          "sha256": "8f98edb8a7cfd59ebf0a2e5894c65fb81c16567026c74d9500a9a67136ad499b",
+          "pdfMagic": "%PDF-"
+        }
+      ],
+      "matchingPDFCount": 1,
+      "expectedPDF": {
+        "path": "D:\\WSL_workspace\\about_eassys\\motionflow-start-from-zero\\tmp\\pdfs\\candidate_downloads\\maniptrans__arxiv-2503.21860.pdf",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_ManipTrans_Efficient_Dexterous_Bimanual_Manipulation_Transfer_via_Residual_Learning_CVPR_2025_paper.pdf",
+        "bytes": 3629834,
+        "pages": 13,
+        "sha256": "8f98edb8a7cfd59ebf0a2e5894c65fb81c16567026c74d9500a9a67136ad499b",
+        "title": "Full Text PDF"
+      }
+    }
+  ]
+}

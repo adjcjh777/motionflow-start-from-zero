@@ -1,0 +1,1398 @@
+
+===== PAGE 1 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks
+in Simulation through Internet Videos
+Weirui Y e1 2 3 4 Fangchen Liu 4 Zheng Ding 5 Yang Gao 1 2 3 Oleh Rybkin 4 Pieter Abbeel 4
+Abstract
+Simulation offers a promising approach for
+cheaply scaling training data for generalist poli-
+cies. To scalably generate data from diverse and
+realistic tasks, existing algorithms either rely on
+large language models (LLMs) that may halluci-
+nate tasks not interesting for robotics; or digital
+twins, which require careful real-to-sim alignment
+and are hard to scale. To address these challenges,
+we introduce Video2Policy, a novel framework
+that leverages internet RGB videos to reconstruct
+tasks based on everyday human behavior. Our ap-
+proach comprises two phases: (1) task generation
+in simulation from videos; and (2) reinforcement
+learning utilizing in-context LLM-generated re-
+ward functions iteratively. We demonstrate the
+efficacy of Video2Policy by reconstructing over
+100 videos from the Something-Something-v2
+(SSv2) dataset, which depicts diverse and com-
+plex human behaviors on 9 different tasks. Our
+method can successfully train RL policies on such
+tasks, including complex and challenging tasks
+such as throwing. Finally, we show that the gener-
+ated simulation data can be scaled up for training
+a general policy, and it can be transferred back to
+the real robot in a Real2Sim2Real way.
+1. Introduction
+Training generalist policies requires collecting large quan-
+tities of diverse robotic expert data. However, collecting
+data through teleoperation is constrained by high operation
+costs, while collecting data from autonomous policies can
+be unsafe, or result in low-quality data. Simulation offers an
+appealing alternative to real-world data that does not suffer
+1Tsinghua University 2Shanghai Qi Zhi Institute 3Shanghai
+Artificial Intelligence Laboratory 4UC Berkeley 5UC San Diego.
+Pieter Abbeel holds concurrent appointments as a Professor at UC
+Berkeley and as an Amazon Scholar. This paper describes work
+performed at UC Berkeley and is not associated with Amazon.
+Project website is https://yewr.github.io/video2policy.
+from these challenges, and can be used to train general and
+robust policies (Hwangbo et al., 2019; Andrychowicz et al.,
+2020). Recent work has explored automatically generating
+diverse and relevant tasks in simulation as a way to create a
+scalable pipeline for generating robotics data (Deitke et al.,
+2022; Wang et al., 2023b;c; Makatura et al., 2023).
+However, existing methods primarily rely on text-only task
+specification using Large Language Models (LLMs), which
+do not have grounded robotics knowledge. They often pro-
+duce tasks that are not diverse, have uninteresting behavior,
+or use uninteresting object assets and are thus less useful for
+training generalist policies. To better capture the real-world
+distributions of task behaviors and objects, we propose lever-
+aging RGB videos from the internet to create corresponding
+tasks. Unlike Real2Sim approaches that construct digital
+twins (Hsu et al., 2023; Torne et al., 2024) for a single scene,
+we want to train a generalist policy for multiple scenes and
+therefore we do not require perfect reconstructions. Instead,
+we leverage large amounts of internet videos to capture task-
+relevant information such as object assets and scene layouts.
+We then generate simulated tasks using a Vision-Language
+Model (VLM) that can take the video, video captions, object
+meshes, sizes, and 6D poses, and produce corresponding
+task codes, which can be executed to generate scenes.
+Beyond task proposals, we require an efficient and auto-
+matic way to solve tasks. Naively applying reinforcement
+or imitation learning is challenging as it requires manual
+human effort for each task to create demonstrations or re-
+ward functions. Inspired by the recent advancements of
+LLMs in code generation for various tasks (Achiam et al.,
+2023; Roziere et al., 2023), some researchers have proposed
+automating policy learning or deployment through using an
+LLM to produce policy code directly (Huang et al., 2023b;
+Liang et al., 2023; Wang et al., 2023b), or to produce reward
+function code (Ma et al., 2023; Wang et al., 2023c). Gensim
+(Wang et al., 2023b) leverages this idea for unsupervised
+task generation. However, predicting goals restricts it to
+simple tasks as it does not account for dynamic tasks or
+tasks that involve complex object interactions.
+In contrast, reinforcement learning (RL) is effective at solv-
+ing complex tasks (Schulman et al., 2017; Ye et al., 2021;
+Hafner et al., 2023; Wang et al., 2024; Springenberg et al.,
+1
+arXiv:2502.09886v1  [cs.RO]  14 Feb 2025
+
+===== PAGE 2 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Internet Videos
+Policy Learning
+… …
+…
+Object 
+Grounding
+Object 
+Reconstruction
+Object 
+6D Pos 
+Tracking
+Scene Generation
+Task generation
+Reinforcement 
+Learning
+Fine-tune reward functions
+Feedback from logs
+VLM
+N Iterations
+Data engine!
+Scaling up
+Expert 
+Trajectory 
+Image-based
+Generalist
+Policy!
+Imitation Learning
+Video2Policy
+Observations,
+Actions,
+...
+Insert … Throw … Slide …
+… …
+Insert …
+Throw …
+Slide …
+Diverse behaviors
+Figure 1. The Video2Policy framework can leverage internet videos to generate simulation tasks and learn policies for them automatically,
+which can be considered a data engine for generalist policies.
+2024). RoboGen (Wang et al., 2023c) leverages LLM-
+generated reward functions for RL. However, it is hard
+to scale as it requires manual success functions. However,
+since we leverage both text prompts and explicit visual prior
+knowledge from human videos, we can leverage that infor-
+mation for better success functions.
+We propose Video2Policy, a framework to leverage internet
+RGB videos in an automated pipeline to create simulated
+data to train generalist police, as shown in Fig. 1. It produces
+code for task generation in simulation using VLMs and
+learns policies for those tasks via RL. This autonomous
+approach allows us to easily scale up data generation by
+internet videos to produce visually grounded tasks. Our
+framework leverages both behavioral and object diversity
+from the videos, enabling generalization both at the object
+level as well as task level. Specifically, our framework
+consists of two phases: (1) We reconstruct the object meshes
+involved in the tasks from videos as task assets, and extract
+the 6D pose of each object; (2) We leverage the VLM to
+write the task code based on visual information and prompts,
+and learn RL policies by the iterative generated reward
+functions. Ultimately, we obtain the learned policy model
+that demonstrates behavior similar to the input video. And
+we can transfer the learned policy back to the real world.
+For experiments, we focus on table-top manipulation
+tasks with a single robot arm in IsaacGym simula-
+tor(Makoviychuk et al., 2021). We conduct experiments on
+the Something-Something V2 (SSv2) video dataset (Goyal
+et al., 2017), consist of human daily behaviors with diverse
+scenes and language instructions. We reconstruct over 100
+videos on 9 distinct tasks from the dataset. To evaluate
+more complex behaviors, we also utilize three self-recorded
+videos. Significantly, the results indicate the learned policies
+significantly outperform the baselines from previous LLM-
+driven methods. We achieve 88% success rates on average.
+To demonstrate the efficacy of our framework, we (1) train
+a general policy by imitation learning from the simulation
+data collected from the learned policies for generalization
+capabilities, and (2) apply the learned general policy to the
+real robot in a sim2real manner. We find that it can achieve
+75% success rates in simulation from the 10 unseen videos
+with the same behavior while achieving 47% success rates
+on real robot after deployment.
+2. Related Work
+Real2Sim Scene Generation for Robotics Generating real-
+istic and diverse scenes for robotics has recently emerged
+as a significant challenge aimed at addressing data issues
+through simulation. Some researchers have developed
+Real2Sim pipelines for image-to-scene or video-to-scene
+generation. Certain studies (Hsu et al., 2023; Torne et al.,
+2024) focus on constructing digital twins that facilitate the
+transition from the real world to simulation; however, these
+approaches often depend on specific real-world scans or
+extensive human assistance. (Dai et al.) introduces the con-
+cept of digital cousins, while (Chen et al., 2024) employs
+inverse graphics to enhance data diversity. Nevertheless,
+their approach to diversity primarily involves replacing vari-
+ous assets. The lack of task-level diversity hinders the ability
+to capture the distribution of real-world tasks, and the con-
+straints of specific data formats complicate the scalability
+of robotics data. Although Real2Code (Mandi et al., 2024)
+aims to build simulation scenes from images, it focuses on
+articulation parts and requires in-domain code data.
+Scaling up Simulation Tasks Previously, researchers aimed
+to build simulation benchmarks to facilitate scalable skill
+learning and standardized workflows (Li et al., 2023; Gu
+et al., 2023; Srivastava et al., 2022; Nasiriany et al., 2024).
+Most of these benchmarks were constructed manually, mak-
+ing them difficult to scale. Recently, some researchers have
+focused on text-to-scene generation, emphasizing the cre-
+2
+
+===== PAGE 3 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+ation of diverse scenes. Works such as (Deitke et al., 2022;
+Makatura et al., 2023; Liang et al.; Chen et al., 2023) uti-
+lize procedural asset generation or domain randomization,
+while (Jun & Nichol, 2023; Yu et al., 2023a; Poole et al.,
+2022) engage in text-to-3D asset generation. Although these
+approaches can achieve asset-level or scene-level diversity
+in robotic tasks, they fall short in delivering task-level di-
+versity. Gensim (Wang et al., 2023b) attempts to generate
+rich simulation environments and expert demonstrations
+using large language models (LLMs) to achieve task-level
+diversity. However, text-based task generation tends to be
+arbitrary regarding object selection and their relationships,
+limiting its ability to represent the true distribution of tasks
+in the real world. In contrast, our work leverages real-world
+RGB videos to create corresponding simulation tasks that
+better reflect the real-world distributions of tasks and ob-
+jects, facilitating easier scalability due to the abundance and
+accessibility of internet video data.
+Policy Learning via LLMs To enable automatic policy
+learning with high quality, researchers are increasingly turn-
+ing to large language models (LLMs) for assistance. Some
+studies (Liang et al., 2023; Huang et al., 2023a; Lin et al.,
+2023; Wang et al., 2023a) propose generating structured
+code outputs for decision-making problems, most of which
+rely on predefined primitives. Other works (Yu et al., 2023b;
+Ma et al., 2023; Wang et al., 2023c) generate reward func-
+tions using LLMs for reinforcement learning. Neverthe-
+less, Eureka (Ma et al., 2023) requires predefined success
+functions for iterative updates of reward functions, while
+RoboGen (Wang et al., 2023c) selects the highest reward
+as the initial state for the next sub-task, which introduces
+noise due to the variability in the generated reward func-
+tions. In contrast, our work generates success functions
+by leveraging visual prior knowledge from the provided
+videos and updates the reward functions iteratively using a
+Chain-of-Thought (CoT) approach (Wei et al., 2022).
+3. Method
+The proposed framework, Video2Policy, steps further for
+task proposal and policy learning through internet videos, to
+provide diverse and realistic tasks as well as the correspond-
+ing learned policies. It consists of two phases: task scene
+generation and policy learning. In Sec. 3.1, we introduce
+the pipeline for reconstructing scenes from RGB videos.
+Subsequently, in Sec. 3.2, we demonstrate how to generate
+the code for the task and learn policies to solve it. Finally,
+we provide an example of training a generalist policy for
+real-world deployment within our framework in Sec. 3.3.
+3.1. Scene Reconstruction from Videos
+Since the goal of this work is to learn policies from videos
+rather than automatically retarget trajectories, our scene
+reconstruction phase focuses on reconstructing the manip-
+ulated objects along with their relative relationships. To
+master the skill demonstrated in the video, we allow for ran-
+dom positions and orientations of each object in the initial
+states. The steps are shown in Fig. 1: (1) detect and segment
+the manipulated objects in the video using text captions; (2)
+reconstruct object meshes from videos and estimate actual
+sizes of the meshes; (3) perform 6D position tracking for
+each object in the video. Afterward, we obtain a JSON file
+that includes the video and object information.
+Object Grounding We first use Grounding DINO (Liu
+et al., 2023) to detect the manipulated objects in the first
+frame of the video. Since the SSv2 dataset (Goyal et al.,
+2017) provides both video captions and object labels, we
+use these as text prompts for detection. For self-collected
+videos of more challenging behaviors, we provide the video
+captions and object names manually. Afterward, we perform
+video segmentation using the SAM-2 model (Ravi et al.,
+2024). Specifically, we segment the objects in the first
+frame using bounding boxes obtained during detection and
+select five positive pixel points in each object mask for video
+segmentation. This process yields segmented videos that
+contain the masks of the manipulated objects.
+Object Reconstruction With the segmentation masks of
+each object for each frame, we perform mesh reconstruc-
+tion based on these images. Since most internet videos
+are recorded from a single viewpoint, we leverage the In-
+stantMesh model (Xu et al., 2024) to reconstruct the 3D
+meshes, which supports mesh generation from a single im-
+age. Typically, we choose the first frame to reconstruct
+the meshes; however, for those with objects that are sig-
+nificantly occluded in the first frame, we utilize the last
+frame instead. To establish a more realistic size relation-
+ship between objects, we propose a simple and efficient
+size estimation method. We predict the camera intrinsic ma-
+trix K and the depth di,j of the image Ii,j using UniDepth
+(Piccinelli et al., 2024), where i, j are the pixel coordinates.
+Given the masked region M of the object, we can calcu-
+late the maximum distance for the masked region in re-
+ality Dimage: Dimage = max (i1,j1),(i2,j2)∈M ∥p(i1, j1) −
+p(i2, j2)∥, where p(i, j) = K−1 · [x, y, 1]T · di,j. Here p
+is the 3D position of each masked pixel in the camera co-
+ordinate system. We then calculate the maximum distance
+of vertices in the mesh object, denoted as Dmesh. The scale
+ratio ρ for the mesh object is defined as ρ = Dimage/Dmesh.
+The absolute sizes may exhibit some noise due to errors in
+depth estimation, intrinsic estimation, and object occlusion.
+However, the relative size of each object is mostly accurate,
+as Dimage and Dimage are calculated within the same camera
+coordinate system.
+6D Position Tracking of Objects After reconstructing the
+objects, we predict the 6D position of each object throughout
+3
+
+===== PAGE 4 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Videos
+Meshes
+Sim Scene
+Pen T oy car Plate, Lemon Notebook, Bolt
+ White bottle
+ Face wash
+Push right Pick up Move to Drop in front of Tip over Push left
+Figure 2. Some visualization of the tasks generated from SSv2 Video Dataset.
+the video, which will be fed into GPT-4o for code generation.
+We utilize FoundationPose (Wen et al., 2024) in model-
+based setups to estimate the position and orientation of the
+objects. This model takes the object mesh, predicted camera
+intrinsics, and the depth information from each frame as
+inputs. Finally, we automatically generate a URDF file for
+each object based on the mesh file and the calculated scaled
+size. Ablations for the tracking information are in App. A.3.
+3.2. Task Code Generation and Reinforcement Learning
+After extracting the visual information from the video into
+a task JSON file, we can build the task scene in simulation
+and learn policies based on GPT-4o. This process occurs in
+two stages. First, we generate the complete task code, which
+can be executed directly in the Isaac Gym (Makoviychuk
+et al., 2021) environment. Second, inspired by recent work
+on LLM-driven reward function generation, we iteratively
+fine-tune the generated reward function using in-context
+reward reflection (Shinn et al., 2023; Ma et al., 2023; Wang
+et al., 2023a). In contrast to the previous work Eureka (Ma
+et al., 2023), which is the most similar to ours, we generate
+the task codes, including the reward functions, from scratch,
+rather than relying on pre-existing task codes and starting
+reward reflection from manually defined success functions.
+Task Code Generation Inspired by previous work (Ma
+et al., 2023; Wang et al., 2023b;c), we systematically intro-
+duce the pipeline for general task code generation, which
+helps to infer codes by prompting in a well-organized way.
+Notably, the task code consists of six parts: scene informa-
+tion, reset function, success function, observation function,
+observation space function, and reward function. (1) The
+scene information refers to the task scene JSON file created
+from the videos. It contains the task title, video file path,
+video description, and object information, including sizes,
+URDF paths, and tracked 6D position lists. (2) The reset
+function is responsible for positioning the objects according
+to specific spatial relationships in the beginning. (3) The
+success function determines the success state. Notably, both
+the reset and success functions are generated by GPT-4o
+based on the task description, the provided 6D position list,
+and Chain-of-Thoughts examples (Wei et al., 2022). (4)
+Furthermore, we have access to the states of the objects in
+simulation. Thus, we query GPT-4o to determine whether
+additional observations are necessary. Interestingly, we find
+that it can include observations such as the distance between
+the object and the gripper or the normalized velocity to-
+ward the target object. (5) Simultaneously, it calculates the
+correct observation shape for building the neural networks.
+(6) Regarding the reward function, we follow the instruc-
+tions from (Ma et al., 2023) with CoT examples. We write
+a template for task code generation, allowing us to query
+the VLM just once to generate the executable code encom-
+passing all six parts. We generate eight example codes and
+select one by re-checking the correctness, reasonability and
+efficiency from GPT-4o, which is the base code candidate
+for the subsequent in-context reward reflection stage. The
+generated examples are demonstrated in App. A.1 and the
+robustness evaluation results are in App. A.2.
+Reinforcement Learning and Reward Function Iteration
+Given the generated task code, we train policies through
+reinforcement learning under the reward function ˆR and
+success function R0|1. Notably, we assign a high trade-off
+to the success rewards, formulating the training reward func-
+tion as ˆR + λR0|1, λ = 100. Moreover, following the ap-
+proach in Eureka (Ma et al., 2023), we apply the in-context
+reward reflection to design the reward functions iteratively
+using GPT-4o. Each time, we sample N = 8 different re-
+ward functions for training policies and collect the training
+and evaluation logs. We then select the best function from
+the previous iteration and generate new reward functions
+based on these logs, along with specific instructions and
+CoT examples. For example, in addition to providing good
+examples from previous tasks, we prioritize training outputs
+where the accumulated rewards for successful trajectories
+exceed those for failed ones.
+3.3. Sim2Real Policy Learning
+As witnessed by the recent success of policy learning from
+large-scale datasets with certain formats (Padalkar et al.,
+2023; Reed et al., 2022; Team et al., 2024; Brohan et al.,
+4
+
+===== PAGE 5 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Figure 3. Examples of the Segmentation Mask Observation between the simulation and the real, which can better bridge the sim2real gap.
+2023), we want to investigate how to learn a general policy
+from the internet videos, which directly outputs the exe-
+cutable actions of the robot rather than the un-executable
+future videos (Du et al., 2024; Qin et al., 2023) or language
+tokens (Liang et al., 2023; Brohan et al., 2023). We con-
+sider our Video2Policy a data engine to generate successful
+policies from internet videos. Then we can acquire expert
+trajectories in simulation, which match the video behavior.
+Notably, those expert trajectories can be any format we want,
+such as states, 2D images, or 3D images. In this work, we
+choose RGB image observation. We train RL policies from
+the videos and collect the successful trajectories from the
+learned policies. Afterward, we use imitation learning to
+learn the general policy from the collected dataset by behav-
+ior cloning. Finally, we transfer the learned policy to the
+real world. To bridge the gap between simulation and real,
+we apply some domain randomization in data collection and
+take the segmentation map as the input for deployment.
+4. Experiments
+In this section, we present detailed evaluations of the pro-
+posed Video2Policy framework on internet video datasets
+about manipulations. Specifically, the experiments are de-
+signed to answer the following questions: ( a) How does
+the generated scene from the video look like, including the
+objects and visual informations, in Sec. 4.1. b) How does
+the policy trained under our framework perform compared
+to the videos and the baselines, in Sec. 4.1. (c) What is the
+performance of the general policy learned from diverse inter-
+net videos, and can it generalize to novel scenes, in Sec. 4.2.
+(d) How does the general policy perform by sim2real back,
+in Sec. 4.3. (e) What affects the proposed Video2Policy
+framework most for policy learning, in Sec. 4.4.
+Experimental Setup We use the Issac Gym (Makoviychuk
+et al., 2021) as the simulation engine for all the experiments,
+which is commonly used in robotics tasks due to the ad-
+vantages of efficient computing and highly realistic physics.
+We focus on table manipulation tasks, and the objects will
+randomly reset on the table in the beginning. The horizon
+of the tasks is set to 300 and the parallel environments are
+8192, equally. For each task, we average success rates over
+10 evaluation episodes across 3 runs with different seeds.
+Video Data Source To reconstruct scenes from internet
+RGB videos, we choose the Something Something V2
+(SSv2) dataset (Goyal et al., 2017), a common and diverse
+video dataset for the robotics community. It includes diverse
+behaviors concerning manipulating something with some-
+thing by human hands. To further investigate the ability of
+our framework on more complex objects or behaviors, we
+record three in-the-wild videos of different behaviors by
+ourselves. Notably, all the videos we use in the experiment
+are 3 channels with RGB only, with the highest accessibility.
+For the video quality, the small motion of the camera is
+tolerated, and we scale the resolution to 1024.
+Scene Generation As mentioned in Sec. 3.1, we do 6D
+position tracking for all the objects. Considering that we
+randomize the initial states of all the objects, we only feed
+the 6D pos from the first frame and the final frame into
+the prompts. It is reasonable in most tasks because those
+two frames are significant to infer the relationship among
+objects. Even if this simplification will miss the motion
+information for some behavior, e.g. throwing, we also pro-
+vide the task description to design the reward function so
+that the LLM will generate the velocity reward components.
+Moreover, we explicitly calculate the difference between
+the 6D pos and feed the information into the LLM to think
+about the success function. For most of the SSv2 videos
+of a single object, there are severe occlusions, making it
+difficult to reconstruct the mesh asset. We manually choose
+the first frame or the last frame to reconstruct the mesh and
+predict the 6D position in the same pipeline. We generate
+the task code in a curriculum manner (Ma et al., 2023; Wang
+et al., 2023b) after obtaining the visual information. From
+the beginning, we provide the example code of reach a
+block and grasp a block . Then we will add the suc-
+cessfully generated task examples into the task pool for the
+next one. Finally, it can even learn to use the direction ve-
+locity reward for dynamic tasks and resolve them. Some
+demos for the generated tasks are in Fig. 2.
+Reinforcement Learning For the policy learning, we
+choose the PPO (Schulman et al., 2017) algorithm in a well-
+tuned implementation codebase (Makoviichuk & Makoviy-
+chuk, 2021; Ma et al., 2023). We share the same param-
+eters recommended in the codebase across all tasks and
+all baseliens. As for the evaluation metric, we write the
+ground-truth success function for each generated task. Un-
+like Eureka (Ma et al., 2023), we do not allow access to the
+evaluation metric during training, and we manually evaluate
+the results for the final models. For SSv2 dataset, we make
+5
+
+===== PAGE 6 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Table 1. Results of Learned Policies for Videos(3 seeds) . The mean ± std of the success rates are shown in the table. Our method
+outperforms the other baselines to a degree and achieves smaller variance in general.
+Task (Succ.) Code-as-Policy RoboGen Eureka Video2Policy
+single object in SSv2 dataset
+Push sth. left 0.17 ± 0.13 0.93 ± 0.05 1.00 ± 0.00 1.00 ± 0.00
+Push sth. right 0.75 ± 0.12 1.00 ± 0.00 1.00 ± 0.00 1.00 ± 0.00
+Lift up sth. 0.33 ± 0.21 0.28 ± 0.09 0.83 ± 0.13 0.93 ± 0.05
+Tip sth. over 1.00 ± 0.00 0.97 ± 0.05 0.67 ± 0.47 1.00 ± 0.00
+multiple objects in SSv2 dataset
+Cover sth. with sth. 0.00 ± 0.00 0.00 ± 0.00 0.00 ± 0.00 0.07 ± 0.05
+Uncover sth. from sth. 0.10 ± 0.08 0.67 ± 0.26 0.63 ± 0.38 0.97 ± 0.05
+Push sth. with sth. 0.03 ± 0.05 0.03 ± 0.05 0.47 ± 0.38 0.43 ± 0.40
+Push sth. next to sth. 0.80 ± 0.16 0.23 ± 0.05 0.83 ± 0.12 1.00 ± 0.00
+Drop sth. in front of sth. 0.53 ± 0.31 0.37 ± 0.09 0.87 ± 0.17 0.93 ± 0.05
+hard motions in from self-collected videos
+Insert Fork into Container 0.07 ± 0.05 0.27 ± 0.38 0.57 ± 0.40 0.93 ± 0.05
+Sliding Remoter to Mouse 0.00 ± 0.00 0.53 ± 0.12 0.87 ± 0.05 0.97 ± 0.05
+Throw Garlic into Bowl. 0.00 ± 0.00 0.03 ± 0.05 0.37 ± 0.29 0.70 ± 0.36
+A verage 0.34 0.45 0.71 0.88
+5 iterations and sample 8 reward functions at each iteration
+during reinforcement learning. In our collected videos, we
+make 8 iterations and sample 8 reward functions.
+4.1. Policy Learning from Videos
+Policy Learning Baselines Since there is few works trans-
+forming the internet RGB videos into policies for the task,
+we focus on the policy learning part in the experiments. We
+benchmark our method against the following baselines. (1)
+Code-as-Policy (CoP) (Liang et al., 2023), which queries
+the LLM with all the states in the environment to write the
+executable code for the robot. To ensure better performance
+of CoP, we use the close-loop control and regenerate code
+policies every 50 steps. (2) RoboGen, which does not re-
+quire a success function and learns without reward reflection
+iteration. (3) Eureka, which generates code for both the re-
+ward and the success function using an LLM and does not
+use video information. To make fair comparisons, we use
+the same object meshes and task codes generated from the
+videos for all the baselines.
+Performance Analysis of Learned Policies We compare
+the performance of our method with the above baselines
+on 9 tasks generated from SSv2 dataset and 3 harder tasks
+collected by ourselves, as shown in Tab. 1. We find that the
+proposed Video2Policy method outperforms the baseline
+in most tasks. RoboGen (Wang et al., 2023c) and Eureka
+(Ma et al., 2023) achieve comparable results to ours in the
+videos of a single object. However, for multiple objects,
+the performance of RoboGen drops a lot, while the Eureka
+has much larger variances during training. Moreover, for
+harder tasks from self-collected videos, including the non-
+convex object manipulation and dynamic tasks, the three
+baselines perform much worse, especially for the CoP and
+RoboGen. CoP fails in all cases because the script policy
+receives feedback from the environment less frequently and
+cannot control the speed of the object. For example, the task
+throw garlic into bowl will reset the bowl into
+some place where the agent cannot reach. However, CoP
+can only pick and place into a precise position, which fails
+in the throwing motion. Moreover, Fig. 4 demonstrates that
+our method significantly outperforms the other baselines
+across multiple iterations.
+1 2 3 4 5 6 7 8
+Reward Iteration
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9Success Rate
+RoboGen
+Video2Policy w.o. Evolution (16 samples)
+Video2Policy
+Eureka
+Figure 4. V2P achieves better performance across iteration.
+4.2. Policy Generalization Analysis from diverse videos
+To further demonstrate the scalability of our framework, we
+target training a general policy from diverse videos. As
+mentioned in Sec. 3.3, we regard the Video2Policy as a
+data engine to generate expert trajectories in simulation. To
+validate the generalization ability across unseen videos, we
+6
+
+===== PAGE 7 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+CoP BC-CoP BC-V2P
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8Success Rate
+Pen (Novel shape)
+CoP BC-CoP BC-V2P
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Success Rate
+Pencil (Novel shape)
+CoP BC-CoP BC-V2P
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6Success Rate
+Hair Comb (Novel shape)
+CoP BC-CoP BC-V2P
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8Success Rate
+Phone (Novel shape)
+CoP BC-CoP BC-V2P
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7Success Rate
+Plastic Spoon (Novel shape)
+CoP BC-CoP BC-V2P
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8Success Rate
+Trimmer (Unseen Category)
+CoP BC-CoP BC-V2P
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25Success Rate
+Truck Toy (Unseen Category)
+CoP BC-CoP BC-V2P
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Success Rate
+Jenga Block (Unseen Category)
+CoP BC-CoP BC-V2P
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Success Rate
+Face Wash (Unseen Category)
+CoP BC-CoP BC-V2P
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7Success Rate
+Ladle (Unseen Category)
+Figure 5. Performance of the trained general policy on 10 unseen task instances. BC-V2P outperforms BC-CoP on 9 of 10 significantly.
+focus on one single behavior, lifting up. Specifically, we
+sample 100 videos concerning the lifting behavior from
+SSv2 dataset, generate the scenes, and train policies for the
+corresponding task. Afterward, we collect 100 successful
+trajectories from each policy model, including the 256 ×
+256 size of RGB image observation and the 7-dim actions.
+Then we train an image-based policy model by imitation
+learning from the collected trajectories. Finally, we sam-
+ple another 10 different lifting videos and evaluate the
+performance on those tasks with novel objects.
+Training Details We choose Behavior Cloning (BC) to learn
+the general policy. For the model architecture, we apply the
+pre-trained Resnet18 (He et al., 2016) as the backbone to
+extract features and stack 2 frames as observations. Then
+a policy head is built in a 3-layer MLP with hidden states
+of 512 dim. Additionally, the policies are trained on the
+collected trajectories for 30 epochs with a batch size of 1024.
+The learning rate of the policy head is 3e-4, while set to
+3e-5 for the Resnet backbone. For evaluation, we evaluate
+the final checkpoint on the 10 lifting tasks for 3 seeds,
+and we average the results on 10 trajectories for each seed.
+The evaluation tasks include 5 objects with novel shapes as
+well as novel textures, and 5 objects with unseen categories.
+Baseline of General Policy For general policies, we con-
+sider the proposed Video2Policy as a novel data engine for
+expert trajectory collection. Therefore, other data engines
+are the baseline, which can generate successful trajectories
+in our reconstructed scenes. We compare the following mod-
+els: (1) Code-as-Policy (CoP), which can be applied to the
+novel tasks directly with state input instead of images; (2)
+BC-CoP, which trains the BC general policy from the data
+collected by CoP; (3) BC-V2P, same as BC-CoP but using
+the data collected by V2P. The CoP baseline demonstrates
+how well the state-based general policy can be, while the lat-
+ter BC-CoP and BC-V2P results illustrate the performance
+of the general policy under different data engines.
+10 20 30 40 50 60 70 80 90 100
+Number of Training Tasks
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9Success Rate
+0.13
+0.39
+0.45
+0.55 0.60
+0.64 0.65 0.69
+0.74 0.75
+Success Rates Across 10 Novel Tasks
+Figure 6. Scalability of the general policy model (BC-V2P) to-
+wards the number of training tasks on lifting behavior.
+Generalization to Unseen Videos The performances of
+the models are shown in Fig. 5. After training on 100
+task instances, our BC-V2P model works on all the novel
+tasks and achieves remarkable generalization performance,
+marked in red. Specifically, the average success rate reaches
+75%, while CoP is 32% and the BC-CoP is 26%. It indicates
+that our proposed Video2Policy framework can obtain more
+informative policy priors from the videos. Notably, the
+CoP results are based on states and the variances from CoP
+policies are larger than those from V2P policies. And the
+model performs worse on the objects with unseen categories
+compared to the objects with novel shapes.
+Scalability Analysis Furthermore, it is significant to inves-
+tigate the scalability of our framework towards the number
+of generated tasks from videos. We analyze it by training
+the general policy on N ∈ { 10, 20, 30, ..., 100} tasks and
+evaluate the same 10 evaluation tasks, shown in Fig. 6.
+Overall, increasing the number of videos continues to im-
+prove the performance of the BC-V2P model. Note that
+current real2sim methods only use a few scenes such as 6
+scenes (Torne et al., 2024). In contrast, our method can
+leverage large amounts of scenes and learn policies.
+7
+
+===== PAGE 8 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Table 2. The success rates of the learned policy forlifting tasks
+on real robots, with 72% success rate in simulation.
+Mouse Cup Bread Average
+Succ. 0.50 0.40 0.50 0.47
+4.3. Sim2real for the learned general policy
+We also conduct sim2real experiments. Specifically, fol-
+lowing Sec. 4.2, we collect 200 trajectories from each re-
+constructed scene in simulation for 100 lifting tasks.
+Then we train a policy model via imitation learning and
+deploy the policy in the real world. Moreover, the object’s
+position varies within a 10 cm range. The image input had a
+resolution of 256x256. In terms of the setup, we use Franka
+robotic arms, Robotiq grippers, and Stereolabs cameras. We
+evaluate the performance of the policy towards lifting a
+mouse, a cup, and a piece of bread. Notably, while there are
+some mouse and bottle objects in the simulation, the bread
+is absent in the collected simulation dataset and is soft. To
+alleviate the sim-to-real gap, we employ two strategies:
+Input Representation and Network Architecture. We
+take as input the segmentation masks of the image, the
+robot’s end-effector (EEF) state, and the gripper state. SAM-
+2 is adopted for segmentation, where the pixel position of the
+target object is provided manually as input in the first frame,
+shown in Fig. 3. We stack 2 frames and add an additional
+multi-layer perceptron (MLP) layer to map the robot state
+into a 256-dimensional feature vector. Furthermore, the
+rotation component of the action is scaled by a factor of 0.2.
+Domain Randomization. During data collection in the
+simulation, randomization is applied to the actions with
+noise levels of 0.02 and a random delay of 0.01–0.02 sec-
+onds. Moreover, the physical properties of the object, such
+as size and weight, are also randomized. We ensure consis-
+tency between the camera poses in sim and real.
+Here the general lifting policy achieves a success rate
+of 72% across 10 novel objects in simulation. The sim2real
+results are as shown in Tab. 2. Compared to the 72% success
+rate in simulation, it achieves 47% success rate in the real
+world. It proves the efficacy of our pipeline, which builds
+the pipeline of internet videos to policies. We notice that
+gripping slippery objects, such as a cup, pose challenges
+for the robot, resulting in a relatively low success rate. For
+the bread, the task was relatively easier despite the object
+being unseen in the simulation. This can be attributed to the
+segmentation mask observation and the bread’s relatively
+large surface area, which facilitates successful manipulation.
+Overall, these experiments demonstrate that the general
+policy trained in simulation possesses effective sim-to-real
+transfer capabilities. Additionally, the results highlight the
+potential of the proposed Video2Policy pipeline, underscor-
+Table 3. Ablation Results toward the visual information, success
+function picking, reward function iteration, and reward function
+sampling. Removing any component results in performance drop.
+Task (Succ.) A vg.
+Video2Policy (V2P) 0.87
+V2P w.o. visual information 0.75
+V2P w.o. success picking 0.57
+V2P w.o. iterative reward designs 0.48
+V2P w.o. multiple reward samples 0.51
+ing its effectiveness in enabling good performance, scalabil-
+ity, and deployment in real-world scenarios. The videos of
+the robot are attached in supplementary materials.
+4.4. Ablation Study
+Compared to the previous works on LLM-driven RL (Ma
+et al., 2023; Wang et al., 2023c), we apply the visual infor-
+mation and more reasoning from VLMs.
+Ablation of Code Generation Components Here, we ab-
+late the results of removing each part in the code generation
+as follows: (1) V2P w.o. visual information, where only the
+video caption is provided to generate the codes; (2) V2P
+w.o. success picking, where we do not pick the best success
+function by sampling 8 different success functions; (3) V2P
+w.o. iterative reward designs, where we do not apply the it-
+erative reward reflection to fine-tuning the reward functions;
+(4) V2P w.o. multiple reward samples, where we only train
+1 example of the reward function instead of 8 samples. The
+results are on the Tab. 3. It will encounter a performance
+drop without any part. The most significant one can be
+the iterative reward reflection component, which finetunes
+the reward function based on the previous training results.
+Additionally, w.o. the multiple reward samples and w.o.
+success picking have larger variances than the others. With
+those techniques, we achieve better performance than the
+previous LLM-driven methods (Ma et al., 2023; Wang et al.,
+2023c). We also make ablations about the generated success
+function, reset function, tracking prompts and hallucination
+issues in App. A.3.
+Moreover, we conduct experiments concerning the robust-
+ness analysis for each component and performance analysis
+for iterative generation in App. A.2.
+5. Discussion
+We have proposed Video2Policy, a pipeline for generating
+simulated tasks from human videos. We show that our
+design enables us to effectively learn from human videos
+and generate high quality data. As such, it is bottlenecked by
+the quality of these models, particularly mesh reconstruction
+and reward code generation. However, as these foundation
+8
+
+===== PAGE 9 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+models continue to improve we expect the performance of
+our method to improve as well. Nevertheless, our generated
+data can be used to train a general visuomotor policy that
+generalizes to unseen tasks and can be applied in the real.
+We believe this is a step towards generalist robotic policies
+that can perform a wide range of tasks similar to the wide
+range of everyday human behavior.
+Acknowledgements
+This work is also supported by the Ministry of Science and
+Technology of the People´s Republic of China, the 2030
+Innovation Megaprojects ”Program on New Generation Ar-
+tificial Intelligence” (Grant No. 2021AAA0150000), and
+supported by the National Key R&D Program of China
+(2022ZD0161700). This work was done when Weirui Ye
+visited UC Berkeley.
+Impact Statement
+This paper presents work whose goal is to advance the field
+of Machine Learning. There are many potential societal
+consequences of our work, none which we feel must be
+specifically highlighted here
+References
+Achiam, J., Adler, S., Agarwal, S., Ahmad, L., Akkaya, I.,
+Aleman, F. L., Almeida, D., Altenschmidt, J., Altman, S.,
+Anadkat, S., et al. Gpt-4 technical report. arXiv preprint
+arXiv:2303.08774, 2023.
+Andrychowicz, O. M., Baker, B., Chociej, M., Jozefowicz,
+R., McGrew, B., Pachocki, J., Petron, A., Plappert, M.,
+Powell, G., Ray, A., et al. Learning dexterous in-hand
+manipulation. The International Journal of Robotics
+Research, 39(1):3–20, 2020.
+Brohan, A., Chebotar, Y ., Finn, C., Hausman, K., Herzog,
+A., Ho, D., Ibarz, J., Irpan, A., Jang, E., Julian, R., et al.
+Do as i can, not as i say: Grounding language in robotic
+affordances. In Conference on robot learning, pp. 287–
+318. PMLR, 2023.
+Chen, Z., Kiami, S., Gupta, A., and Kumar, V . Genaug:
+Retargeting behaviors to unseen situations via generative
+augmentation. arXiv preprint arXiv:2302.06671, 2023.
+Chen, Z., Walsman, A., Memmel, M., Mo, K., Fang, A.,
+Vemuri, K., Wu, A., Fox, D., and Gupta, A. Urd-
+former: A pipeline for constructing articulated simulation
+environments from real-world images. arXiv preprint
+arXiv:2405.11656, 2024.
+Dai, T., Wong, J., Jiang, Y ., Wang, C., Gokmen, C., Zhang,
+R., Wu, J., and Fei-Fei, L. Acdc: Automated creation of
+digital cousins for robust policy learning. In 8th Annual
+Conference on Robot Learning.
+Deitke, M., VanderBilt, E., Herrasti, A., Weihs, L., Ehsani,
+K., Salvador, J., Han, W., Kolve, E., Kembhavi, A., and
+Mottaghi, R. Procthor: Large-scale embodied ai using
+procedural generation. Advances in Neural Information
+Processing Systems, 35:5982–5994, 2022.
+Du, Y ., Yang, S., Dai, B., Dai, H., Nachum, O., Tenenbaum,
+J., Schuurmans, D., and Abbeel, P. Learning universal
+policies via text-guided video generation. Advances in
+Neural Information Processing Systems, 36, 2024.
+Goyal, R., Ebrahimi Kahou, S., Michalski, V ., Materzynska,
+J., Westphal, S., Kim, H., Haenel, V ., Fruend, I., Yianilos,
+P., Mueller-Freitag, M., et al. The” something something”
+video database for learning and evaluating visual com-
+mon sense. In Proceedings of the IEEE international
+conference on computer vision, pp. 5842–5850, 2017.
+Gu, J., Xiang, F., Li, X., Ling, Z., Liu, X., Mu, T., Tang,
+Y ., Tao, S., Wei, X., Yao, Y ., et al. Maniskill2: A unified
+benchmark for generalizable manipulation skills. arXiv
+preprint arXiv:2302.04659, 2023.
+Hafner, D., Pasukonis, J., Ba, J., and Lillicrap, T. Mastering
+diverse domains through world models. arXiv preprint
+arXiv:2301.04104, 2023.
+He, K., Zhang, X., Ren, S., and Sun, J. Deep residual learn-
+ing for image recognition. In Proceedings of the IEEE
+conference on computer vision and pattern recognition ,
+pp. 770–778, 2016.
+Hsu, C.-C., Jiang, Z., and Zhu, Y . Ditto in the house: Build-
+ing articulation models of indoor scenes through inter-
+active perception. In 2023 IEEE International Confer-
+ence on Robotics and Automation (ICRA), pp. 3933–3939.
+IEEE, 2023.
+Huang, S., Jiang, Z., Dong, H., Qiao, Y ., Gao, P., and Li,
+H. Instruct2act: Mapping multi-modality instructions to
+robotic actions with large language model. arXiv preprint
+arXiv:2305.11176, 2023a.
+Huang, W., Wang, C., Zhang, R., Li, Y ., Wu, J., and Fei-Fei,
+L. V oxposer: Composable 3d value maps for robotic
+manipulation with language models. arXiv preprint
+arXiv:2307.05973, 2023b.
+Hwangbo, J., Lee, J., Dosovitskiy, A., Bellicoso, D., Tsou-
+nis, V ., Koltun, V ., and Hutter, M. Learning agile and
+dynamic motor skills for legged robots. Science Robotics,
+4(26):eaau5872, 2019.
+Jun, H. and Nichol, A. Shap-e: Generating conditional
+3d implicit functions. arXiv preprint arXiv:2305.02463,
+2023.
+9
+
+===== PAGE 10 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Li, C., Zhang, R., Wong, J., Gokmen, C., Srivastava, S.,
+Mart´ın-Mart´ın, R., Wang, C., Levine, G., Lingelbach, M.,
+Sun, J., et al. Behavior-1k: A benchmark for embodied ai
+with 1,000 everyday activities and realistic simulation. In
+Conference on Robot Learning, pp. 80–93. PMLR, 2023.
+Liang, J., Huang, W., Xia, F., Xu, P., Hausman, K., Ichter, B.,
+Florence, P., and Zeng, A. Code as policies: Language
+model programs for embodied control. In 2023 IEEE
+International Conference on Robotics and Automation
+(ICRA), pp. 9493–9500. IEEE, 2023.
+Liang, W., Wang, S., Wang, H.-J., Ma, Y . J., Bastani, O.,
+and Jayaraman, D. Environment curriculum generation
+via large language models. In 8th Annual Conference on
+Robot Learning.
+Lin, K., Agia, C., Migimatsu, T., Pavone, M., and Bohg,
+J. Text2motion: From natural language instructions to
+feasible plans. Autonomous Robots, 47(8):1345–1365,
+2023.
+Liu, S., Zeng, Z., Ren, T., Li, F., Zhang, H., Yang, J., Li,
+C., Yang, J., Su, H., Zhu, J., et al. Grounding dino:
+Marrying dino with grounded pre-training for open-set
+object detection. arXiv preprint arXiv:2303.05499, 2023.
+Ma, Y . J., Liang, W., Wang, G., Huang, D.-A., Bastani, O.,
+Jayaraman, D., Zhu, Y ., Fan, L., and Anandkumar, A.
+Eureka: Human-level reward design via coding large lan-
+guage models. arXiv preprint arXiv:2310.12931, 2023.
+Makatura, L., Foshey, M., Wang, B., H¨ahnLein, F., Ma, P.,
+Deng, B., Tjandrasuwita, M., Spielberg, A., Owens, C. E.,
+Chen, P. Y ., et al. How can large language models help
+humans in design and manufacturing? arXiv preprint
+arXiv:2307.14377, 2023.
+Makoviichuk, D. and Makoviychuk, V . rl-games:
+A high-performance framework for reinforcement
+learning. https://github.com/Denys88/rl_
+games, May 2021.
+Makoviychuk, V ., Wawrzyniak, L., Guo, Y ., Lu, M., Storey,
+K., Macklin, M., Hoeller, D., Rudin, N., Allshire, A.,
+Handa, A., et al. Isaac gym: High performance gpu-based
+physics simulation for robot learning. arXiv preprint
+arXiv:2108.10470, 2021.
+Mandi, Z., Weng, Y ., Bauer, D., and Song, S. Real2code:
+Reconstruct articulated objects via code generation.arXiv
+preprint arXiv:2406.08474, 2024.
+Nasiriany, S., Maddukuri, A., Zhang, L., Parikh, A., Lo, A.,
+Joshi, A., Mandlekar, A., and Zhu, Y . Robocasa: Large-
+scale simulation of everyday tasks for generalist robots.
+arXiv preprint arXiv:2406.02523, 2024.
+Padalkar, A., Pooley, A., Jain, A., Bewley, A., Herzog, A.,
+Irpan, A., Khazatsky, A., Rai, A., Singh, A., Brohan, A.,
+et al. Open x-embodiment: Robotic learning datasets and
+rt-x models. arXiv preprint arXiv:2310.08864, 2023.
+Piccinelli, L., Yang, Y .-H., Sakaridis, C., Segu, M., Li, S.,
+Van Gool, L., and Yu, F. Unidepth: Universal monocular
+metric depth estimation. In Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition ,
+pp. 10106–10116, 2024.
+Poole, B., Jain, A., Barron, J. T., and Mildenhall, B. Dream-
+fusion: Text-to-3d using 2d diffusion. arXiv preprint
+arXiv:2209.14988, 2022.
+Qin, C., Zhang, S., Yu, N., Feng, Y ., Yang, X., Zhou,
+Y ., Wang, H., Niebles, J. C., Xiong, C., Savarese, S.,
+et al. Unicontrol: A unified diffusion model for con-
+trollable visual generation in the wild. arXiv preprint
+arXiv:2305.11147, 2023.
+Ravi, N., Gabeur, V ., Hu, Y .-T., Hu, R., Ryali, C., Ma, T.,
+Khedr, H., R ¨adle, R., Rolland, C., Gustafson, L., et al.
+Sam 2: Segment anything in images and videos. arXiv
+preprint arXiv:2408.00714, 2024.
+Reed, S., Zolna, K., Parisotto, E., Colmenarejo, S. G.,
+Novikov, A., Barth-Maron, G., Gimenez, M., Sulsky,
+Y ., Kay, J., Springenberg, J. T., et al. A generalist agent.
+arXiv preprint arXiv:2205.06175, 2022.
+Roziere, B., Gehring, J., Gloeckle, F., Sootla, S., Gat, I.,
+Tan, X. E., Adi, Y ., Liu, J., Sauvestre, R., Remez, T., et al.
+Code llama: Open foundation models for code. arXiv
+preprint arXiv:2308.12950, 2023.
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and
+Klimov, O. Proximal policy optimization algorithms.
+arXiv preprint arXiv:1707.06347, 2017.
+Shinn, N., Labash, B., and Gopinath, A. Reflexion: an au-
+tonomous agent with dynamic memory and self-reflection.
+arXiv preprint arXiv:2303.11366, 2(5):9, 2023.
+Springenberg, J. T., Abdolmaleki, A., Zhang, J., Groth, O.,
+Bloesch, M., Lampe, T., Brakel, P., Bechtle, S., Kap-
+turowski, S., Hafner, R., et al. Offline actor-critic rein-
+forcement learning scales to large models. arXiv preprint
+arXiv:2402.05546, 2024.
+Srivastava, S., Li, C., Lingelbach, M., Mart ´ın-Mart´ın, R.,
+Xia, F., Vainio, K. E., Lian, Z., Gokmen, C., Buch, S., Liu,
+K., et al. Behavior: Benchmark for everyday household
+activities in virtual, interactive, and ecological environ-
+ments. In Conference on robot learning , pp. 477–490.
+PMLR, 2022.
+10
+
+===== PAGE 11 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Team, O. M., Ghosh, D., Walke, H., Pertsch, K., Black,
+K., Mees, O., Dasari, S., Hejna, J., Kreiman, T., Xu, C.,
+et al. Octo: An open-source generalist robot policy. arXiv
+preprint arXiv:2405.12213, 2024.
+Torne, M., Simeonov, A., Li, Z., Chan, A., Chen, T., Gupta,
+A., and Agrawal, P. Reconciling reality through simula-
+tion: A real-to-sim-to-real approach for robust manipula-
+tion. arXiv preprint arXiv:2403.03949, 2024.
+Wang, G., Xie, Y ., Jiang, Y ., Mandlekar, A., Xiao, C., Zhu,
+Y ., Fan, L., and Anandkumar, A. V oyager: An open-
+ended embodied agent with large language models. arXiv
+preprint arXiv:2305.16291, 2023a.
+Wang, L., Ling, Y ., Yuan, Z., Shridhar, M., Bao, C., Qin,
+Y ., Wang, B., Xu, H., and Wang, X. Gensim: Generating
+robotic simulation tasks via large language models. arXiv
+preprint arXiv:2310.01361, 2023b.
+Wang, S., Liu, S., Ye, W., You, J., and Gao, Y . Efficientzero
+v2: Mastering discrete and continuous control with lim-
+ited data. arXiv preprint arXiv:2403.00564, 2024.
+Wang, Y ., Xian, Z., Chen, F., Wang, T.-H., Wang, Y ., Fragki-
+adaki, K., Erickson, Z., Held, D., and Gan, C. Robo-
+gen: Towards unleashing infinite data for automated
+robot learning via generative simulation. arXiv preprint
+arXiv:2311.01455, 2023c.
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi,
+E., Le, Q. V ., Zhou, D., et al. Chain-of-thought prompting
+elicits reasoning in large language models. Advances in
+neural information processing systems, 35:24824–24837,
+2022.
+Wen, B., Yang, W., Kautz, J., and Birchfield, S. Foun-
+dationpose: Unified 6d pose estimation and tracking of
+novel objects. In Proceedings of the IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition , pp.
+17868–17879, 2024.
+Xu, J., Cheng, W., Gao, Y ., Wang, X., Gao, S., and Shan,
+Y . Instantmesh: Efficient 3d mesh generation from a sin-
+gle image with sparse-view large reconstruction models.
+arXiv preprint arXiv:2404.07191, 2024.
+Ye, W., Liu, S., Kurutach, T., Abbeel, P., and Gao, Y . Mas-
+tering atari games with limited data. Advances in neural
+information processing systems, 34:25476–25488, 2021.
+Yu, T., Xiao, T., Stone, A., Tompson, J., Brohan, A., Wang,
+S., Singh, J., Tan, C., Peralta, J., Ichter, B., et al. Scaling
+robot learning with semantically imagined experience.
+arXiv preprint arXiv:2302.11550, 2023a.
+Yu, W., Gileadi, N., Fu, C., Kirmani, S., Lee, K.-H., Are-
+nas, M. G., Chiang, H.-T. L., Erez, T., Hasenclever, L.,
+Humplik, J., et al. Language to rewards for robotic skill
+synthesis. arXiv preprint arXiv:2306.08647, 2023b.
+11
+
+===== PAGE 12 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+A. Appendix
+A.1. Implementation Details of Code Generation
+Examples of Generated Codes To further illustrate the generated codes described in Sec. 3.2, we take the task insert
+fork into storage as an example, shown in Fig. 7. We provide detailed prompts and examples to inform the GPT-4o
+for code generation. In the beginning, we generate 8 code samples and then leverage GPT-4o to select the most reasonable
+one as the base code. Afterward, we perform iterations for the reward function part, during which only the reward function
+code is required to generate. For each iteration, we learn RL policies under the N different reward functions and select the
+one with the highest success rates as the base code for the next iteration. Noticed that the VLM can add some states such as
+dist to fork and change the observation space automatically.
+...
+from factory.tasks.task import Task
+...
+scene_info = {’task_class_name’: ..., ’objects’: ...}
+...
+class InsertForkIntoStorageBox(Task):
+"""
+insert fork into storage box
+"""
+def __init__(self, envs, urdf_assets_root) -> None:
+super().__init__(envs, urdf_assets_root, scene_info)
+self.task_description = "insert fork into storage box"
+def reset_objects_states(self, env_ids):
+return super().reset_objects_states(env_ids)
+def compute_observation_key(self, states):
+obs_keys = super().compute_observation_key(states)
+# Add distance observation between the end-effector and the fork
+dist_to_fork = torch.norm(states["fork_pos"] - states["eef_pos"], dim=-1)
+states["dist_to_fork"] = dist_to_fork
+obs_keys.append("dist_to_fork")
+# Add distance observation between the fork and the storage box
+dist_fork_to_box = torch.norm(states["fork_pos"] - states["storage_box_pos"], dim=-1)
+states["dist_fork_to_box"] = dist_fork_to_box
+obs_keys.append("dist_fork_to_box")
+return obs_keys
+def get_observation_space(self):
+obs_space = super().get_observation_space()
+# Increase the observation space by the number of new observations added
+return obs_space + 2
+def compute_success(self, states):
+# the fork in the storage
+# xy position of the fork is within the storage box
+# z position of the fork is within the storage box
+xy_distance = torch.norm(states["fork_pos"][:, :2] - states["storage_box_pos"][:, :2], dim=-1)
+...
+# fork should be inside the storage box’s boundary in Z-axis
+z_condition = (lower_z_of_fork < upper_z_of_box) & (upper_z_of_fork > lower_z_of_box)
+# fork should be inside the storage box’s boundary in XY-axis
+xy_condition = xy_distance < 0.01
+success = z_condition & xy_condition
+return success
+def compute_reward(self, actions, states):
+return reward_function(actions, states)
+# REWARD FUNCTION
+@torch.jit.script
+def reward_function(actions, states):
+...
+Figure 7. An example of the generated code for the task Insert.
+Examples of Code Evolutions We provide examples of modifying the reward function based on the reward logs. During
+reward iterations, we provide examples of how humans adapt and refine the reward functions. We add the logs of each reward
+component during training as prompts for the next iteration. They can be categorized into two groups: from successful and
+failure trajectories. It allows the GPT-4o to identify which reward components are most significant. If the training results in
+failure without any successful outcomes, we will prompt GPT-4o to redesign the reward function to improve performance
+and outcomes. The analysis example by the GPT-4o is in Fig. 9, and the generated reward function example is in Fig. 8.
+12
+
+===== PAGE 13 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+### Improved Reward Function
+Based on the analysis and suggestions, here’s an improved reward function:
+@torch.jit.script
+def reward_function(actions, states):
+# type: (Tensor, Dict[str, Tensor]) -> Tuple[Tensor, Dict[str, torch.Tensor]]
+"""
+# Chain of Thoughts for reward designs:
+1. Grasp the garlic.
+2. Throw the garlic towards the bowl.
+3. Ensure the garlic reaches the bowl.
+# Reward Components:
+1. The distance between the gripper and the garlic.
+2. The garlic’s distance to the bowl.
+3. The velocity of the garlic towards the bowl.
+4. The final position of the garlic being inside the bowl.
+"""
+batch_size = states[’eef_pos’].shape[0]
+rewards = torch.zeros(batch_size, device=states[’eef_pos’].device, dtype=torch.float32)
+reward_components = {}
+# 1. Adjust Distance from gripper to garlic reward
+dist_eef_to_garlic = torch.norm(states[’garlic_pos’] - states[’eef_pos’], dim=-1)
+dist_grasp_reward = 1 - torch.tanh(8.0 * dist_eef_to_garlic) # Adjusting TANH temperature
+reward_components[’dist_grasp_reward’] = dist_grasp_reward * 0.15 # Updated scale for emphasis
+# 2. Increased temperature for distance between garlic and bowl
+dist_garlic_to_bowl = 1 - torch.tanh(12.0 * states[’dist_garlic_to_bowl’]) # Increased temperature for better
+gradient
+reward_components[’dist_garlic_to_bowl’] = dist_garlic_to_bowl * 0.25 # Increased scale to 0.25
+# 3. Velocity reward (slight temperature increase)
+garlic_vel = states[’garlic_vel_linear’]
+garlic_to_bowl_dir = states[’bowl_pos’] - states[’garlic_pos’]
+garlic_to_bowl_dir = garlic_to_bowl_dir / torch.norm(garlic_to_bowl_dir, dim=-1, keepdim=True)
+vel_towards_bowl = torch.sum(garlic_vel * garlic_to_bowl_dir, dim=-1)
+vel_reward = torch.tanh(4.0 * vel_towards_bowl) # Slight adjustment in temperature
+reward_components[’vel_reward’] = vel_reward * 0.30 # Increased scale to 0.30 for stronger influence
+# 4. Final Position Reward (revised and scaled)
+dist_xy_to_center = torch.norm(states[’garlic_pos’][:, :2] - states[’bowl_pos’][:, :2], dim=-1)
+upper_z_of_bowl = states["bowl_pos"][:, 2] + states["bowl_size"][:, 2] / 2
+lower_z_of_bowl = states["bowl_pos"][:, 2] - states["bowl_size"][:, 2] / 2
+garlic_in_bowl = ((dist_xy_to_center < (states[’bowl_size’][:, 0] / 2)) & (states[’garlic_pos’][:, 2] <
+upper_z_of_bowl) & (states[’garlic_pos’][:, 2] > lower_z_of_bowl)).float()
+final_position_reward = garlic_in_bowl * 0.70 # Actually achievable state
+reward_components[’final_position_reward’] = final_position_reward
+# Total Reward including penalties
+total_reward = dist_grasp_reward * 0.15 + dist_garlic_to_bowl * 0.25 + vel_reward * 0.30 + final_position_reward
+* 0.70
+step_penalty = torch.ones_like(total_reward) * 0.01
+rewards = total_reward - step_penalty
+reward_components[’total_reward’] = total_reward
+reward_components[’step_penalty’] = step_penalty
+return rewards, reward_components
+Figure 8. An example of the newly generated reward function for the task Throw.
+...
+### Analysis of Policy Feedback
+1. **Distance from Gripper to Garlic (dist_grasp_reward) **
+- **Observation**: The values fluctuate around 0.1, with a minimum of 0.0018 and a maximum of 0.1320. The last
+value is 0.1272.
+- **Suggestion**: The fluctuation indicates variability, but the impact may be insufficient for success. Adjust
+the scale or temperature slightly for better sensitivity.
+2. **Distance from Garlic to Bowl (dist_garlic_to_bowl) **
+- **Observation**: The values are quite low (0.0000 - 0.0029), indicating this component is not significantly
+contributing.
+- **Suggestion**: Increase the temperature parameter for better gradient.
+3. **Velocity Reward (vel_reward) **
+- **Observation**: The values show variability and seem to be contributing to the learning process. The last
+value is 0.1746.
+- **Suggestion**: It is effective but might need a slight adjustment in temperature and scaling.
+4. **Final Position Reward (final_position_reward) **
+- **Observation**: This component consistently shows zeros, indicating it’s not achieved in any of the episodes.
+- **Suggestion**: Rewriting or significantly adjusting this component is necessary.
+5. **Total Reward (total_reward) **
+- **Observation**: The total reward has shown improvement over time but doesn’t lead to success. It fluctuates
+with no episodes achieving success.
+- **Suggestion**: Improve the component scales to better balance the total reward for successful episodes.
+### Key Points for Improvement
+- Re-scale or rewrite dist_garlic_to_bowl for better contribution.
+- Rework or introduce final_position_reward to enhance the likelihood of success.
+- Adjust the scales and temperatures for proper balance.
+Figure 9. An example of the reward analysis for the task Throw.
+13
+
+===== PAGE 14 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Table 4. Failure rates (smaller is better) of the vision models in our pipeline. The average failure rate is 42%, and SAM-2 is the most
+robust model.
+Failure Rates Grounding DINO SAM-2 InstantMesh FoundationPose A vg.
+SSv2 Videos 0.60 0.15 0.35 0.55 0.42
+A.2. More experiments
+Robustness analysis for each component. To quantify the robustness of our method, we evaluate vision models used in our
+pipeline individually by testing their reconstruction success rates. For instance, when assessing the grounding accuracy
+of DINO, we sample 20 videos. Similarly, for evaluating the segmentation accuracy of SAM-2, we sample 20 successful
+bounding boxes generated by DINO. Following this approach, we systematically test the robustness of each module in the
+pipeline. If the reconstruction is broken or identifies the wrong object, it is classified as a failure case. The results are in Tab.
+4. We can find that the segmentation and mesh reconstruction parts are more robust than the others.
+Table 5. D1 distance between the predicted depth by Unidep (Piccinelli et al., 2024) and the ground-truth depth in Sliding video.
+Full size Center region (0.8x crop) Object bounding box
+d1 distance 67.3% 86.9% 93.4%
+Table 6. D1 distance between the predicted depth by Unidep (Piccinelli et al., 2024) and the ground-truth depth in Sliding video.
+Object Remote Control Mouse
+Predicted Size (l, w, h) (0.18, 0.04, 0.02) (0.17, 0.10, 0.05)
+Ground-truth Size (l, w, h) (0.21, 0.05, 0.02) (0.19, 0.08, 0.03)
+Delta size (l, w, h) (0.03, 0.01, 0.00) (0.02, 0.02, 0.02)
+Moreover, we also conduct experiments to evaluate the noise effects of the depth estimation component. For one thing, we
+use the depth-aware Realsense Camera to get the ground-truth depth of the self-recorded video Sliding and evaluate the
+d1 metric (higher is better) for the video (Piccinelli et al., 2024).d1 =
+Number of pixels where
+|dpred −dgt|
+dgt >0.1m
+Total number of pixels . The results are in
+Tab. 5. The depth estimation of the object region is accurate. And the size error under the depth prediction is as shown in
+Tab. 6. The error of the size prediction is small. Furthermore, we resize the objects to the GT size and apply the previously
+trained model to study how the noise affects the final performance. We keep the same state inputs. The performance drops
+from 97% to 83%, but the model can still solve the task at a high success rate.
+Performance analysis for iterative generation. Following Eureka (Ma et al., 2023), we visualize the performance of our
+method and baselines after each evolution iteration in Fig. 4. And we also conduct an ablation study, Video2Policy w.o.
+Evolution (16 Samples), which only performs the initial reward generation step without iterative improvement. The results
+are based on the tasks lifting, uncover, throw, which follow the setting in Sec. 4.4. This study examines whether,
+given a fixed reward function budget, it is more effective to allocate resources toward iterative evolution or simply generate
+more first-attempt rewards. The results demonstrate that our method significantly outperforms the other baselines across
+multiple iterations. Our method demonstrates superior Pareto optimality, effectively balancing multiple objectives to achieve
+optimal trade-offs compared to other approaches, shown in Fig. 4.
+A.3. More Ablation Results
+All the ablation experiments follow the setting in Sec. 4.4.
+Success Function Evaluation Moreover, we attempt to calculate the correlation between the generated success functions
+and the manually designed ones, as shown in Fig. 10. We choose the success rates calculated under different success
+functions as the data points. Compared to Eureka, the success function generated by more visual information can be more
+reasonable and closer to the ground-truth ones, with a higher correlation coefficient qual to 0.83. In addition, the generated
+14
+
+===== PAGE 15 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+0.0 0.2 0.4 0.6 0.8 1.0
+Success Rates (Generation)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Success Rates (Ground Truth)
+Correlation analysis of success functions
+y = x (r = 1.00)
+With Visual Information (r=0.834)
+Without Visual Information (r=0.557)
+Figure 10. Correlation analysis of generated success functions and the manual ground-truth functions.
+success functions with visual information can be over-confident, as the data points lie below the y=x curve. Instead, it can
+be noise with caption only when generating the success functions.
+Tracking prompts help for policy learning. Here we investigate the tolerance of 6D position errors for the tracking part.
+We conduct an ablation study that removes the 6D position tracking information obtained from FoundationPose in Tab. 7.
+As shown, after removing the tracking information, the performance drops for the tasks with multiple objects.
+Table 7. After removing the tracking information in prompts, the performance drops from 87% to 75%, which is still superior to Eureka.
+Lifting Up Uncover Throw Average
+Video2Policy 0.93 ± 0.05 0.97 ± 0.05 0.70 ± 0.36 0.87
+Video2Policy, w.o. tracking info 0.90 ± 0.08 0.77 ± 0.13 0.57 ± 0.17 0.75
+Eureka 0.83 ± 0.13 0.63 ± 0.38 0.37 ± 0.29 0.61
+Hallucination issue can be alleviated by picking under GPT-4o. To evaluate the validity of the generated task code,
+we have some instructions. For example, for correctness, we inform the GPT-4o to read and analyze the success part; for
+reasonability, we inform the GPT-4o to avoid picking the code that assumes some scalar value or states. To quantify the
+frequency of the hallucination, we run Video2Policy (16 samples, 1 iteration) for the 3 tasks (Lifting, Uncover, Throw). Here
+we remove the while-loop generation so that not all samples are runnable. (Previously, if one sample fails, we regenerate
+again until all 8 samples are runnable.) Here the hallucination samples include non-runnable samples and zero-score samples.
+We can find that after picking by GPT-4o, the hallucination problem alleviates in a degree. Here is an example of how
+GPT-4o picks better task codes, shown in Fig. 11.
+Table 8. Querying GPT-4o for choosing across multiple samples helps alleviate hallucination.
+Without Picking Picking by GPT-4o
+Hallucination 0.40 0.19
+Hallucination - Non-runnable 0.25 0.13
+Hallucination - Runnable 0.15 0.07
+15
+
+===== PAGE 16 / 16 =====
+Video2Policy: Scaling up Manipulation Tasks in Simulation through Internet Videos
+Example 1:
+def compute_observation_key(self, states):
+obs_keys = super().compute_observation_key(states)
+return obs_keys
+def get_observation_space(self):
+obs_space = super().get_observation_space()
+return obs_space\
+def compute_success(self, states):
+card_lifted = (states[’card_pos’][:, 2] - states[’table_height’]) > (torch.max(states[’card_size’]) / 2)
+success = card_lifted
+return success
+Example 2:
+def compute_observation_key(self, states):
+obs_keys = super().compute_observation_key(states)
+dist_gripper_card = torch.norm(states["card_pos"] - states["eef_pos"], dim=-1)
+states["dist_gripper_card"] = dist_gripper_card
+obs_keys.append("dist_gripper_card")
+return obs_keys
+def get_observation_space(self):
+obs_space = super().get_observation_space()
+return obs_space + 1
+def compute_success(self, states):
+card_height_above_table = states[’card_pos’][:, 2] - states[’table_height’]
+card_lifted = card_height_above_table > 0.2
+success = card_lifted & (states[’card_vel_linear’].norm(dim=-1) < 0.01)
+return success
+...
+Example 2 is more reasonable and better for several reasons:
+1. Inclusion of the End-Effector-Card Distance in Observations:
+This is beneficial because it provides an additional critical feature that can help the agent understand its
+relative position to the target object. This added information is highly useful for learning tasks
+involving object manipulation.
+...
+2. Enhanced Success Criteria: ...
+The second implementation refines the success criteria by adding a condition that the card’s linear velocity
+should be minimal (states[’card_vel_linear’].norm(dim=-1) < 0.01), ensuring that the card is not just
+lifted but also stable. This is a more precise definition of success for manipulation tasks.
+...
+3. Dynamic and Informative Observations: ...
+4. Observation Space Adjustment: ...
+Figure 11. An example of how GPT-4o picks better code for less hallucination.
+The generated codes do not reset cheating. Since the task codes are generated under different prompts for all the methods,
+we conduct ablation studies by choosing the same ’reset’ function from our method for the baselines. For the code-as-policy,
+we generate the policy code and execute it in the Issac Gym. Thus, the ’reset’ function is the same as the Video2Policy since
+they share the task code. We choose 3 tasks, one of a single object and two of multiple objects. The results are illustrated in
+Tab. 9. For tasks with a single object, the results are the same because the generated ’reset’ function calls the base reset
+function. For tasks with multiple objects, the results have limited changes. The reason is that when generating the reset
+function, the LLM introduces certain constants. These constants may vary. However, the variance has limited effects on the
+final results. It indicates that there is no reset cheating.
+Table 9. Using the same ’reset’ function as the Video2Policy, the baselines have limited changes for the evaluation results. This proves
+that the better results of our method do not come from ’reset’ cheating.
+Lifting Up Uncover Throw Average
+Video2Policy 0.93 ± 0.05 0.97 ± 0.05 0.70 ± 0.36 0.87
+Code-as-Policy 0.33 ± 0.21 0.10 ± 0.08 0.00 ± 0.00 0.14
+RoboGen 0.28 ± 0.09 0.67 ± 0.26 0.03 ± 0.05 0.33
+RoboGen (same reset function) 0.28 ± 0.09 0.60 ± 0.28 0.03 ± 0.05 0.30
+Eureka 0.83 ± 0.13 0.63 ± 0.38 0.37 ± 0.29 0.61
+Eureka (same reset function) 0.83 ± 0.13 0.67 ± 0.21 0.37 ± 0.29 0.62
+16

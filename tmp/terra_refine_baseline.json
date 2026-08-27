@@ -1,0 +1,210 @@
+[
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\GVHMR原理、实现与多目视频动作提取扩展.md",
+    "bytes": 66808,
+    "sha256": "b9bc0312d0a24942716300e2be5edecc4008358b196865701f02097ca121be80",
+    "h2": 40,
+    "formulas": 56,
+    "tables": 13
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\MAMMA：无标记高精度多人动作捕捉——论文与代码解读.md",
+    "bytes": 35016,
+    "sha256": "03f17b30165dac1356ef67ae6fd2ba73ca6b604c77b1f94ce1dbf222648bcce7",
+    "h2": 23,
+    "formulas": 9,
+    "tables": 15
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\4D Association：多目多人时空关联图.md",
+    "bytes": 3553,
+    "sha256": "1c395a74f156b93d42bc432938747ed0b23b0cfdeae1a9f4eac4e5573a9f099a",
+    "h2": 7,
+    "formulas": 0,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\AvatarPose：稀疏多目近距离交互人体姿态优化.md",
+    "bytes": 3193,
+    "sha256": "ad7a2ccb8dfd73b550220711baf4372401c407f911cadd77ace1aca40a98b140",
+    "h2": 6,
+    "formulas": 1,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\BeyondMimic：从动作跟踪到引导扩散人形控制.md",
+    "bytes": 4338,
+    "sha256": "8c98845521a26906b85305a3387a9ec1b96c2705e1caa65a605cd4af9d020a6b",
+    "h2": 7,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\DPVO：深度稀疏Patch视觉里程计.md",
+    "bytes": 3608,
+    "sha256": "f470a7b4656abbd727d1872e52a925b65785cb03d71e421b5c053c9fe14d5a91",
+    "h2": 7,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\DROID-SLAM：可微稠密BA的深度视觉SLAM.md",
+    "bytes": 3357,
+    "sha256": "4ff2a030f6291c9f75116e27b1c594ef083e68bc44da65448e563c03f267c5f9",
+    "h2": 7,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\Epipolar Transformers：沿极线的跨视角特征融合.md",
+    "bytes": 2751,
+    "sha256": "68d16f8aec18b020864dbbbc9edda99efb48be991498c29f263f305968fdae15",
+    "h2": 5,
+    "formulas": 3,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\HaWoR：第一视角世界坐标手部动作恢复.md",
+    "bytes": 3219,
+    "sha256": "322fa4dab3c12fe144dc931a03054e6f1872239d0ede1c1ac298081a777b25aa",
+    "h2": 8,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\HumanMM：多镜头视频世界坐标人体动作恢复.md",
+    "bytes": 6046,
+    "sha256": "f2bf0f0b5e905d5dc0c6e85b75b5cbe3c14f684527db46ee1228a14e58e2739b",
+    "h2": 7,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\LEAP-VO：长时点轨迹与动态场景视觉里程计.md",
+    "bytes": 3200,
+    "sha256": "6a599d707bfc263032b71a21c58a45f1a960f772ccebe63f13d85701692d46bb",
+    "h2": 6,
+    "formulas": 1,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\Learnable Triangulation：可学习多目人体三角化.md",
+    "bytes": 3140,
+    "sha256": "0bff6327b27b8d4566c5aae33d813a47c3348f17dcae17eb955accf5da127d2d",
+    "h2": 6,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\Look Ma：任意相机无标记全身表演捕捉.md",
+    "bytes": 4007,
+    "sha256": "6082f212c1ac2eac68a000f13dcbb786cae525ef601b56263afa25c46da80705",
+    "h2": 8,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\ManipTrans：人手到灵巧手的两阶段残差迁移.md",
+    "bytes": 3763,
+    "sha256": "283299f627af41dd502f84d7ae206b92b67c5cc6783496ab25aecf970543c454",
+    "h2": 8,
+    "formulas": 1,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\Multi-shot HMR：跨切镜人体网格恢复.md",
+    "bytes": 3231,
+    "sha256": "5d01e650d5e87981c8a1014e830d2e5a3d8563850dcb46ded693b39ca1e64fb0",
+    "h2": 7,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\MVGFormer：几何与外观解耦的多目姿态Transformer.md",
+    "bytes": 3259,
+    "sha256": "0d513784f56fb93ed360fb98fbf067f6a6f898b1577c21b5a7067d039b83843a",
+    "h2": 6,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\MVPose：跨视角多人匹配与3D姿态重建.md",
+    "bytes": 3222,
+    "sha256": "c56410ea47ba349b42064352a7c3de485d5c9f358207cfe97c1cce53d884540d",
+    "h2": 7,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\PACE：人体与相机运动的紧耦合批优化.md",
+    "bytes": 3976,
+    "sha256": "b4dd6e9d95e34253b2905d0182c1839c51ff6c43ff381b3aaa9912dcfe64011b",
+    "h2": 8,
+    "formulas": 2,
+    "tables": 2
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\PARE：部件注意力与遮挡鲁棒人体重建.md",
+    "bytes": 3825,
+    "sha256": "3e25bf60ba15e2e3bc27f7f95ebb242a624e80c65e7d797769046ba6da71341b",
+    "h2": 6,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\RoboWheel：从人类HOI视频到跨形态机器人学习.md",
+    "bytes": 5648,
+    "sha256": "21e95e9cdd8405ccd1374a7e4d974cc69f706563b58aa540dc804c59285be2a3",
+    "h2": 8,
+    "formulas": 1,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\SLAHMR：人体与相机运动解耦的共享世界优化.md",
+    "bytes": 3801,
+    "sha256": "a04107e04c71bf39652e49c8444bdc4743cf819c0ee59e86526c9b04a38c2c7e",
+    "h2": 7,
+    "formulas": 3,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\TRAM：动态人体遮罩、尺度恢复与世界轨迹.md",
+    "bytes": 3705,
+    "sha256": "1d3c905faf5a6f1e277c165b0e06e4de9e282f21bbed389d117e894f43aaa02d",
+    "h2": 6,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\Video2Policy：从互联网视频生成仿真任务与策略.md",
+    "bytes": 3617,
+    "sha256": "00e6325cf9fb72c1bfee5ef92375f146cffa7a500689a61800ffb4f51e2b0f73",
+    "h2": 7,
+    "formulas": 1,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\WHAC：世界坐标SMPL-X与相机联合恢复.md",
+    "bytes": 3837,
+    "sha256": "0f689b1e4589846162c92bd4643c6f93fc5e47fa2838549912a62986ff12d676",
+    "h2": 8,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\WHAM：世界坐标人体动作与接触感知轨迹恢复.md",
+    "bytes": 4269,
+    "sha256": "26465bd5896598fda98f7e9a07ef67e539f11101a9e2ec0ae4d9f56507027e05",
+    "h2": 7,
+    "formulas": 2,
+    "tables": 1
+  },
+  {
+    "path": "F:\\Obsidian-vault\\RL\\RL\\多目视频动作提取\\论文\\YOTO：单次人类视频示范到双臂扩散策略.md",
+    "bytes": 4595,
+    "sha256": "b7fed05a64b8d5cd20dd1798379ffb64c262edb51b47a9368a597e740d5f19c3",
+    "h2": 9,
+    "formulas": 1,
+    "tables": 1
+  }
+]
